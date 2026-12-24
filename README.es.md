@@ -38,20 +38,24 @@ Solo sabe lo que tú podrías saber. Si no tienes información de un imperio, te
 
 ## Cómo se instala
 
-1. Cierra el juego y copia lo que hay en «1 - Stellaris game folder» junto a stellaris.exe.
-2. Copia lo que hay en «2 - Documents mod folder» en Documentos\Paradox Interactive\Stellaris\mod
+1. Descarga el zip «full» (descarga manual: Vortex no admite Stellaris de forma oficial).
+2. Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y lo copia todo por ti.
 3. Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.
-¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion» y puedes saltarte el paso 2.
+¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion», más pequeño.
+
+Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto, así que puedes leerlo antes. El zip trae también un «Uninstall» y los pasos para hacerlo a mano.
 
 ## La IA
 
 Viene puesto Player2: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.
 
-## ¿Protestará mi antivirus?
+## ¿Protestarán Windows o mi antivirus?
 
-Puede que sí, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
+Puede que sí. Windows desconfía de cualquier DLL que venga de Internet, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
 
-Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego. El código está en GitHub para quien quiera leerlo, y cada versión publica la huella SHA-256 de sus archivos para que compruebes que tu copia es la original.
+Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego.
+
+Por eso todo el código es público: cualquiera puede leerlo y ver lo que hace. Cada versión publica la huella SHA-256 de sus archivos, para que compruebes que tu copia es la original. Y si prefieres no descargar la DLL, puedes compilarla por tu cuenta con el código, paso a paso aquí: [Compilar el programa](#compilar-el-programa)
 
 ## Qué sale de tu ordenador
 
@@ -69,3 +73,15 @@ Tus mensajes, la conversación reciente y un resumen de la partida van al provee
 Si algo falla, cuéntamelo y adjunta el archivo bridge.log de Documentos\Paradox Interactive\Stellaris\voice_of_the_empire. No contiene claves.
 
 Mod no oficial. Stellaris y sus imágenes pertenecen a Paradox Interactive.
+
+## Compilar el programa
+
+Si no quieres usar mi DLL, haz la tuya. No hace falta saber programar:
+
+1. Instala [Visual Studio 2022](https://visualstudio.microsoft.com/es/downloads/) (Community o Build Tools, los dos gratuitos) y marca «Desarrollo para el escritorio con C++».
+2. En esta página, pulsa Code > Download ZIP y extráelo.
+3. Abre la carpeta `native` y haz doble clic en `build.bat`. En un minuto, más o menos, tendrás `version.dll` y `vote_overlay.exe` en `native/build`.
+4. En la [última versión](https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest), descarga el zip «build-it-yourself». Trae todo menos esos dos archivos.
+5. Extráelo, pon tus dos archivos en «1 - Stellaris game folder», cierra el juego y haz doble clic en «Install».
+
+Tus archivos no tendrán la misma huella SHA-256 que los míos, porque cada compilación guarda su propia fecha y la versión del compilador.

@@ -24,13 +24,15 @@ They remember your goals and what you've talked about, separately for each campa
 
 They only know what you could know. If you have no intel on an empire, they'll say so.''',
  inst='How to install', steam='This mod needs a small program that Steam can\'t install for you. It takes two minutes:',
- steps=['Subscribe to the mod.', 'Download the "companion" zip from GitHub: @REL@', 'Close the game, open the zip and copy what is inside "1 - Stellaris game folder" next to stellaris.exe. (Steam > right click on Stellaris > Manage > Browse local files.)', 'Turn the mod on in the launcher and press the adviser button in the bottom bar.'],
- nsteps=['Use the manual download of the "full" zip. Vortex has no official support for Stellaris and the files go in two different folders.', 'Close the game and copy what is inside "1 - Stellaris game folder" next to stellaris.exe.', 'Copy what is inside "2 - Documents mod folder" to Documents\\Paradox Interactive\\Stellaris\\mod', 'Turn the mod on in the launcher and press the adviser button in the bottom bar.'],
- nnote='Already subscribed on the Workshop? Then you only need the "companion" zip and you can skip step 3.',
+ steps=['Subscribe to the mod.', 'Download the "companion" zip from GitHub: @REL@', 'Close the game, extract the zip and double click "Install". It finds Stellaris and copies the files for you.', 'Turn the mod on in the launcher and press the adviser button in the bottom bar.'],
+ nsteps=['Download the "full" zip (manual download: Vortex has no official support for Stellaris).', 'Close the game, extract the zip and double click "Install". It finds Stellaris and copies everything for you.', 'Turn the mod on in the launcher and press the adviser button in the bottom bar.'],
+ nnote='Already subscribed on the Workshop? Then the smaller "companion" zip is enough.\nWindows may ask you to confirm "Install" because it comes from the internet. It is a plain text script, so you can read it first. The zip also has an "Uninstall" and the steps to do it by hand.',
  ait='The AI', ai='Player2 is the default: you sign in and play, no keys needed. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC through Ollama or LM Studio. Each provider sets its own prices and limits.',
- avt='Will my antivirus complain?', av='''It might, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
+ avt='Will Windows or my antivirus complain?', av='''They might. Windows is wary of any DLL that comes from the internet, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
 
-Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game. The source code is on GitHub for anyone to read, and each release lists the SHA-256 of its files so you can check that your copy is the original.''',
+Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game.
+
+That's why all the code is public: anyone can read it and see what it does. Each release lists the SHA-256 of its files, so you can check that your copy is the original. And if you'd rather not download the DLL at all, you can build it yourself from the source, step by step here: @BUILD@''',
  prt='What leaves your computer', pr='Your messages, the recent conversation and a summary of your campaign go to the AI provider you chose. A picture of the game goes only if you press "My screen" or turn that on for every message. While you use Player2, the mod also tells it once a minute that it is still running. With a model on your own PC, everything stays there. I don\'t collect anything.',
  cot='Before you ask', co=['Made for Stellaris 4.6 on Windows. You can add it to a campaign you have already started.', 'It gets along with mods that change the bottom bar, such as UI Overhaul Dynamic.', 'I haven\'t tested multiplayer or Ironman.', 'The window is in English and Spanish. Your adviser answers in the language you write in, as long as your AI model speaks it.', 'It\'s an AI. Sometimes it will be wrong, like any adviser.', 'I made this mod with the help of AI.'],
  end='If something breaks, tell me and attach the bridge.log file from Documents\\Paradox Interactive\\Stellaris\\voice_of_the_empire. It has no keys in it.',
@@ -56,23 +58,26 @@ Recuerda tus metas y lo que habéis hablado, por separado en cada partida. De ve
 
 Solo sabe lo que tú podrías saber. Si no tienes información de un imperio, te lo dirá.''',
  inst='Cómo se instala', steam='Este mod necesita un pequeño programa que Steam no puede instalar por ti. Son dos minutos:',
- steps=['Suscríbete al mod.', 'Descarga el zip «companion» desde GitHub: @REL@', 'Cierra el juego, abre el zip y copia lo que hay en «1 - Stellaris game folder» junto a stellaris.exe. (Steam > clic derecho en Stellaris > Administrar > Ver archivos locales.)', 'Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.'],
- nsteps=['Usa la descarga manual del zip «full». Vortex no admite Stellaris de forma oficial y los archivos van en dos carpetas distintas.', 'Cierra el juego y copia lo que hay en «1 - Stellaris game folder» junto a stellaris.exe.', 'Copia lo que hay en «2 - Documents mod folder» en Documentos\\Paradox Interactive\\Stellaris\\mod', 'Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.'],
- nnote='¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion» y puedes saltarte el paso 3.',
+ steps=['Suscríbete al mod.', 'Descarga el zip «companion» desde GitHub: @REL@', 'Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y copia los archivos por ti.', 'Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.'],
+ nsteps=['Descarga el zip «full» (descarga manual: Vortex no admite Stellaris de forma oficial).', 'Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y lo copia todo por ti.', 'Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.'],
+ nnote='¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion», más pequeño.\nWindows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto, así que puedes leerlo antes. El zip trae también un «Uninstall» y los pasos para hacerlo a mano.',
  ait='La IA', ai='Viene puesto Player2: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.',
- avt='¿Protestará mi antivirus?', av='''Puede que sí, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
+ avt='¿Protestarán Windows o mi antivirus?', av='''Puede que sí. Windows desconfía de cualquier DLL que venga de Internet, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
 
-Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego. El código está en GitHub para quien quiera leerlo, y cada versión publica la huella SHA-256 de sus archivos para que compruebes que tu copia es la original.''',
+Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego.
+
+Por eso todo el código es público: cualquiera puede leerlo y ver lo que hace. Cada versión publica la huella SHA-256 de sus archivos, para que compruebes que tu copia es la original. Y si prefieres no descargar la DLL, puedes compilarla por tu cuenta con el código, paso a paso aquí: @BUILD@''',
  prt='Qué sale de tu ordenador', pr='Tus mensajes, la conversación reciente y un resumen de la partida van al proveedor de IA que elijas. La imagen del juego se envía solo si pulsas «Mi pantalla» o lo activas para todos los mensajes. Mientras usas Player2, el mod también le indica una vez por minuto que sigue en marcha. Con un modelo en tu PC, todo se queda ahí. Yo no recojo nada.',
  cot='Antes de que preguntes', co=['Hecho para Stellaris 4.6 en Windows. Puedes añadirlo a una partida ya empezada.', 'Se lleva bien con los mods que cambian la barra inferior, como UI Overhaul Dynamic.', 'No he probado el multijugador ni el modo Hombre de hierro.', 'La ventana está en español e inglés. Tu consejero responde en el idioma en que le escribas, si tu modelo de IA lo habla.', 'Es una IA. A veces se equivocará, como cualquier consejero.', 'Hice este mod con ayuda de IA.'],
  end='Si algo falla, cuéntamelo y adjunta el archivo bridge.log de Documentos\\Paradox Interactive\\Stellaris\\voice_of_the_empire. No contiene claves.',
  legal='Mod no oficial. Stellaris y sus imágenes pertenecen a Paradox Interactive.')
 
 def page(d, H, UL, OL, link, kind):
-    first = {'steam': d['steam'] + '\n' + OL(d['steps']), 'nexus': OL(d['nsteps']) + d['nnote'] + '\n', 'git': OL([d['nsteps'][1], d['nsteps'][2]] + [d['nsteps'][3]]) + d['nnote'].replace('3', '2') + '\n'}[kind]
+    first = {'steam': d['steam'] + '\n' + OL(d['steps']) + d['nnote'].split('\n')[1] + '\n', 'nexus': OL(d['nsteps']) + d['nnote'] + '\n', 'git': OL(d['nsteps']) + d['nnote'].replace('\n', '\n\n') + '\n'}[kind]
     quotes = UL(['“%s”' % q if d is EN else '«%s»' % q for q in d['ask']])
     t = d['story'] + '\n\n' + H(d['askt']) + quotes + '\n' + H(d['whot']) + d['who'] + '\n\n' + H(d['inst']) + first + '\n' + H(d['ait']) + d['ai'] + '\n\n' + H(d['avt']) + d['av'] + ('' if kind == 'git' else '\n' + link(REPO)) + '\n\n' + H(d['prt']) + d['pr'] + '\n\n' + H(d['cot']) + UL(d['co']) + '\n' + d['end'] + '\n\n' + d['legal'] + '\n'
-    return t.replace('@REL@', link(REL))
+    here = ('[Build it yourself](#build-it-yourself)' if d is EN else '[Compilar el programa](#compilar-el-programa)') if kind == 'git' else link(REPO + ('#build-it-yourself' if d is EN else '/blob/main/README.es.md#compilar-el-programa'))
+    return t.replace('@REL@', link(REL)).replace('@BUILD@', here)
 bb = lambda v: '[list]\n' + ''.join('[*]%s\n' % x for x in v) + '[/list]\n'
 def write(n, t): open(os.path.join(R, n), 'w', encoding='utf-8', newline='\n').write(t); print(n, len(t), 'characters', len(t.encode()), 'bytes')
 steam = lambda d: page(d, lambda t: '[h1]%s[/h1]\n' % t, bb, lambda v: '[olist]\n' + ''.join('[*]%s\n' % x for x in v) + '[/olist]\n', lambda u: u, 'steam')
@@ -82,14 +87,38 @@ write('publish/workshop_description_en.txt', steam(EN)); write('publish/workshop
 write('publish/nexus_description.txt', nexus(EN) + '\n[line]\n\n[center][size=5][b]Español[/b][/size][/center]\n\n' + nexus(ES))
 write('publish/nexus_summary.txt', 'Every great ruler needs a loyal adviser. Talk to yours in your own words: they know your worlds, your wars and your enemies, help you decide, remember your goals and stay with you for the centuries your empire lasts. Powered by the AI you choose.\n')
 dl = '### [⬇ Download](%s)\n\n' % REL
-build = '''## Building it
+own = '''## Build it yourself
 
-You need Visual Studio 2022 with C++, Python 3 with Pillow and numpy, and your own copy of Stellaris.
+If you don't want to use my DLL, make your own. You don't need to know how to program:
 
-1. `native/build.bat` builds `version.dll` and `vote_overlay.exe`.
-2. `python tools/gen_portraits.py <Stellaris folder> native/vote_ui/portraits` draws the portraits from your copy of the game. They aren't in this repository because the artwork is Paradox's.
-3. `python tools/gen_report.py <Stellaris folder> mod/voice_of_the_empire` rewrites the event that tells the adviser how the empire is doing.
-4. `python tools/make_packages.py` makes the zips.
+1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (Community or Build Tools, both free) and tick "Desktop development with C++".
+2. On this page, press Code > Download ZIP and extract it.
+3. Open the `native` folder and double click `build.bat`. In about a minute you'll have `version.dll` and `vote_overlay.exe` in `native/build`.
+4. From the [latest release](%s), download the "build-it-yourself" zip. It has everything except those two files.
+5. Extract it, put your two files in "1 - Stellaris game folder", close the game and double click "Install".
+
+Your files won't have the same SHA-256 as mine, because each build stores its own date and compiler version.
+
+''' % REL
+own_es = '''## Compilar el programa
+
+Si no quieres usar mi DLL, haz la tuya. No hace falta saber programar:
+
+1. Instala [Visual Studio 2022](https://visualstudio.microsoft.com/es/downloads/) (Community o Build Tools, los dos gratuitos) y marca «Desarrollo para el escritorio con C++».
+2. En esta página, pulsa Code > Download ZIP y extráelo.
+3. Abre la carpeta `native` y haz doble clic en `build.bat`. En un minuto, más o menos, tendrás `version.dll` y `vote_overlay.exe` en `native/build`.
+4. En la [última versión](%s), descarga el zip «build-it-yourself». Trae todo menos esos dos archivos.
+5. Extráelo, pon tus dos archivos en «1 - Stellaris game folder», cierra el juego y haz doble clic en «Install».
+
+Tus archivos no tendrán la misma huella SHA-256 que los míos, porque cada compilación guarda su propia fecha y la versión del compilador.
+''' % REL
+build = '''## For modders
+
+To make the packages from scratch you also need Python 3 with Pillow and numpy, and your own copy of Stellaris.
+
+1. `python tools/gen_portraits.py <Stellaris folder> native/vote_ui/portraits` draws the portraits from your copy of the game. They aren't in this repository because the artwork is Paradox's.
+2. `python tools/gen_report.py <Stellaris folder> mod/voice_of_the_empire` rewrites the event that tells the adviser how the empire is doing.
+3. `python tools/make_packages.py` makes the zips, after `native/build.bat`.
 
 | Folder | What is in it |
 | --- | --- |
@@ -102,5 +131,5 @@ You need Visual Studio 2022 with C++, Python 3 with Pillow and numpy, and your o
 
 MIT with Player2 integration requirements, see [LICENSE](LICENSE). The WebView2 loader is Microsoft's, under [its own license](native/third_party/webview2/LICENSE.txt).
 '''
-write('README.md', '# Voice of the Empire\n\n![Voice of the Empire](publish/banner.png)\n\n' + dl + '[Leer en español](README.es.md)\n\n' + git(EN) + '\n' + build)
-write('README.es.md', '# Voice of the Empire (Voz del Imperio)\n\n![Voice of the Empire](publish/banner.png)\n\n' + dl.replace('Download', 'Descargar') + '[Read in English](README.md)\n\n' + git(ES))
+write('README.md', '# Voice of the Empire\n\n![Voice of the Empire](publish/banner.png)\n\n' + dl + '[Leer en español](README.es.md)\n\n' + git(EN) + '\n' + own + build)
+write('README.es.md', '# Voice of the Empire (Voz del Imperio)\n\n![Voice of the Empire](publish/banner.png)\n\n' + dl.replace('Download', 'Descargar') + '[Read in English](README.md)\n\n' + git(ES) + '\n' + own_es)

@@ -6,5 +6,5 @@
  vote_message_desc:0 "§Y$ADVISER$§! has something to tell you. Click the adviser button in the bottom bar to read it."
  vote_message_setting:0 "Voice of the Empire: adviser remarks"
  vote_nodll_title:0 "조언자가 당신의 말을 들을 수 없습니다"
- vote_nodll_desc:0 "Voice of the Empire에는 Steam 창작마당이나 모드 관리자로 설치할 수 없는 작은 프로그램이 필요합니다. 모드 페이지의 링크에서 내려받아 stellaris.exe가 있는 폴더에 파일을 복사한 뒤 게임을 다시 시작하세요."
+ vote_nodll_desc:0 "Voice of the Empire에는 Steam 창작마당이나 모드 관리자로 설치할 수 없는 작은 프로그램이 필요합니다. 모드 페이지의 링크에서 내려받아 zip의 압축을 풀고, 게임을 종료한 뒤 Install 파일을 여세요."
  vote_nodll_ok:0 "알겠습니다"

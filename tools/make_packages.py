@@ -1,5 +1,6 @@
 """Makes what is published, in dist/ (run native/build.bat first). Uploads nothing.
-  nexus/    full zip (program + mod) and companion zip (only the program, for Workshop subscribers)
+  nexus/    full zip (program + mod), companion zip (only the program, for Workshop subscribers) and build-it-yourself zip
+            (the full one without version.dll and vote_overlay.exe)
   workshop/ the mod folder, without the program, as the launcher uploads it
 Checks first that nothing personal or left over goes in. The banner is made with
   python tools/make_cover.py <robot.png> mod/voice_of_the_empire/thumbnail.png dist/nexus/banner.png
@@ -21,6 +22,9 @@ clean = '\n'.join(l for l in descriptor.replace('\r', '').split('\n') if l.strip
 launcher = (clean + f'\npath="mod/{NAME}"\n').encode()   # the .mod file next to the folder, with a path good for everybody
 docs = {n: read(J(R, 'publish', n)).replace(b'\r', b'').replace(b'\n', b'\r\n') for n in ('README.txt', 'LEEME.txt')}
 docs = {n: b'\xef\xbb\xbf' + t for n, t in docs.items()}
+for n in ('Install.bat', 'Uninstall.bat'):   # no BOM here: cmd would read it as part of the first command
+    docs[n] = read(J(R, 'publish', n))
+    if b'\r\n' not in docs[n] or b'\n' in docs[n].replace(b'\r\n', b''): sys.exit('NO: ' + n + ' needs Windows line ends')
 
 user = os.environ.get('USERNAME', '').lower().encode()
 for n, b in {**program, **mod, **docs, 'launcher': launcher}.items():
@@ -32,9 +36,10 @@ for n, b in {**program, **mod, **docs, 'launcher': launcher}.items():
 g, m = '1 - Stellaris game folder/', '2 - Documents mod folder/'
 full = {**docs, **{g + k: v for k, v in program.items()}, **{m + k: v for k, v in mod.items()}, m + NAME + '.mod': launcher}
 companion = {**docs, **{g + k: v for k, v in program.items()}}
+own = {k: v for k, v in full.items() if not k.endswith(('.dll', '.exe'))}   # for those who build the two programs themselves
 os.makedirs(J(D, 'nexus'), exist_ok=True)
 sums = []
-for kind, files in (('full', full), ('companion', companion)):
+for kind, files in (('full', full), ('companion', companion), ('build-it-yourself', own)):
     p = J(D, 'nexus', f'VoiceOfTheEmpire-{VERSION}-{kind}.zip')
     with zipfile.ZipFile(p, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for n in sorted(files): z.writestr(n, files[n])

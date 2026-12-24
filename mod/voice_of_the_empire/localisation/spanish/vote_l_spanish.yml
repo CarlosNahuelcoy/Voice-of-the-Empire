@@ -6,5 +6,5 @@
  vote_message_desc:0 "§Y$ADVISER$§! quiere decirte algo. Pulsa el botón del consejero en la barra inferior para leerlo."
  vote_message_setting:0 "Voice of the Empire: comentarios del consejero"
  vote_nodll_title:0 "Tu consejero no puede oírte"
- vote_nodll_desc:0 "Voice of the Empire necesita un pequeño programa que ni Steam Workshop ni los gestores de mods pueden instalar. Descárgalo del enlace de la página del mod, copia sus archivos junto a stellaris.exe y reinicia el juego."
+ vote_nodll_desc:0 "Voice of the Empire necesita un pequeño programa que ni Steam Workshop ni los gestores de mods pueden instalar. Descárgalo del enlace de la página del mod, extrae el zip, cierra el juego y abre el archivo Install."
  vote_nodll_ok:0 "Entendido"

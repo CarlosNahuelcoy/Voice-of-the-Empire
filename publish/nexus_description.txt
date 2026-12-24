@@ -30,20 +30,22 @@ They only know what you could know. If you have no intel on an empire, they'll s
 
 [size=4][b]How to install[/b][/size]
 [list=1]
-[*]Use the manual download of the "full" zip. Vortex has no official support for Stellaris and the files go in two different folders.
-[*]Close the game and copy what is inside "1 - Stellaris game folder" next to stellaris.exe.
-[*]Copy what is inside "2 - Documents mod folder" to Documents\Paradox Interactive\Stellaris\mod
+[*]Download the "full" zip (manual download: Vortex has no official support for Stellaris).
+[*]Close the game, extract the zip and double click "Install". It finds Stellaris and copies everything for you.
 [*]Turn the mod on in the launcher and press the adviser button in the bottom bar.
 [/list]
-Already subscribed on the Workshop? Then you only need the "companion" zip and you can skip step 3.
+Already subscribed on the Workshop? Then the smaller "companion" zip is enough.
+Windows may ask you to confirm "Install" because it comes from the internet. It is a plain text script, so you can read it first. The zip also has an "Uninstall" and the steps to do it by hand.
 
 [size=4][b]The AI[/b][/size]
 Player2 is the default: you sign in and play, no keys needed. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC through Ollama or LM Studio. Each provider sets its own prices and limits.
 
-[size=4][b]Will my antivirus complain?[/b][/size]
-It might, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
+[size=4][b]Will Windows or my antivirus complain?[/b][/size]
+They might. Windows is wary of any DLL that comes from the internet, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
 
-Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game. The source code is on GitHub for anyone to read, and each release lists the SHA-256 of its files so you can check that your copy is the original.
+Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game.
+
+That's why all the code is public: anyone can read it and see what it does. Each release lists the SHA-256 of its files, so you can check that your copy is the original. And if you'd rather not download the DLL at all, you can build it yourself from the source, step by step here: [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire#build-it-yourself]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire#build-it-yourself[/url]
 [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire[/url]
 
 [size=4][b]What leaves your computer[/b][/size]
@@ -99,20 +101,22 @@ Solo sabe lo que tú podrías saber. Si no tienes información de un imperio, te
 
 [size=4][b]Cómo se instala[/b][/size]
 [list=1]
-[*]Usa la descarga manual del zip «full». Vortex no admite Stellaris de forma oficial y los archivos van en dos carpetas distintas.
-[*]Cierra el juego y copia lo que hay en «1 - Stellaris game folder» junto a stellaris.exe.
-[*]Copia lo que hay en «2 - Documents mod folder» en Documentos\Paradox Interactive\Stellaris\mod
+[*]Descarga el zip «full» (descarga manual: Vortex no admite Stellaris de forma oficial).
+[*]Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y lo copia todo por ti.
 [*]Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.
 [/list]
-¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion» y puedes saltarte el paso 3.
+¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion», más pequeño.
+Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto, así que puedes leerlo antes. El zip trae también un «Uninstall» y los pasos para hacerlo a mano.
 
 [size=4][b]La IA[/b][/size]
 Viene puesto Player2: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.
 
-[size=4][b]¿Protestará mi antivirus?[/b][/size]
-Puede que sí, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
+[size=4][b]¿Protestarán Windows o mi antivirus?[/b][/size]
+Puede que sí. Windows desconfía de cualquier DLL que venga de Internet, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
 
-Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego. El código está en GitHub para quien quiera leerlo, y cada versión publica la huella SHA-256 de sus archivos para que compruebes que tu copia es la original.
+Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego.
+
+Por eso todo el código es público: cualquiera puede leerlo y ver lo que hace. Cada versión publica la huella SHA-256 de sus archivos, para que compruebes que tu copia es la original. Y si prefieres no descargar la DLL, puedes compilarla por tu cuenta con el código, paso a paso aquí: [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md#compilar-el-programa]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md#compilar-el-programa[/url]
 [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire[/url]
 
 [size=4][b]Qué sale de tu ordenador[/b][/size]

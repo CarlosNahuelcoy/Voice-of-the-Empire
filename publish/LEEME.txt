@@ -1,18 +1,25 @@
 VOICE OF THE EMPIRE (Voz del Imperio) - un consejero con IA para Stellaris (4.6.x, Windows)
 ==========================================================================================
 
-INSTALAR (a mano: no uses Vortex ni otro gestor de mods, porque los archivos van en dos carpetas distintas)
+INSTALAR
+1. Cierra Stellaris.
+2. Extrae todo el zip en cualquier carpeta.
+3. Haz doble clic en Install. Encuentra el juego, copia los archivos y te avisa al terminar. Windows puede pedirte
+   confirmación porque el archivo viene de Internet. Es un script de texto: puedes abrirlo con el Bloc de notas y leerlo.
+4. Abre el launcher, añade "Voice of the Empire" a tu lista de mods y juega.
+5. En la partida, pulsa el botón del consejero en la barra inferior.
+Para actualizar, haz lo mismo con el zip nuevo. Después puedes borrar la carpeta extraída.
+
+INSTALAR A MANO (si lo prefieres; no uses Vortex, porque los archivos van en dos carpetas distintas)
 1. Cierra Stellaris.
 2. Abre la carpeta "1 - Stellaris game folder" y copia todo lo que contiene (version.dll, vote_overlay.exe, la
    carpeta vote_ui y el archivo de licencias) junto a stellaris.exe.
    Para encontrar esa carpeta: Steam > clic derecho en Stellaris > Administrar > Ver archivos locales.
 3. Solo si NO usas la versión de Steam Workshop: abre "2 - Documents mod folder" y copia todo lo que contiene en
    Documentos\Paradox Interactive\Stellaris\mod
-4. Abre el launcher, añade "Voice of the Empire" a tu lista de mods y juega.
-5. En la partida, pulsa el botón del consejero en la barra inferior.
 
 No uses a la vez la versión de Workshop y la de Documentos.
-Si ya hay un version.dll junto a stellaris.exe, es de otra herramienta: no lo sobrescribas.
+Si ya hay un version.dll de otra herramienta junto a stellaris.exe, no lo sobrescribas (Install nunca lo hace).
 
 LA IA
 El consejero necesita un proveedor de IA; se elige en la pestaña Ajustes de su ventana. Viene puesto Player2: si su
@@ -46,10 +53,12 @@ dibuja la ventana. No tocan tus partidas guardadas ni los archivos del juego. Ni
 desconfían de cualquier DLL sin firmar que esté junto a un juego. El código y la huella SHA-256 de cada archivo están
 aquí, para que compruebes tu copia:
 https://github.com/CarlosNahuelcoy/Voice-of-the-Empire
+Todo el código es público. Si prefieres no usar esta DLL, esa página explica cómo compilar la tuya paso a paso.
 Para ver la huella de un archivo, en PowerShell:   Get-FileHash version.dll
 
 DESINSTALAR
-Borra version.dll, vote_overlay.exe, vote_ui y VoiceOfTheEmpire-LICENSES.txt de la carpeta del juego, y el mod.
+Cierra el juego y haz doble clic en Uninstall. A mano: borra version.dll, vote_overlay.exe, vote_ui
+y VoiceOfTheEmpire-LICENSES.txt de la carpeta del juego, y el mod.
 Las conversaciones se quedan en la carpeta voice_of_the_empire; bórrala también si no las quieres.
 
 Mod no oficial, ni creado ni respaldado por Paradox Interactive. Stellaris y sus imágenes pertenecen a Paradox Interactive.

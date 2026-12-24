@@ -38,20 +38,24 @@ They only know what you could know. If you have no intel on an empire, they'll s
 
 ## How to install
 
-1. Close the game and copy what is inside "1 - Stellaris game folder" next to stellaris.exe.
-2. Copy what is inside "2 - Documents mod folder" to Documents\Paradox Interactive\Stellaris\mod
+1. Download the "full" zip (manual download: Vortex has no official support for Stellaris).
+2. Close the game, extract the zip and double click "Install". It finds Stellaris and copies everything for you.
 3. Turn the mod on in the launcher and press the adviser button in the bottom bar.
-Already subscribed on the Workshop? Then you only need the "companion" zip and you can skip step 2.
+Already subscribed on the Workshop? Then the smaller "companion" zip is enough.
+
+Windows may ask you to confirm "Install" because it comes from the internet. It is a plain text script, so you can read it first. The zip also has an "Uninstall" and the steps to do it by hand.
 
 ## The AI
 
 Player2 is the default: you sign in and play, no keys needed. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC through Ollama or LM Studio. Each provider sets its own prices and limits.
 
-## Will my antivirus complain?
+## Will Windows or my antivirus complain?
 
-It might, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
+They might. Windows is wary of any DLL that comes from the internet, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
 
-Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game. The source code is on GitHub for anyone to read, and each release lists the SHA-256 of its files so you can check that your copy is the original.
+Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game.
+
+That's why all the code is public: anyone can read it and see what it does. Each release lists the SHA-256 of its files, so you can check that your copy is the original. And if you'd rather not download the DLL at all, you can build it yourself from the source, step by step here: [Build it yourself](#build-it-yourself)
 
 ## What leaves your computer
 
@@ -70,14 +74,25 @@ If something breaks, tell me and attach the bridge.log file from Documents\Parad
 
 Unofficial mod. Stellaris and its artwork belong to Paradox Interactive.
 
-## Building it
+## Build it yourself
 
-You need Visual Studio 2022 with C++, Python 3 with Pillow and numpy, and your own copy of Stellaris.
+If you don't want to use my DLL, make your own. You don't need to know how to program:
 
-1. `native/build.bat` builds `version.dll` and `vote_overlay.exe`.
-2. `python tools/gen_portraits.py <Stellaris folder> native/vote_ui/portraits` draws the portraits from your copy of the game. They aren't in this repository because the artwork is Paradox's.
-3. `python tools/gen_report.py <Stellaris folder> mod/voice_of_the_empire` rewrites the event that tells the adviser how the empire is doing.
-4. `python tools/make_packages.py` makes the zips.
+1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (Community or Build Tools, both free) and tick "Desktop development with C++".
+2. On this page, press Code > Download ZIP and extract it.
+3. Open the `native` folder and double click `build.bat`. In about a minute you'll have `version.dll` and `vote_overlay.exe` in `native/build`.
+4. From the [latest release](https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest), download the "build-it-yourself" zip. It has everything except those two files.
+5. Extract it, put your two files in "1 - Stellaris game folder", close the game and double click "Install".
+
+Your files won't have the same SHA-256 as mine, because each build stores its own date and compiler version.
+
+## For modders
+
+To make the packages from scratch you also need Python 3 with Pillow and numpy, and your own copy of Stellaris.
+
+1. `python tools/gen_portraits.py <Stellaris folder> native/vote_ui/portraits` draws the portraits from your copy of the game. They aren't in this repository because the artwork is Paradox's.
+2. `python tools/gen_report.py <Stellaris folder> mod/voice_of_the_empire` rewrites the event that tells the adviser how the empire is doing.
+3. `python tools/make_packages.py` makes the zips, after `native/build.bat`.
 
 | Folder | What is in it |
 | --- | --- |

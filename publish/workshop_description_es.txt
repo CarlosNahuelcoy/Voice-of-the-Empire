@@ -33,17 +33,20 @@ Este mod necesita un pequeño programa que Steam no puede instalar por ti. Son d
 [olist]
 [*]Suscríbete al mod.
 [*]Descarga el zip «companion» desde GitHub: https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest
-[*]Cierra el juego, abre el zip y copia lo que hay en «1 - Stellaris game folder» junto a stellaris.exe. (Steam > clic derecho en Stellaris > Administrar > Ver archivos locales.)
+[*]Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y copia los archivos por ti.
 [*]Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.
 [/olist]
+Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto, así que puedes leerlo antes. El zip trae también un «Uninstall» y los pasos para hacerlo a mano.
 
 [h1]La IA[/h1]
 Viene puesto Player2: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.
 
-[h1]¿Protestará mi antivirus?[/h1]
-Puede que sí, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
+[h1]¿Protestarán Windows o mi antivirus?[/h1]
+Puede que sí. Windows desconfía de cualquier DLL que venga de Internet, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
 
-Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego. El código está en GitHub para quien quiera leerlo, y cada versión publica la huella SHA-256 de sus archivos para que compruebes que tu copia es la original.
+Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego.
+
+Por eso todo el código es público: cualquiera puede leerlo y ver lo que hace. Cada versión publica la huella SHA-256 de sus archivos, para que compruebes que tu copia es la original. Y si prefieres no descargar la DLL, puedes compilarla por tu cuenta con el código, paso a paso aquí: https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md#compilar-el-programa
 https://github.com/CarlosNahuelcoy/Voice-of-the-Empire
 
 [h1]Qué sale de tu ordenador[/h1]
