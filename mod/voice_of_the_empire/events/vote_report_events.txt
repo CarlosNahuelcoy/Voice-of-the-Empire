@@ -1349,7 +1349,58 @@ country_event = {
 		if = { limit = { is_subject = yes } log = "VOTE;rep_flag;is_subject" }
 		if = { limit = { is_overlord = yes } log = "VOTE;rep_flag;has_subjects" }
 		if = { limit = { used_naval_capacity_percent > 1 } log = "VOTE;rep_flag;over_naval_capacity" }
+		# expansions
+	log = "VOTE;rep_dlc;base"
+	if = { limit = { host_has_dlc = "Federations" } log = "VOTE;rep_dlc;Federations" }
+	if = { limit = { host_has_dlc = "Megacorp" } log = "VOTE;rep_dlc;Megacorp" }
+	if = { limit = { host_has_dlc = "Nemesis" } log = "VOTE;rep_dlc;Nemesis" }
+	if = { limit = { host_has_dlc = "Overlord" } log = "VOTE;rep_dlc;Overlord" }
+	if = { limit = { host_has_dlc = "Apocalypse" } log = "VOTE;rep_dlc;Apocalypse" }
+	if = { limit = { host_has_dlc = "The Machine Age" } log = "VOTE;rep_dlc;The Machine Age" }
+	if = { limit = { host_has_dlc = "Galactic Paragons" } log = "VOTE;rep_dlc;Galactic Paragons" }
+	if = { limit = { host_has_dlc = "BioGenesis" } log = "VOTE;rep_dlc;BioGenesis" }
+	if = { limit = { host_has_dlc = "Leviathans Story Pack" } log = "VOTE;rep_dlc;Leviathans Story Pack" }
+	if = { limit = { host_has_dlc = "Distant Stars Story Pack" } log = "VOTE;rep_dlc;Distant Stars Story Pack" }
+	if = { limit = { host_has_dlc = "Ancient Relics Story Pack" } log = "VOTE;rep_dlc;Ancient Relics Story Pack" }
+	if = { limit = { host_has_dlc = "First Contact Story Pack" } log = "VOTE;rep_dlc;First Contact Story Pack" }
+	if = { limit = { host_has_dlc = "Cosmic Storms" } log = "VOTE;rep_dlc;Cosmic Storms" }
+	if = { limit = { host_has_dlc = "Grand Archive" } log = "VOTE;rep_dlc;Grand Archive" }
+	if = { limit = { host_has_dlc = "Nomads" } log = "VOTE;rep_dlc;Nomads" }
+	if = { limit = { host_has_dlc = "Astral Planes" } log = "VOTE;rep_dlc;Astral Planes" }
+	if = { limit = { host_has_dlc = "Shadows of the Shroud" } log = "VOTE;rep_dlc;Shadows of the Shroud" }
 		# traditions
+	if = { limit = { has_tradition = tr_adaptability_finish } log = "VOTE;rep_tradfin;tr_adaptability" }
+	if = { limit = { has_tradition = tr_aptitude_finish } log = "VOTE;rep_tradfin;tr_aptitude" }
+	if = { limit = { has_tradition = tr_archivism_finish } log = "VOTE;rep_tradfin;tr_archivism" }
+	if = { limit = { has_tradition = tr_cloning_finish } log = "VOTE;rep_tradfin;tr_cloning" }
+	if = { limit = { has_tradition = tr_cybernetics_finish } log = "VOTE;rep_tradfin;tr_cybernetics" }
+	if = { limit = { has_tradition = tr_cybernetics_assimilator_finish } log = "VOTE;rep_tradfin;tr_cybernetics_assimilator" }
+	if = { limit = { has_tradition = tr_diplomacy_finish } log = "VOTE;rep_tradfin;tr_diplomacy" }
+	if = { limit = { has_tradition = tr_discovery_finish } log = "VOTE;rep_tradfin;tr_discovery" }
+	if = { limit = { has_tradition = tr_domestication_finish } log = "VOTE;rep_tradfin;tr_domestication" }
+	if = { limit = { has_tradition = tr_domination_finish } log = "VOTE;rep_tradfin;tr_domination" }
+	if = { limit = { has_tradition = tr_enmity_finish } log = "VOTE;rep_tradfin;tr_enmity" }
+	if = { limit = { has_tradition = tr_expansion_finish } log = "VOTE;rep_tradfin;tr_expansion" }
+	if = { limit = { has_tradition = tr_genetics_finish } log = "VOTE;rep_tradfin;tr_genetics" }
+	if = { limit = { has_tradition = tr_harmony_finish } log = "VOTE;rep_tradfin;tr_harmony" }
+	if = { limit = { has_tradition = tr_logistics_finish } log = "VOTE;rep_tradfin;tr_logistics" }
+	if = { limit = { has_tradition = tr_mercantile_finish } log = "VOTE;rep_tradfin;tr_mercantile" }
+	if = { limit = { has_tradition = tr_modularity_finish } log = "VOTE;rep_tradfin;tr_modularity" }
+	if = { limit = { has_tradition = tr_mutation_finish } log = "VOTE;rep_tradfin;tr_mutation" }
+	if = { limit = { has_tradition = tr_nanotech_finish } log = "VOTE;rep_tradfin;tr_nanotech" }
+	if = { limit = { has_tradition = tr_politics_finish } log = "VOTE;rep_tradfin;tr_politics" }
+	if = { limit = { has_tradition = tr_prosperity_finish } log = "VOTE;rep_tradfin;tr_prosperity" }
+	if = { limit = { has_tradition = tr_psionics_finish } log = "VOTE;rep_tradfin;tr_psionics" }
+	if = { limit = { has_tradition = tr_psionics_shroud_finish } log = "VOTE;rep_tradfin;tr_psionics_shroud" }
+	if = { limit = { has_tradition = tr_purity_finish } log = "VOTE;rep_tradfin;tr_purity" }
+	if = { limit = { has_tradition = tr_statecraft_finish } log = "VOTE;rep_tradfin;tr_statecraft" }
+	if = { limit = { has_tradition = tr_subterfuge_finish } log = "VOTE;rep_tradfin;tr_subterfuge" }
+	if = { limit = { has_tradition = tr_supremacy_finish } log = "VOTE;rep_tradfin;tr_supremacy" }
+	if = { limit = { has_tradition = tr_synchronicity_finish } log = "VOTE;rep_tradfin;tr_synchronicity" }
+	if = { limit = { has_tradition = tr_synthetics_finish } log = "VOTE;rep_tradfin;tr_synthetics" }
+	if = { limit = { has_tradition = tr_unyielding_finish } log = "VOTE;rep_tradfin;tr_unyielding" }
+	if = { limit = { has_tradition = tr_versatility_finish } log = "VOTE;rep_tradfin;tr_versatility" }
+	if = { limit = { has_tradition = tr_virtuality_finish } log = "VOTE;rep_tradfin;tr_virtuality" }
 	if = { limit = { has_tradition = tr_adaptability_adopt } log = "VOTE;rep_trad;tr_adaptability_adopt" }
 	if = { limit = { has_tradition = tr_aptitude_adopt } log = "VOTE;rep_trad;tr_aptitude_adopt" }
 	if = { limit = { has_tradition = tr_archivism_adopt } log = "VOTE;rep_trad;tr_archivism_adopt" }
@@ -4055,6 +4106,118 @@ country_event = {
 		every_war = {
 			root = { change_variable = { which = vote_r_n value = 1 } } log = "VOTE;rep_war;name=[This.GetName];attacker=[This.MainAttacker.GetName];defender=[This.MainDefender.GetName];n=[Root.vote_r_n]"
 			# war
+	if = { limit = { using_war_goal = { type = wg_independence owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_independence;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_plunder owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_plunder;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_plunder_raid owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_plunder_raid;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_subjugation owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_subjugation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_tribute owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_tribute;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_megacorp_subjugate owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_megacorp_subjugate;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_force_ideology owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_force_ideology;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_conquest owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_conquest;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_humiliation owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_humiliation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_take_galatron owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_take_galatron;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_expel_corp owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_expel_corp;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_hostile_takeover owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_hostile_takeover;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_steal_galatron owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_steal_galatron;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_scion owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_scion;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_hegemon owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_hegemon;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_leave_hegemony owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_leave_hegemony;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_counterattack owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_counterattack;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_allegiance owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_allegiance;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_stop_atrocities owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_payback_stop_atrocities;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_humiliation owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_fe_humiliation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_stop_atrocities owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_fe_stop_atrocities;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_stop_ai owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_fe_stop_ai;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_cleanse_holy_worlds owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_fe_cleanse_holy_worlds;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_cleanse_border_worlds owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_fe_cleanse_border_worlds;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_ae_domination owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_ae_domination;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_ae_entertainment owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_ae_entertainment;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_assert_overlordship owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_assert_overlordship;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_assert_overlordship_rebellion owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_assert_overlordship_rebellion;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_assert_hegemony owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_assert_hegemony;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_galactic_civil_war_loyalists owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_galactic_civil_war_loyalists;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_galactic_civil_war_rebels owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_galactic_civil_war_rebels;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_defend_allegiance owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_defend_allegiance;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_force_ideology owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_payback_force_ideology;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_tribute owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_payback_tribute;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_megacorp_subjugate owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_payback_megacorp_subjugate;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_msi owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_payback_msi;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_msi_humiliation owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_payback_msi_humiliation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_bring_into_the_fold owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_bring_into_the_fold;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_bring_into_the_fold_corporate owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_bring_into_the_fold_corporate;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_imperial_crusade owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_imperial_crusade;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_seize_council_seat owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_seize_council_seat;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_restore_the_community owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_restore_the_community;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_imperial_rebuke owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_imperial_rebuke;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_humiliation_imperium owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_humiliation_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_take_galatron_imperium owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_take_galatron_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_expel_corp_imperium owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_expel_corp_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_hostile_takeover_imperium owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_hostile_takeover_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_steal_galatron_imperium owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_steal_galatron_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_proxy_war owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_proxy_war;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_impose_ideology owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_impose_ideology;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_ideological_subjugation owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_ideological_subjugation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_nomad_raid owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_nomad_raid;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_heirs_call_of_the_satrapies owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_heirs_call_of_the_satrapies;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_expel_nomads owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_expel_nomads;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_raid_contract owner = attacker } } log = "VOTE;rep_wgoal;attacker;wg_raid_contract;n=[Root.vote_r_n]" }
+	else_if = { limit = { OR = { using_war_goal = { type = wg_end_threat owner = attacker } using_war_goal = { type = wg_end_threat_vs_ae_subjugation owner = attacker } using_war_goal = { type = wg_end_threat_swarm owner = attacker } using_war_goal = { type = wg_end_threat_psionics owner = attacker } using_war_goal = { type = wg_end_threat_assimilators owner = attacker } using_war_goal = { type = wg_assimilation owner = attacker } using_war_goal = { type = wg_cleansing owner = attacker } using_war_goal = { type = wg_absorption owner = attacker } using_war_goal = { type = wg_assimilation_vs_fe owner = attacker } using_war_goal = { type = wg_cleansing_vs_fe owner = attacker } using_war_goal = { type = wg_absorption_vs_fe owner = attacker } using_war_goal = { type = wg_colossus owner = attacker } using_war_goal = { type = wg_end_threat_colossus owner = attacker } using_war_goal = { type = wg_renegade_containment owner = attacker } using_war_goal = { type = wg_end_threat_renegade_containment owner = attacker } using_war_goal = { type = wg_revenge_for_eaten_star owner = attacker } using_war_goal = { type = wg_end_threat_revenge_for_eaten_star owner = attacker } using_war_goal = { type = wg_blaze owner = attacker } using_war_goal = { type = wg_ae_total_war owner = attacker } using_war_goal = { type = wg_end_threat_ae owner = attacker } using_war_goal = { type = wg_end_threat_synth_queen owner = attacker } using_war_goal = { type = wg_machine_uprising owner = attacker } using_war_goal = { type = wg_war_in_heaven owner = attacker } using_war_goal = { type = wg_declared_crisis owner = attacker } using_war_goal = { type = wg_fotd_really_bad_contact owner = attacker } using_war_goal = { type = wg_payback_wipe_them_out owner = attacker } using_war_goal = { type = wg_wipe_them_out owner = attacker } using_war_goal = { type = wg_end_threat_crisis owner = attacker } using_war_goal = { type = wg_psionic_war owner = attacker } using_war_goal = { type = wg_devour_total_war owner = attacker } using_war_goal = { type = wg_eotc_total_war owner = attacker } using_war_goal = { type = wg_total_war_against_eotc owner = attacker } using_war_goal = { type = wg_end_threat_vs_heir_khan owner = attacker } using_war_goal = { type = wg_end_threat_dyson_gun owner = attacker } using_war_goal = { type = wg_fired_dyson_gun owner = attacker } } } log = "VOTE;rep_wgoal;attacker;total;n=[Root.vote_r_n]" }
+	if = { limit = { using_war_goal = { type = wg_independence owner = defender } } log = "VOTE;rep_wgoal;defender;wg_independence;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_plunder owner = defender } } log = "VOTE;rep_wgoal;defender;wg_plunder;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_plunder_raid owner = defender } } log = "VOTE;rep_wgoal;defender;wg_plunder_raid;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_subjugation owner = defender } } log = "VOTE;rep_wgoal;defender;wg_subjugation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_tribute owner = defender } } log = "VOTE;rep_wgoal;defender;wg_tribute;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_megacorp_subjugate owner = defender } } log = "VOTE;rep_wgoal;defender;wg_megacorp_subjugate;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_force_ideology owner = defender } } log = "VOTE;rep_wgoal;defender;wg_force_ideology;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_conquest owner = defender } } log = "VOTE;rep_wgoal;defender;wg_conquest;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_humiliation owner = defender } } log = "VOTE;rep_wgoal;defender;wg_humiliation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_take_galatron owner = defender } } log = "VOTE;rep_wgoal;defender;wg_take_galatron;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_expel_corp owner = defender } } log = "VOTE;rep_wgoal;defender;wg_expel_corp;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_hostile_takeover owner = defender } } log = "VOTE;rep_wgoal;defender;wg_hostile_takeover;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_steal_galatron owner = defender } } log = "VOTE;rep_wgoal;defender;wg_steal_galatron;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_scion owner = defender } } log = "VOTE;rep_wgoal;defender;wg_scion;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_hegemon owner = defender } } log = "VOTE;rep_wgoal;defender;wg_hegemon;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_leave_hegemony owner = defender } } log = "VOTE;rep_wgoal;defender;wg_leave_hegemony;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_counterattack owner = defender } } log = "VOTE;rep_wgoal;defender;wg_counterattack;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_allegiance owner = defender } } log = "VOTE;rep_wgoal;defender;wg_allegiance;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_stop_atrocities owner = defender } } log = "VOTE;rep_wgoal;defender;wg_payback_stop_atrocities;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_humiliation owner = defender } } log = "VOTE;rep_wgoal;defender;wg_fe_humiliation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_stop_atrocities owner = defender } } log = "VOTE;rep_wgoal;defender;wg_fe_stop_atrocities;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_stop_ai owner = defender } } log = "VOTE;rep_wgoal;defender;wg_fe_stop_ai;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_cleanse_holy_worlds owner = defender } } log = "VOTE;rep_wgoal;defender;wg_fe_cleanse_holy_worlds;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_fe_cleanse_border_worlds owner = defender } } log = "VOTE;rep_wgoal;defender;wg_fe_cleanse_border_worlds;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_ae_domination owner = defender } } log = "VOTE;rep_wgoal;defender;wg_ae_domination;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_ae_entertainment owner = defender } } log = "VOTE;rep_wgoal;defender;wg_ae_entertainment;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_assert_overlordship owner = defender } } log = "VOTE;rep_wgoal;defender;wg_assert_overlordship;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_assert_overlordship_rebellion owner = defender } } log = "VOTE;rep_wgoal;defender;wg_assert_overlordship_rebellion;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_assert_hegemony owner = defender } } log = "VOTE;rep_wgoal;defender;wg_assert_hegemony;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_galactic_civil_war_loyalists owner = defender } } log = "VOTE;rep_wgoal;defender;wg_galactic_civil_war_loyalists;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_galactic_civil_war_rebels owner = defender } } log = "VOTE;rep_wgoal;defender;wg_galactic_civil_war_rebels;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_defend_allegiance owner = defender } } log = "VOTE;rep_wgoal;defender;wg_defend_allegiance;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_force_ideology owner = defender } } log = "VOTE;rep_wgoal;defender;wg_payback_force_ideology;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_tribute owner = defender } } log = "VOTE;rep_wgoal;defender;wg_payback_tribute;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_megacorp_subjugate owner = defender } } log = "VOTE;rep_wgoal;defender;wg_payback_megacorp_subjugate;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_msi owner = defender } } log = "VOTE;rep_wgoal;defender;wg_payback_msi;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_payback_msi_humiliation owner = defender } } log = "VOTE;rep_wgoal;defender;wg_payback_msi_humiliation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_bring_into_the_fold owner = defender } } log = "VOTE;rep_wgoal;defender;wg_bring_into_the_fold;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_bring_into_the_fold_corporate owner = defender } } log = "VOTE;rep_wgoal;defender;wg_bring_into_the_fold_corporate;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_imperial_crusade owner = defender } } log = "VOTE;rep_wgoal;defender;wg_imperial_crusade;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_seize_council_seat owner = defender } } log = "VOTE;rep_wgoal;defender;wg_seize_council_seat;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_restore_the_community owner = defender } } log = "VOTE;rep_wgoal;defender;wg_restore_the_community;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_imperial_rebuke owner = defender } } log = "VOTE;rep_wgoal;defender;wg_imperial_rebuke;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_humiliation_imperium owner = defender } } log = "VOTE;rep_wgoal;defender;wg_humiliation_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_take_galatron_imperium owner = defender } } log = "VOTE;rep_wgoal;defender;wg_take_galatron_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_expel_corp_imperium owner = defender } } log = "VOTE;rep_wgoal;defender;wg_expel_corp_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_hostile_takeover_imperium owner = defender } } log = "VOTE;rep_wgoal;defender;wg_hostile_takeover_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_steal_galatron_imperium owner = defender } } log = "VOTE;rep_wgoal;defender;wg_steal_galatron_imperium;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_proxy_war owner = defender } } log = "VOTE;rep_wgoal;defender;wg_proxy_war;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_impose_ideology owner = defender } } log = "VOTE;rep_wgoal;defender;wg_impose_ideology;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_ideological_subjugation owner = defender } } log = "VOTE;rep_wgoal;defender;wg_ideological_subjugation;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_nomad_raid owner = defender } } log = "VOTE;rep_wgoal;defender;wg_nomad_raid;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_heirs_call_of_the_satrapies owner = defender } } log = "VOTE;rep_wgoal;defender;wg_heirs_call_of_the_satrapies;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_expel_nomads owner = defender } } log = "VOTE;rep_wgoal;defender;wg_expel_nomads;n=[Root.vote_r_n]" }
+	else_if = { limit = { using_war_goal = { type = wg_raid_contract owner = defender } } log = "VOTE;rep_wgoal;defender;wg_raid_contract;n=[Root.vote_r_n]" }
+	else_if = { limit = { OR = { using_war_goal = { type = wg_end_threat owner = defender } using_war_goal = { type = wg_end_threat_vs_ae_subjugation owner = defender } using_war_goal = { type = wg_end_threat_swarm owner = defender } using_war_goal = { type = wg_end_threat_psionics owner = defender } using_war_goal = { type = wg_end_threat_assimilators owner = defender } using_war_goal = { type = wg_assimilation owner = defender } using_war_goal = { type = wg_cleansing owner = defender } using_war_goal = { type = wg_absorption owner = defender } using_war_goal = { type = wg_assimilation_vs_fe owner = defender } using_war_goal = { type = wg_cleansing_vs_fe owner = defender } using_war_goal = { type = wg_absorption_vs_fe owner = defender } using_war_goal = { type = wg_colossus owner = defender } using_war_goal = { type = wg_end_threat_colossus owner = defender } using_war_goal = { type = wg_renegade_containment owner = defender } using_war_goal = { type = wg_end_threat_renegade_containment owner = defender } using_war_goal = { type = wg_revenge_for_eaten_star owner = defender } using_war_goal = { type = wg_end_threat_revenge_for_eaten_star owner = defender } using_war_goal = { type = wg_blaze owner = defender } using_war_goal = { type = wg_ae_total_war owner = defender } using_war_goal = { type = wg_end_threat_ae owner = defender } using_war_goal = { type = wg_end_threat_synth_queen owner = defender } using_war_goal = { type = wg_machine_uprising owner = defender } using_war_goal = { type = wg_war_in_heaven owner = defender } using_war_goal = { type = wg_declared_crisis owner = defender } using_war_goal = { type = wg_fotd_really_bad_contact owner = defender } using_war_goal = { type = wg_payback_wipe_them_out owner = defender } using_war_goal = { type = wg_wipe_them_out owner = defender } using_war_goal = { type = wg_end_threat_crisis owner = defender } using_war_goal = { type = wg_psionic_war owner = defender } using_war_goal = { type = wg_devour_total_war owner = defender } using_war_goal = { type = wg_eotc_total_war owner = defender } using_war_goal = { type = wg_total_war_against_eotc owner = defender } using_war_goal = { type = wg_end_threat_vs_heir_khan owner = defender } using_war_goal = { type = wg_end_threat_dyson_gun owner = defender } using_war_goal = { type = wg_fired_dyson_gun owner = defender } } } log = "VOTE;rep_wgoal;defender;total;n=[Root.vote_r_n]" }
 	if = { limit = { attacker_war_exhaustion >= 0.95 } log = "VOTE;rep_wexh;attacker;nearly 100%;n=[Root.vote_r_n]" }
 	else_if = { limit = { attacker_war_exhaustion >= 0.75 } log = "VOTE;rep_wexh;attacker;over 75%;n=[Root.vote_r_n]" }
 	else_if = { limit = { attacker_war_exhaustion >= 0.5 } log = "VOTE;rep_wexh;attacker;over 50%;n=[Root.vote_r_n]" }
@@ -4136,6 +4299,7 @@ country_event = {
 			if = { limit = { is_country_type = fallen_empire } log = "VOTE;rep_cflag;fallen_empire;n=[Root.vote_r_n]" }
 			if = { limit = { is_country_type = awakened_fallen_empire } log = "VOTE;rep_cflag;awakened_fallen_empire;n=[Root.vote_r_n]" }
 			if = { limit = { is_at_war_with = root } log = "VOTE;rep_cflag;war;n=[Root.vote_r_n]" }
+			if = { limit = { is_homicidal = yes } log = "VOTE;rep_cflag;exterminator;n=[Root.vote_r_n]" }
 			if = { limit = { has_rival = root } log = "VOTE;rep_cflag;they_rival_us;n=[Root.vote_r_n]" }
 			if = { limit = { root = { has_rival = prev } } log = "VOTE;rep_cflag;we_rival_them;n=[Root.vote_r_n]" }
 			if = { limit = { has_defensive_pact = root } log = "VOTE;rep_cflag;defensive_pact;n=[Root.vote_r_n]" }

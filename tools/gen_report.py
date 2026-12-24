@@ -86,14 +86,26 @@ resources = [k for k, _ in blocks('strategic_resources')]
 base_resources = {'energy', 'minerals', 'food', 'consumer_goods', 'alloys', 'unity', 'influence',
                   'physics_research', 'society_research', 'engineering_research'}
 extra_resources = [r for r in resources if r not in base_resources]
-market_resources = ['minerals', 'food', 'consumer_goods', 'alloys', 'volatile_motes', 'exotic_gases', 'rare_crystals',
+market_resources = ['energy', 'minerals', 'food', 'consumer_goods', 'alloys', 'volatile_motes', 'exotic_gases', 'rare_crystals',
                     'sr_living_metal', 'sr_zro', 'sr_dark_matter', 'nanites']
 starbase_sizes = ['starbase_citadel', 'starbase_starfortress', 'starbase_starhold', 'starbase_starport']
 citizenship = [k for k in keys('species_rights/citizenship_types') if k.startswith('citizenship_')]
 living = [k for k in keys('species_rights/living_standards') if k.startswith('living_standard_')]
 slavery = [k for k in keys('species_rights/slavery_types') if k.startswith('slavery_')]
 traditions = [k for k in keys('traditions') if k.endswith('_adopt')]
+finished_trees = sorted({k[:-len('_finish')] for k in keys('traditions') if k.endswith('_finish')})
 perks = [k for k in keys('ascension_perks') if k.startswith('ap_')]
+
+# Whether an expansion is installed decides what the adviser may recommend.
+expansions = ['Federations', 'Megacorp', 'Nemesis', 'Overlord', 'Apocalypse', 'The Machine Age',
+              'Galactic Paragons', 'BioGenesis', 'Leviathans Story Pack', 'Distant Stars Story Pack',
+              'Ancient Relics Story Pack', 'First Contact Story Pack', 'Cosmic Storms', 'Grand Archive', 'Nomads',
+              'Astral Planes', 'Shadows of the Shroud']
+
+# The goal of a war, which says what a status quo would do. Total wars all end alike: one line for them.
+war_goals = blocks('war_goals')
+total_goals = [k for k, b in war_goals if re.search(r'\btotal_war\s*=\s*yes', b)]
+normal_goals = [k for k, _ in war_goals if k not in total_goals]
 
 attitudes = ['friendly', 'cordial', 'protective', 'loyal', 'neutral', 'patronizing', 'domineering', 'dismissive',
              'unfriendly', 'hostile', 'angry', 'rival', 'threatened', 'disloyal', 'belligerent', 'imperious',
@@ -187,7 +199,10 @@ L = [
     known_power('all', 'relative_power'),
 ]
 exhaustion = [('0.95', 'nearly 100%'), ('0.75', 'over 75%'), ('0.5', 'over 50%'), ('0.25', 'over 25%')]
-war = [chain(exhaustion, lambda l, w=w: '%s_war_exhaustion >= %s' % (w, l[0]), lambda l, w=w: 'VOTE;rep_wexh;%s;%s' % (w, l[1]))
+goals = [chain(normal_goals, lambda k, w=w: 'using_war_goal = { type = %s owner = %s }' % (k, w), lambda k, w=w: 'VOTE;rep_wgoal;%s;%s' % (w, k))
+         + '\n\telse_if = { limit = { OR = { %s } } log = "VOTE;rep_wgoal;%s;total" }'
+         % (' '.join('using_war_goal = { type = %s owner = %s }' % (k, w) for k in total_goals), w) for w in ('attacker', 'defender')]
+war = goals + [chain(exhaustion, lambda l, w=w: '%s_war_exhaustion >= %s' % (w, l[0]), lambda l, w=w: 'VOTE;rep_wexh;%s;%s' % (w, l[1]))
        + '\n\telse = { log = "VOTE;rep_wexh;%s;low" }' % w for w in ('attacker', 'defender')]
 front = ['''	log = "VOTE;rep_front;[This.GetName]"
 	every_neighbor_system = {
@@ -200,15 +215,19 @@ front = ['''	log = "VOTE;rep_front;[This.GetName]"
 		if = { limit = { NOT = { has_access_fleet = root } } log = "VOTE;rep_nflag;no_access" }
 		if = { limit = { exists = starbase starbase = { exists = controller controller = { is_at_war_with = root } } } log = "VOTE;rep_nflag;enemy_held" }
 	}''']
+dlc = ['\tlog = "VOTE;rep_dlc;base"\n' + each(expansions, lambda k: 'host_has_dlc = "%s"' % k, lambda k: 'VOTE;rep_dlc;%s' % k)]
+finished = each(finished_trees, lambda k: 'has_tradition = %s_finish' % k, lambda k: 'VOTE;rep_tradfin;%s' % k)
 pieces = {
+    'expansions': dlc,
     'war': war, 'front': front,
-    'designation': L[0:1], 'species_rights': L[1:4], 'traditions': L[4:6], 'research': L[6:9], 'edicts': L[9:10],
+    'designation': L[0:1], 'species_rights': L[1:4], 'traditions': [finished] + L[4:6], 'research': L[6:9], 'edicts': L[9:10],
     'policies': L[10:11], 'resources': L[11:12], 'market': L[12:13], 'starbase_size': L[13:14], 'faction': L[14:16],
     'contact': L[16:21],
 }
 
 flags = [
     ('war', 'is_at_war_with = root'),
+    ('exterminator', 'is_homicidal = yes'),
     ('they_rival_us', 'has_rival = root'),
     ('we_rival_them', 'root = { has_rival = prev }'),
     ('defensive_pact', 'has_defensive_pact = root'),
@@ -247,6 +266,7 @@ country_event = {
 		if = { limit = { is_subject = yes } log = "VOTE;rep_flag;is_subject" }
 		if = { limit = { is_overlord = yes } log = "VOTE;rep_flag;has_subjects" }
 		if = { limit = { used_naval_capacity_percent > 1 } log = "VOTE;rep_flag;over_naval_capacity" }
+		vote_report_expansions = yes
 		vote_report_traditions = yes
 		vote_report_research = yes
 		vote_report_edicts = yes
@@ -410,7 +430,7 @@ for name, texts in pieces.items():
 # with the number of that item.
 ITEMS = 'planet|species|war|fleet|troops|front|near|leader|contact|faction|situation|mega|starbase'
 event = re.sub(r'(log = "VOTE;rep_(?:%s);)' % ITEMS, r'root = { change_variable = { which = vote_r_n value = 1 } } \1', event)
-event = re.sub(r'(log = "VOTE;rep_(?:%s|pdes|pflag|psp|pslave|scit|sliv|sslave|catt|cpow|cflag|fapp|fsup|sbsize|sbflag|wexh|nown|nflag|lflag);[^"]*)"' % ITEMS,
+event = re.sub(r'(log = "VOTE;rep_(?:%s|pdes|pflag|psp|pslave|scit|sliv|sslave|catt|cpow|cflag|fapp|fsup|sbsize|sbflag|wexh|wgoal|nown|nflag|lflag);[^"]*)"' % ITEMS,
                r'\1;n=[Root.vote_r_n]"', event)
 
 old = os.path.join(mod, 'common', 'scripted_effects', 'vote_report_effects.txt')

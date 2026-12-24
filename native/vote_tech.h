@@ -126,7 +126,7 @@ static std::string TechStatus(const std::string& key, const std::vector<std::str
     if (t.never) return "never drawn: only from events, debris or special projects";
     int gap = TierGap(t.area, t.tier);
     if (gap) return t.area + " tier " + std::to_string(t.tier) + " still closed, " + std::to_string(gap) + " more of tier " + std::to_string(t.tier - 1) + " needed";
-    return t.area + (t.rare ? ", rare card" : "");
+    return t.area + " tier " + std::to_string(t.tier) + ", tier already open" + (t.rare ? ", rare card" : "");
 }
 
 static std::string TechLine(const std::string& key, const std::vector<std::string>& now) {
@@ -182,10 +182,15 @@ static std::string RenderResearch(const std::vector<std::string>& now, const std
         { "more minerals", { "tech_mineral_purification_1", "tech_mineral_purification_2" } },
         { "better laboratories", { "tech_basic_science_lab_1", "tech_basic_science_lab_2", "tech_basic_science_lab_3" } },
         { "settling and improving worlds", { "tech_colonization_1", "tech_colonization_2", "tech_colonization_3", "tech_colonization_4", "tech_colonization_5" } },
-        { "better colony capitals", { "tech_colonial_centralization", "tech_galactic_administration" } },
+        { "better colony capitals", { "tech_colonial_centralization" } },
+        { "a third civic", { "tech_galactic_administration" } },
         { "robot workers", { "tech_robotic_workers", "tech_droid_workers", "tech_synthetic_workers" } },
         { "changing species' genes", { "tech_gene_tailoring" } },
         { "psionics", { "tech_psionic_theory" } },
+        { "implants", { "tech_integrated_cybernetics" } },
+        { "federations", { "tech_federation_code" } },
+        { "terraforming", { "tech_terrestrial_sculpting", "tech_ecological_adaptation" } },
+        { "one more card per draw", { "tech_self_aware_logic" } },
         { "habitats", { "tech_habitat_1" } },
         { "travel", { "tech_hyper_drive_2", "tech_hyper_drive_3", "tech_gateway_activation", "tech_jump_drive_1" } },
         { "megastructures", { "tech_mega_engineering" } },
