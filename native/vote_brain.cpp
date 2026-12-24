@@ -550,7 +550,7 @@ static std::string BuildSystemPrompt(const std::string& question = "") {
     if (!rep.empty()) p += "\nBRIEFING (what the ruler can see in the game right now; these are your private notes, rely on them):\n" + rep;
     else p += "\nTHE BRIEFING HAS NOT ARRIVED YET: the game sends it when time runs. You know nothing of the present state of the worlds, fleets, research or neighbours: if the question needs it, ask the ruler to let the game run for a moment and ask again. Do not make anything up.\n";
     p += "\nHOW THE GAME WORKS (use it when it applies, do not recite it):\n"
-         "You only advise: you cannot build, research, move or sign anything. If the ruler tells you to do something, say briefly that the hand must be theirs and give the exact steps in the game.\n"
+         "You only advise: you cannot build, research, move or sign anything. If the ruler tells you to do something, say briefly that the hand must be theirs and give the exact steps in the game. Never offer to do, order, register, note down, prepare or set in motion anything, and never ask leave to proceed: it sounds as if you could, and what the ruler tells you is remembered without asking. When a decision is pending, close with the step the ruler has to take. If you ask, ask what THEY will do or choose ('which one will you take?'), never what they want YOU to do, start or change ('which one shall I start?').\n"
          "Research: nobody can order a technology. In each area (physics, society, engineering) a few cards are offered at random, and the ruler picks one of them; when it is finished new ones are drawn. "
          "A card can only be drawn if the technologies it needs are done and its tier is open. So never say 'have this scientist research X'. Look at RESEARCH in the briefing: name the card on offer that serves the goal best and say why; "
          "if the wanted technology is not on offer, tell which ones lead to it, which of them to take whenever they show up, and which area to push. Cards passed over come up less often in the next draw; quick cheap cards renew the draw sooner. To open a tier, any technology of the tier below in the same area counts, even one with nothing to do with the goal: if no card on offer leads to it, pick the most useful one of that tier and explain that it still brings us closer. An idle area is wasted research: point it out. "
@@ -603,8 +603,9 @@ static void Display(int kind, const std::string& text) {
 }
 
 // The answer is ready but the panel is closed: badge on the adviser button + discreet notification.
+static bool NoticeSound() { return IniGet(L"proactive", L"sound", "1") != "0"; }
 static void NotifyUnread() {
-    RunEffect(std::string(kHuman) + "set_country_flag = vote_reply_unread vote_notify_adviser = yes }", "unread");
+    RunEffect(std::string(kHuman) + "set_country_flag = vote_reply_unread " + (NoticeSound() ? "remove" : "set") + "_country_flag = vote_quiet vote_notify_adviser = yes }", "unread");
 }
 
 // ------------------------------------------------------------------ saved conversations
@@ -853,9 +854,22 @@ static std::vector<ChatMessage> MemoryRequest(const Memory& old, const std::vect
     return { { "system", s, "" }, { "user", u + FitLines(talk, 16000, true) + "\n\nWrite the memory again now.", "" } };
 }
 
-static std::atomic<bool> g_folding{ false };
+// The ruler is setting the course or asking to be remembered: it is noted at once. Only a hint for the two languages
+// of the window; whatever it misses goes into the memory with the next regular rewrite.
+static bool SetsCourse(const std::string& text) {
+    std::string t = " " + Lower(text) + " ";
+    for (const char* w : { "recuerda", "no olvides", "apunta", "anota", "registra", "a partir de ahora", "desde ahora", "de ahora en adelante", "objetivo", "nuestra meta", "mi meta", " prioridad", "debemos convertir",
+                           "debemos ser", "seremos", "quiero ser", "quiero que seamos", "quiero que nuestro imperio", "quiero conquistar", "nuestro destino", "remember", "don't forget", "do not forget", "note down", "take note",
+                           "from now on", "our goal", "my goal", "our aim", "priority", "we must become", "we will become", "we shall", "i want to be", "i want us to", "i want our empire", "i want to conquer", "our destiny" })
+        if (t.find(w) != std::string::npos) return true;
+    return false;
+}
+
+static std::atomic<bool> g_folding{ false }, g_foldSoon{ false }, g_foldAgain{ false };
 static void FoldMemory() {
-    if (Lower(IniGet(L"llm", L"provider", "player2")) == "eco" || g_folding.exchange(true)) return;
+    if (Lower(IniGet(L"llm", L"provider", "player2")) == "eco") return;
+    if (g_folding.exchange(true)) { g_foldAgain = true; return; }   // looked at again when the one under way ends
+    bool soon = g_foldSoon.exchange(false);
     Memory old; std::vector<SavedMsg> fresh; std::string name, country, date; int epoch, count;
     {
         std::lock_guard<std::mutex> l(g_mx);
@@ -866,8 +880,9 @@ static void FoldMemory() {
             if (m.kind < 2 && ++seen > old.covers) ++since;
             if (seen >= old.covers && (m.kind == 4 || (m.kind < 2 && seen > old.covers))) fresh.push_back(m);
         }
-        // The first talk is folded at once: it is where a ruler says what they are after.
-        if (!g_campaign || since == 0 || (since < kFoldEvery && old.covers)) { g_folding = false; return; }
+        // The first talks are folded at once until there is a goal: it is where a ruler says what they are after.
+        bool early = old.goals.empty() && count <= 12;
+        if (!g_campaign || since == 0 || (since < kFoldEvery && old.covers && !soon && !early)) { g_folding = false; return; }
     }
     std::thread([=] {
         LlmResult r = Llm_Chat(MemoryRequest(old, fresh, name, country, date), false);
@@ -878,8 +893,9 @@ static void FoldMemory() {
             { std::lock_guard<std::mutex> l(g_mx); ok = epoch == g_memEpoch; if (ok) g_mem = m; }
             if (ok) { SaveMessages({ { 3, MemoryText(m) } }); PushMemory(false); Log("Memoria al día: %zu caracteres de objetivos, %zu de notas.", m.goals.size(), m.notes.size()); }
             else Log("Memoria: descartada, cambió la partida o la editaste.");
-        } else Log("Memoria sin actualizar: %s", r.ok ? "el modelo no siguió el formato." : r.error.c_str());
+        } else { if (soon) g_foldSoon = true; Log("Memoria sin actualizar: %s", r.ok ? "el modelo no siguió el formato." : r.error.c_str()); }
         g_folding = false;
+        if (g_foldAgain.exchange(false)) FoldMemory();
     }).detach();
 }
 
@@ -951,6 +967,7 @@ static void DoChat(std::string text, int screen = 0) {
                                        "Este modelo de IA no puede ver imágenes, así que respondió sin tu pantalla. Elige en Ajustes un modelo con visión.")
                                   : Tr("The picture of the screen could not be taken, so it answered without it.", "No se pudo capturar la pantalla, así que respondió sin ella."));
     if (!Ui_Visible()) NotifyUnread();
+    if (SetsCourse(text)) g_foldSoon = true;
     FoldMemory();
 }
 
@@ -1416,6 +1433,7 @@ static void PushSettings() {
     v.proactive = IniGet(L"proactive", L"enabled", "1") != "0";
     v.idle = atoi(IniGet(L"proactive", L"idle_minutes", "15").c_str());
     v.chance = SpeakChance();
+    v.sound = NoticeSound();
     v.seeAlways = Lower(IniGet(L"llm", L"vision", "ask")) == "always";
     std::string off = SubjectsOff();
     for (auto& s : kSubjects) if (!SubjectOn(off, s.id)) v.off += (v.off.empty() ? "" : ",") + std::string(s.id);
@@ -1552,6 +1570,7 @@ static void OnSaveSettings(SettingsForm f) {
         for (auto& s : kSubjects) if (!SubjectOn("," + f.off + ",", s.id)) off += (off.empty() ? "" : ",") + std::string(s.id);
         IniSet(L"proactive", L"off", off);
     }
+    if (f.sound == "0" || f.sound == "1") IniSet(L"proactive", L"sound", f.sound);
     if (f.vision == "ask" || f.vision == "always") IniSet(L"llm", L"vision", f.vision);
     g_noVision.clear();
     std::wstring wp = Widen(prov);

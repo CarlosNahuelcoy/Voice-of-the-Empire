@@ -179,12 +179,24 @@ vote_log_state = {
 # Discreet notification: the adviser has something to say (see the proactive remarks in the DLL).
 vote_notify_adviser = {
 	vote_find_adviser = yes
-	create_message = {
-		type = VOTE_ADVISER_MESSAGE
-		localization = vote_message_desc
-		days = 30
-		target = this
-		variable = { type = name localization = ADVISER scope = event_target:vote_adviser }
+	if = {
+		limit = { has_country_flag = vote_quiet }	# set by the DLL when the player turns the sound off
+		create_message = {
+			type = VOTE_ADVISER_MESSAGE_QUIET
+			localization = vote_message_desc
+			days = 30
+			target = this
+			variable = { type = name localization = ADVISER scope = event_target:vote_adviser }
+		}
+	}
+	else = {
+		create_message = {
+			type = VOTE_ADVISER_MESSAGE
+			localization = vote_message_desc
+			days = 30
+			target = this
+			variable = { type = name localization = ADVISER scope = event_target:vote_adviser }
+		}
 	}
 }
 

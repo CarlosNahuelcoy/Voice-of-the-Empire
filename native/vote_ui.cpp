@@ -77,7 +77,7 @@ static void OnLine(const std::string& line) {
         if (cmd == "saveAdviser" && g_cb.onSaveAdviser) { g_cb.onSaveAdviser(AdviserForm{ at(1), atoi(at(2).c_str()), at(3) }); return; }
         if (cmd == "saveSettings" && g_cb.onSaveSettings) {
             SettingsForm s; s.provider = at(1); s.model = Trim(at(2)); s.key = Trim(at(3)); s.url = Trim(at(4));
-            s.proactive = at(5) == "1"; s.idle = atoi(at(6).c_str()); s.test = at(7) == "1"; s.chance = atoi(at(8).c_str()); s.off = at(9); s.vision = at(10);
+            s.proactive = at(5) == "1"; s.idle = atoi(at(6).c_str()); s.test = at(7) == "1"; s.chance = atoi(at(8).c_str()); s.off = at(9); s.vision = at(10); s.sound = at(11);
             g_cb.onSaveSettings(s); return;
         }
         if (cmd == "saveMemory" && g_cb.onSaveMemory) { g_cb.onSaveMemory(at(1), at(2)); return; }
@@ -225,7 +225,7 @@ void Ui_SetAdviser(const AdviserView& a, bool refill) {
 void Ui_SetSettings(const SettingsView& s) {
     Send("{\"t\":\"settings\",\"provider\":" + J(s.provider) + ",\"model\":" + J(s.model) + ",\"url\":" + J(s.url) +
          ",\"summary\":" + J(s.summary) + ",\"proactive\":" + (s.proactive ? "true" : "false") + ",\"idle\":" + std::to_string(s.idle) +
-         ",\"chance\":" + std::to_string(s.chance) + ",\"off\":" + J(s.off) + ",\"vision\":" + (s.seeAlways ? "\"always\"" : "\"ask\"") + "}");
+         ",\"chance\":" + std::to_string(s.chance) + ",\"off\":" + J(s.off) + ",\"vision\":" + (s.seeAlways ? "\"always\"" : "\"ask\"") + ",\"sound\":" + (s.sound ? "true" : "false") + "}");
 }
 void Ui_SetMemory(const std::string& goals, const std::string& notes, bool refill) {
     Send("{\"t\":\"memory\",\"goals\":" + J(goals) + ",\"notes\":" + J(notes) + ",\"refill\":" + (refill ? "true" : "false") + "}");

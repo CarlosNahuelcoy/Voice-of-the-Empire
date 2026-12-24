@@ -5,6 +5,7 @@
  vote_message_title:0 "Your adviser wants a word"
  vote_message_desc:0 "§Y$ADVISER$§! has something to tell you. Click the adviser button in the bottom bar to read it."
  vote_message_setting:0 "Voice of the Empire: adviser remarks"
+ vote_message_setting_quiet:0 "Voice of the Empire: adviser remarks (no sound)"
  vote_nodll_title:0 "你的顾问听不到你"
  vote_nodll_desc:0 "Voice of the Empire 需要一个小程序，Steam 创意工坊和模组管理器都无法安装它。请从模组页面的链接下载并解压 zip，关闭游戏，然后打开名为 Install 的文件。"
  vote_nodll_ok:0 "明白了"

@@ -49,7 +49,8 @@ const ES = {
   'Choose at least one subject, or it will say nothing on its own.': 'Elige al menos un tema, o no dirá nada por su cuenta.',
   'Save and test': 'Guardar y probar',
   'Saving…': 'Guardando…', 'Testing the connection…': 'Probando la conexión…', 'You': 'Tú',
-  'What do you want to clear?': '¿Qué quieres borrar?', 'Only the conversation': 'Solo la conversación', 'Cancel': 'Cancelar', 'The conversation and the memory': 'La conversación y la memoria',
+  'What do you want to clear?': '¿Qué quieres borrar?', 'Only the conversation': 'Solo la conversación',
+  'Sound of the notice when it has something to tell you': 'Sonido del aviso cuando tiene algo que decirte', 'Cancel': 'Cancelar', 'The conversation and the memory': 'La conversación y la memoria',
   'Your adviser still remembers your goals and what you have been through.': 'Tu consejero seguirá recordando tus objetivos y lo que habéis vivido.',
   'Your adviser forgets everything about this campaign and starts from scratch. This cannot be undone.': 'Tu consejero olvida todo lo de esta partida y empieza de cero. No se puede deshacer.',
   'Memory': 'Memoria', 'Your goals and your role': 'Tus objetivos y tu papel', 'What it remembers': 'Lo que recuerda',
@@ -90,7 +91,7 @@ function hideWindow() { if (host) host.postMessage('hide'); }
 
 // ---------------------------------------------------------------- state
 const S = { page: 0, you: 'You', name: '', info: '', persona: 0, gender: '', portrait: '', species: '',
-  cats: [], index: {}, cat: '', provider: 'player2', proactive: '1', idle: '15', chance: 10, off: [], vision: 'ask', visionPick: 'ask' };
+  cats: [], index: {}, cat: '', provider: 'player2', proactive: '1', sound: '1', idle: '15', chance: 10, off: [], vision: 'ask', visionPick: 'ask' };
 const CATS = { HUM: 'Humanoid', MAM: 'Mammalian', REP: 'Reptilian', AVI: 'Avian', ART: 'Arthropoid', MOL: 'Molluscoid', FUN: 'Fungoid',
   PLANT: 'Plantoid', LITHOID: 'Lithoid', NECROID: 'Necroid', AQUATIC: 'Aquatic', TOX: 'Toxoid', MACHINE: 'Machine',
   CYBERNETIC: 'Cybernetic', SYNTH: 'Synthetic', PSIONIC: 'Psionic', INF: 'Thermophile', BIOGENESIS_CAT: 'BioGenesis' };
@@ -296,14 +297,14 @@ function seg(id, key) {
   $$('#' + id + ' button').forEach((b) => b.addEventListener('click', () => { S[key] = b.dataset.v; markSeg(id, key); }));
 }
 function markSeg(id, key) { $$('#' + id + ' button').forEach((b) => b.classList.toggle('on', b.dataset.v === String(S[key]))); }
-seg('proactive', 'proactive'); seg('idle', 'idle');
+seg('proactive', 'proactive'); seg('sound', 'sound'); seg('idle', 'idle');
 $$('#proactive button').forEach((b) => b.addEventListener('click', markTalk));
 $$('#subjects button').forEach((b) => b.addEventListener('click', () => {
   const s = b.dataset.s; S.off = S.off.includes(s) ? S.off.filter((x) => x !== s) : [...S.off, s]; markTalk();
 }));
 $('#chance').addEventListener('input', () => { S.chance = +$('#chance').value; markTalk(); });
 function markTalk() {
-  markSeg('proactive', 'proactive'); markSeg('idle', 'idle');
+  markSeg('proactive', 'proactive'); markSeg('sound', 'sound'); markSeg('idle', 'idle');
   $('#talkMore').classList.toggle('dim', S.proactive !== '1');
   const all = $$('#subjects button'); all.forEach((b) => b.classList.toggle('on', !S.off.includes(b.dataset.s)));
   const none = all.every((b) => S.off.includes(b.dataset.s));
@@ -334,7 +335,7 @@ function markVision() {   // S.visionPick: chosen on this page; S.vision: saved,
 function saveSettings(test) {
   const st = $('#cfgStatus'); st.classList.remove('bad');
   st.textContent = T(test ? 'Testing the connection…' : 'Saving…');
-  send('saveSettings', S.provider, $('#model').value, $('#key').value, $('#url').value, S.proactive, S.idle, test ? 1 : 0, S.chance, S.off.join(','), S.visionPick);
+  send('saveSettings', S.provider, $('#model').value, $('#key').value, $('#url').value, S.proactive, S.idle, test ? 1 : 0, S.chance, S.off.join(','), S.visionPick, S.sound);
   $('#key').value = '';
 }
 $('#saveCfg').addEventListener('click', () => saveSettings(false));
@@ -362,7 +363,7 @@ function onMessage(m) {
       }
       break;
     case 'settings':
-      S.provider = m.provider || 'player2'; S.proactive = m.proactive ? '1' : '0'; S.idle = String(m.idle || 15);
+      S.provider = m.provider || 'player2'; S.proactive = m.proactive ? '1' : '0'; S.idle = String(m.idle || 15); S.sound = m.sound === false ? '0' : '1';
       S.chance = m.chance || 10; S.off = (m.off || '').split(',').filter(Boolean);
       S.vision = S.visionPick = m.vision === 'always' ? 'always' : 'ask';
       $('#model').value = m.model || ''; $('#url').value = m.url || ''; $('#key').value = '';

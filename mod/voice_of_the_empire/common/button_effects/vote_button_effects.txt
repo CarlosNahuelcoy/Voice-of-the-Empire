@@ -4,7 +4,10 @@
 
 # Badge over the button: only visible while the adviser has said something you have not read.
 vote_open_adviser_badge_effect = {
-	potential = { from = { has_country_flag = vote_reply_unread } }
+	potential = {
+		exists = from	# no country yet in the main menu
+		from = { has_country_flag = vote_reply_unread }
+	}
 	allow = { always = yes }
 	effect = {
 		hidden_effect = {

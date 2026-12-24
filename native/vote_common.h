@@ -8,7 +8,7 @@
 #include <map>
 #include <functional>
 
-#define VOTE_BRIDGE_VERSION "0.9.0"
+#define VOTE_BRIDGE_VERSION "0.9.1"
 
 // ---- vote_bridge.cpp
 void Log(const char* fmt, ...);
@@ -30,9 +30,9 @@ void KeepGameShown();   // the game must not minimize itself when the adviser wi
 // ---- the adviser window: a separate program (vote_overlay.exe) driven by vote_ui.cpp
 // Chat entry kinds: 0 = the ruler, 1 = the adviser, 2 = note (errors, "thinking...").
 struct AdviserForm { std::string name; int persona = 0; std::string prompt; };
-struct SettingsForm { std::string provider, model, key, url; bool proactive = true; int idle = 15; bool test = false; int chance = 0; std::string off, vision; };
+struct SettingsForm { std::string provider, model, key, url; bool proactive = true; int idle = 15; bool test = false; int chance = 0; std::string off, vision, sound; };
 struct AdviserView { std::string name, info, prompt; int persona = 0; };
-struct SettingsView { std::string provider, model, url, summary; bool proactive = true; int idle = 15, chance = 10; std::string off; bool seeAlways = false; };   // off: subjects it keeps quiet about; seeAlways: the screen goes with each message
+struct SettingsView { std::string provider, model, url, summary; bool proactive = true; int idle = 15, chance = 10; std::string off; bool seeAlways = false, sound = true; };   // off: subjects it keeps quiet about; seeAlways: the screen goes with each message
 struct UiCallbacks {
     std::function<void(std::string, int)> onSend;   // text, and a picture of the game: 0 no, 1 shown by the player, 2 by itself
     std::function<void(bool)> onClear;   // true: the memory of this campaign too
