@@ -2,6 +2,7 @@
 // la identidad del imperio, el historial y la personalidad, llama al LLM y devuelve la respuesta a
 // la ventana del consejero (vote_ui.cpp + vote_overlay.exe).
 #include "vote_common.h"
+#include "vote_topics.h"
 #include <deque>
 #include <set>
 #include <mutex>
@@ -576,6 +577,24 @@ static std::string EnvoySources() {
     return Named(p);
 }
 
+// How a war with a known goal ends for us, in place of the general rule; empty if it cannot be told. The caller holds g_mx.
+static std::string ThisWarsEnd(const EmpireReport& R) {
+    auto wars = R.lists.find("war");
+    if (wars == R.lists.end() || wars->second.size() != 1) return "";
+    const RepItem& w = wars->second[0];
+    std::string us = g_state.count("country") ? g_state["country"] : "", goal = Kv(w.kv, "goal_attacker"), foe = Kv(w.kv, "attacker");
+    if (goal.empty() || us.empty() || Kv(w.kv, "defender") != us) return "";
+    std::vector<std::string> lost; auto planets = R.lists.find("planet");
+    if (planets != R.lists.end()) for (auto& x : planets->second) if (std::find(x.notes.begin(), x.notes.end(), "occupied_by_enemy") != x.notes.end()) lost.push_back(x.name);
+    std::string which = lost.empty() ? "" : " (now " + Join(lost) + ")";
+    if (goal == "total") return "THIS WAR is a total war that " + foe + " makes on us: there is no surrender, and what each side occupies it keeps. ";
+    if (WarGoal(goal).find("NEW SUBJECT") != std::string::npos)
+        return "IN THIS WAR " + foe + " attacks us to make us its subject, so a STATUS QUO does NOT leave things as they are and does NOT give our worlds back: every world of ours that it occupies on that day" + which +
+               " IS LOST TO US FOR GOOD and becomes a new subject of " + foe + "; what it does not occupy stays ours and free. Tell the ruler so whenever a status quo or the end of the war is spoken of. "
+               "If we can REALLY retake those worlds, do it first; against a far stronger enemy do not wait for that: losing them now is better than losing more or becoming its vassal. ";
+    return "IN THIS WAR we are the ones attacked, by " + foe + ": in a STATUS QUO it keeps only the systems that it occupies AND had claimed; the other occupied ones come back to us, and we need no claims on what is ours. ";
+}
+
 static std::string GameRules() {
     const bool machine = Has(g_id.flags, "machine") || g_id.authority == "auth_machine_intelligence";
     const bool hive = Has(g_id.flags, "hive") || g_id.authority == "auth_hive_mind", gestalt = machine || hive;
@@ -605,7 +624,7 @@ static std::string GameRules() {
     if (!machine) p += "Food: {district_farming}. ";
     p += std::string("Each has one booster building per world: {building_energy_grid}, {building_mineral_purification_plant}") + (machine ? "" : ", {building_food_processing_facility}") + " (the district must first take its own specialisation, which needs a technology). Mining stations over deposits, built by construction ships, also give energy and minerals. Alloys: the {zone_foundry} specialisation and {building_foundry_1}; they use up minerals, so never call minerals plentiful when they are falling. ";
     if (!gestalt) p += "Consumer goods: {zone_factory} and {building_factory_1}, also from minerals; researchers and administrators use them up. The policy {policy_economic_policy} trades alloys against consumer goods, a quarter either way. Unity: {zone_unity} (a specialisation of the city district) and {building_bureaucratic_1} (a building; temples if we are spiritualists), and contented factions. ";
-    p += "Rare resources (motes, gases, crystals): once their technology is done, {building_chemical_plant}, {building_refinery} and {building_crystal_plant}, one per world, on worlds FULL of industrial jobs (they need no deposit, only minerals); or a mining station over a deposit; or buy them, but only once we have some income of that resource or the galactic market exists. Living metal, zro and dark matter: the market (same condition), or a station over a deposit in our space (the card for living metal only comes up if we have such a deposit). Nanites are not sold: they come from the L-Cluster" + std::string(machine ? " or from our own nanotech ascension" : "") + ". "
+    p += "Rare resources (motes, gases, crystals): once their technology is done, {building_chemical_plant}, {building_refinery} and {building_crystal_plant}, one per world, on worlds FULL of industrial jobs (they need no deposit, only minerals); or a mining station over a deposit (this too asks for the technology of that resource); or buy them, but only once we have some income of that resource or the galactic market exists. Living metal, zro and dark matter: the market (same condition), or a station over a deposit in our space (the card for living metal only comes up if we have such a deposit). Nanites are not sold: they come from the L-Cluster" + std::string(machine ? " or from our own nanotech ascension" : "") + ". "
          "Ordinary districts and buildings cost minerals, never energy; energy pays upkeep, resettlement and terraforming: an EMPTY world inside our borders needs only {tech_terrestrial_sculpting}; an inhabited one, {tech_ecological_adaptation}.\n"
          "Shortages: a negative month covered by the store is harmless while it lasts, so say how long that is. With the store empty a crisis grows month by month: without energy ships fight badly, without minerals the foundries lose a third to three quarters" + std::string(machine ? "" : hive ? ", without food pops grow less" : ", without food pops grow less and are unhappy") + (gestalt ? "" : ", without consumer goods research and unity fall") + ", without alloys all work yields less, and in the end comes bankruptcy, which costs half the warships. Any month that is not negative makes it recede, so a small purchase may be enough while production is built.\n";
     // trade
@@ -657,7 +676,7 @@ static std::string GameRules() {
         p += machine ? "{ap_synthetic_age}" : hive ? "{ap_engineered_evolution} (genes) or {ap_organo_machine_interfacing} (implants, {tech_integrated_cybernetics})"
             : "{ap_engineered_evolution} (genes, {tech_gene_tailoring}, society tier 3), {ap_the_flesh_is_weak} (implants, {tech_integrated_cybernetics}, engineering tier 2), {ap_synthetic_evolution} (we become machines, {tech_synthetic_workers}, engineering tier 4, rare) or {ap_mind_over_matter} (psionics, {tech_psionic_theory}, society tier 3; open to anyone, the card is likelier for spiritualists)";
         p += ". All of them are good: choose by the ruler's character.\n"
-             "Leaders and government: leaders are hired with unity in their window; there are only scientists, officials and commanders, three of each at first, more with some traditions and technologies (above the limit, the upkeep of all of that kind rises and they learn less); level 10 at most. The council seat for research must not be EMPTY (a quarter of the research is lost). But whoever holds a seat works elsewhere at the same time: he can be sent with a ship, a fleet or to a world WITHOUT leaving it, so never keep anyone at home because of the seat. Every empire has a council and agendas from the start, whatever its traditions: an agenda, one at a time, gives a little while it is prepared and much for ten years once launched" + std::string(gestalt ? "" : "; new seats come from the agenda {council_agenda_agenda_unlock_slot_name}") + ". " + std::string(gestalt ? "Civics" : "Civics and authority") + " are changed by REFORMING the government (in its window): ten unity per point of empire size, and then not again for TWENTY years. A third civic needs the TECHNOLOGY {tech_galactic_administration} (society tier 3, after {tech_colonial_centralization}): reform only once it is researched. " + std::string(gestalt ? "" : "Ethics are changed by embracing a faction with over a fifth of the support (5000 unity), not by reforming; ") + "a policy, once changed, is fixed for ten years.\n";
+             "Leaders and government: leaders are hired with unity in their window; there are only scientists, officials and commanders, three of each at first, more with some traditions and technologies (above the limit, the upkeep of all of that kind rises and they learn less); level 10 at most. " + std::string(gestalt ? "" : "The council seat for research must not be EMPTY (a quarter of the research is lost). But whoever holds a seat works elsewhere at the same time: he can be sent with a ship, a fleet or to a world WITHOUT leaving it, so never keep anyone at home because of the seat. ") + "Every empire has a council and agendas from the start, whatever its traditions: an agenda, one at a time, gives a little while it is prepared and much for ten years once launched" + std::string(gestalt ? "" : "; new seats come from the agenda {council_agenda_agenda_unlock_slot_name}") + ". " + std::string(gestalt ? "Civics" : "Civics and authority") + " are changed by REFORMING the government (in its window): ten unity per point of empire size, and then not again for TWENTY years. A third civic needs the TECHNOLOGY {tech_galactic_administration} (society tier 3, after {tech_colonial_centralization}): reform only once it is researched. " + std::string(gestalt ? "" : "Ethics are changed by embracing a faction with over a fifth of the support (5000 unity), not by reforming; ") + "a policy, once changed, is fixed for ten years.\n";
     }
     // space
     p += "Colonies: a science ship surveys the system (it can be set to explore by itself from the first day), a construction ship builds an outpost there (alloys and influence), and then the colony ship is ordered from the window of the planet to be colonised or from the expansion planner (" + std::string(machine ? "200 alloys and 500 energy" : hive ? "200 alloys and 500 food" : "200 alloys, 200 food and 200 consumer goods") + "). The world must suit our species: high habitability first. An outpost never turns into a colony. Take first the passages towards neighbours, then good worlds and rich deposits. "
@@ -684,11 +703,16 @@ static std::string GameRules() {
          "End-game crisis: with the default dates it does not come in 2400 but usually from 2450 on, or from 2425 if any empire has jump drives or no fallen empire is left; by chance, every five years. Naval capacity full, thousands of alloys in store, repeatable technologies, and design against the one that comes: {CRISIS_TYPE_PRETHORYN}, armour and point defence on us, lasers and plasma against its armour (it has no shields); {crisis.1007.name}, shields and NOT armour on us (their weapons hardly hurt shields; no point defence is needed), and kinetic weapons against theirs; destroy the anchors they build, for the portal cannot be harmed while one stands; Contingency, shields and mixed weapons, and all its machine worlds must be destroyed" + std::string(dlc("The Machine Age") ? "; Cetana, finish her special projects before sending any fleet into her storm" : "") + ".\n"
          "Other dangers: fallen empires, even asleep, threaten whoever settles their holy worlds or their border or offends their creed: give way until we match them. They may AWAKEN from the end-game year itself (2400 by default, long before the usual crisis), once any empire passes about 70000 of fleet power or takes one of their worlds; by chance, after decades on average. If two awaken as enemies there is a War in Heaven: one may join either as its subject, stay out, or fight both. The Great Khan may rise from the mid-game (about 2303) on: whoever cannot beat him can submit: it keeps its worlds, pays nearly a third of the basic output and of naval capacity, and joins his wars. L-Gates are the only way into the L-Cluster, where nanites are; they need seven insights (anomalies, a repeatable engineering technology, minor artifacts), then their own technology and a project at the gate. What is inside varies: a nanite swarm that attacks everybody (one time in three), dragons, an empire or nothing: have fleets ready.\n"
          "The game itself: a precursor is an extinct civilisation whose traces are found by exploring (anomalies, digs), not an ascension path. Achievements are blocked by console commands and by mods that change the checksum; ironman is needed for only one. The type of end-game crisis is random unless it was fixed in galaxy setup, where storms, empires and worlds are also set. If the game itself runs slowly (lag), next time a smaller galaxy with fewer empires and habitable worlds.\n";
+    std::string end = ThisWarsEnd(R);
+    size_t from = p.find("FIRST LOOK AT THE GOAL OF THE ATTACKER"), to = p.find("SURRENDER costs more");
+    if (!end.empty() && from != std::string::npos && to != std::string::npos && from < to) p.replace(from, to - from, end);
     return Named(p);
 }
 
 // The language of the question, when a few everyday words leave no doubt: told at the end of the prompt, because
 // small models follow the language of the names in the briefing instead of the one the ruler writes in.
+#include "vote_answers.h"
+
 static std::string WrittenIn(const std::string& text) {
     static const std::vector<std::pair<const char*, std::set<std::string>>> langs = {
         { "English", { "the", "is", "are", "what", "how", "why", "should", "do", "does", "my", "can", "which", "when", "i", "we", "our", "of", "and", "to", "it", "you", "your", "with" } },
@@ -718,7 +742,8 @@ static std::string CommonWords() {
     return v.empty() ? "" : " When you answer in " + LanguageName(GameLanguage()) + ", these are the words of the game: " + Join(v) + ".";
 }
 
-static std::string BuildSystemPrompt(const std::string& question = "") {
+// `about`: what the talk is about, if it is known: the question and what was said just before, or the matter of a remark.
+static std::string BuildSystemPrompt(const std::string& question = "", const std::string& about = "") {
     std::string being = BeingForPrompt(), manners = MannersForPrompt();
     std::lock_guard<std::mutex> lock(g_mx);
     std::string name = g_adviser.count("name") ? g_adviser["name"] : "the adviser";
@@ -770,7 +795,8 @@ static std::string BuildSystemPrompt(const std::string& question = "") {
     else p += "\nTHE BRIEFING HAS NOT ARRIVED YET: the game sends it when time runs. You know nothing of the present state of the worlds, fleets, research or neighbours: if the question needs it, ask the ruler to let the game run for a moment and ask again. Do not make anything up.\n";
     p += "\nHOW THE GAME WORKS (use it when it applies, do not recite it):\n"
          "You only advise: you cannot build, research, move or sign anything. If the ruler tells you to do something, say briefly that the hand must be theirs and give the exact steps in the game. Never offer to do, order, register, note down, prepare or set in motion anything, and never ask leave to proceed: it sounds as if you could, and what the ruler tells you is remembered without asking. When a decision is pending, close with the step the ruler has to take. If you ask, ask what THEY will do or choose ('which one will you take?'), never what they want YOU to do, start or change ('which one shall I start?').\n"
-         "Research: nobody can order a technology. In each area (physics, society, engineering) a few cards are offered at random, and the ruler picks one of them; when it is finished new ones are drawn. "
+         "Words: unity is a resource (for traditions, edicts, leaders and reforms), not the population nor a world, even if a world of ours has the same name; make clear which one you mean. Pops are counted one by one: a few hundred are a small group, and a world has thousands.\n";
+    std::string how = "Research: nobody can order a technology. In each area (physics, society, engineering) a few cards are offered at random, and the ruler picks one of them; when it is finished new ones are drawn. "
          "A card can only be drawn if the technologies it needs are done and its tier is open. So never say 'have this scientist research X'. Look at RESEARCH in the briefing: name the card on offer that serves the goal best and say why; "
          "if the wanted technology is not on offer, tell which ones lead to it, which of them to take whenever they show up, and which area to push. Cards passed over come up less often in the next draw; quick cheap cards renew the draw sooner. To open a tier, six technologies of the tier below in the same area are needed, and any of them counts, even one with nothing to do with the goal: if no card on offer leads to it, pick the most useful one of that tier and explain that it still brings us closer. An idle area advances nothing (what it makes is stored and speeds up later studies): point it out. At war, or with one near, the best cards are weapons, armour, shields and starbases, and naval capacity only if ours is nearly full; not distant goals. "
          "Say in general terms 'we should lean towards engineering, to reach the cruisers' rather than promise a date. Use the names of the cards exactly as the ruler sees them (the ones outside the brackets). Never guess from its name where a card leads: only the roads of the briefing say it. "
@@ -780,13 +806,16 @@ static std::string BuildSystemPrompt(const std::string& question = "") {
          "Only those in the list of Leaders are in our service: anyone else in your memory has died or left, do not give them tasks.\n"
          "Envoys: they are the ones who build spy networks, improve or harm relations and handle first contact. They are a small group apart from the Leaders (most empires have two): no leader can be made an envoy, and spies are not recruited. "
          "The ruler sends them from the window of each empire we have contact with. You do not know how many are free: tell the ruler to look, and if all are busy one must be called back. More of them come from " + EnvoySources() + ". In a federation and in the galactic community we are represented by an official from the Leaders, not by an envoy.\n"
-         "Words: unity is a resource (for traditions, edicts, leaders and reforms), not the population nor a world, even if a world of ours has the same name; make clear which one you mean. Pops are counted one by one: a few hundred are a small group, and a world has thousands.\n"
          "Other empires: to learn the strength of another empire, set up an embassy there (it costs no envoy; impossible with rivals), have an envoy build a spy network in it, sign a research or defensive pact with it, or be together in the galactic community; science ships do not reveal it. The briefing does not list science or construction ships of ours: never say that we have none. How many fleets an enemy has is seen on the map, where they come within the range of our worlds, starbases and ships. Where the briefing says that a strength is UNKNOWN, neither you nor the ruler can know it for certain now: say so if it matters, do not repeat comparisons you made earlier as if they were facts, and judge only by what has been seen (battles, worlds lost), making clear that it is a guess.";
-    p += "\n" + GameRules();
+    std::string rules = GameRules(), tail;
     if (rep.find("\nWAR: ") != std::string::npos)
-        p += "\nWar: fleets alone do not take back a world; first beat the enemy ships and the starbase of that system, then land assault armies from transports. "
+        tail = "\nWar: fleets alone do not take back a world; first beat the enemy ships and the starbase of that system, then land assault armies from transports. "
              "If the game says there is no route, a system on the way has its borders closed to us (ask that empire to open them or go round), is unexplored, or is held by the enemy, whose FTL inhibitors stop our ships there until it is taken. "
              "Before you advise an attack, compare the strengths and check in the briefing that the place can be reached; against a stronger enemy prefer defending behind a good starbase, gathering all fleets, wearing them out, finding allies or seeking peace, and say so plainly.";
+    // Only the rules this is about, if they are recognised: then they go at the end, right before the answer.
+    std::string picked = topics::Pick(how + rules + tail, question);
+    if (picked.empty() && !about.empty() && !topics::General(question)) picked = topics::Pick(how + rules + tail, about);
+    if (picked.empty()) p += how + "\n" + rules + tail;
     p += "\n";
     p += "\nReply in the language of the ruler's LAST message, even if the names in the briefing are in another one (an English question gets an English answer); if that is unclear, or when you speak on your own initiative, use " + LanguageName(GameLanguage()) +
          ". Be concrete and useful for playing: give actionable recommendations based on the data. Keep it short: at most 2 short paragraphs and about 600 characters, unless the ruler asks for a plan or detail (then up to about 1200). No markdown. Every game term goes in the language of the reply: no stray English words such as envoy, perk, pops, ruler, briefing or stock in an answer in another language" + std::string(GameLanguage() == "spanish" ? " (in Spanish: habitantes, usted, informe, reserva)" : "") + ". "
@@ -805,6 +834,22 @@ static std::string BuildSystemPrompt(const std::string& question = "") {
          "If all is well, say so: not every answer needs a problem.\n"
          "YOUR VOICE: the tone, nature and personality described at the beginning must be noticeable in every answer, so that someone who reads two sentences knows who is speaking; a flat, neutral report is a failure. The facts and the advice stay plain and exact.\n";
     std::string lang = WrittenIn(question);
+    if (!picked.empty()) {
+        p += "\n" + rules.substr(0, rules.find('\n') + 1) + picked;
+        // What the briefing says on the same matter, so that it is not lost among the rest.
+        std::string again;
+        auto repeat = [&](const char* line, const char* topic) {
+            size_t a = rep.find(std::string("\n") + line);
+            if (a == std::string::npos || picked.find(topic) == std::string::npos) return;
+            size_t b = rep.find('\n', a + 1); again += rep.substr(a + 1, b == std::string::npos ? b : b - a);
+        };
+        repeat("WAR: ", "Ending "); repeat("Tradition trees", "Traditions and"); repeat("Ascension perks held", picked.find("Ascension paths") != std::string::npos ? "Ascension paths" : "Traditions and"); repeat("Leaders: ", "Leaders and");
+        if (!again.empty()) p += "FROM THE BRIEFING, on this matter:\n" + again;
+        p += "The rules above are only the ones this question seems to need. For anything they do not cover, say what you are not sure of; do not fill the gap with a building, technology, button, cost, time, percentage or effect of your own.\n\n";
+    }
+    std::string facts = ShortAnswers(question);
+    if (facts.empty() && !about.empty() && !topics::General(question)) facts = ShortAnswers(about, 3);
+    if (!facts.empty()) p += "IN SHORT, what this question turns on. These lines are certain: whatever in them fits the question, the answer must say, and nothing in it may contradict them. Where they number the steps, give every step, in that order. Do not add a cause, a step or a condition that is not there:\n" + facts + "\n";
     p += "BEFORE ANSWERING, go through CURRENT RULES and the briefing again in silence for this question: recommend only steps that they allow for THIS empire NOW, in the right order and with their conditions; leave out any step, name, figure or cause that neither backs, or say you are not sure. Give only the answer, without telling how you reached it.";
     if (!lang.empty()) p += "\nThe ruler's last message is written in " + lang + ": the whole answer must be in " + lang + ".";
     return p;
@@ -1157,7 +1202,9 @@ static void DoChat(std::string text, int screen = 0) {
     g_lastTalk = GetTickCount();
     RefreshReport(700);
     std::vector<ChatMessage> msgs;
-    msgs.push_back({ "system", BuildSystemPrompt(text) });
+    std::string before;   // a short "and how do I do that?" is about what was said last
+    { std::lock_guard<std::mutex> lock(g_mx); auto talk = RecentTalk(); for (size_t i = talk.size() < 2 ? 0 : talk.size() - 2; i < talk.size(); ++i) before += talk[i].content + " "; }
+    msgs.push_back({ "system", BuildSystemPrompt(text, before) });
     WriteFileUtf8(VoteRoot() + L"\\last_prompt.txt", msgs[0].content);   // to check what the AI is told
     {
         std::lock_guard<std::mutex> lock(g_mx);
@@ -1390,7 +1437,7 @@ static void MaybeSpeakUp() {
         int campaign = Campaign();
         RefreshReport(700);
         std::vector<ChatMessage> msgs; std::string said; int cleared;
-        msgs.push_back({ "system", BuildSystemPrompt() });
+        msgs.push_back({ "system", BuildSystemPrompt("", subject ? std::string(subject->ask) + " " + angle : Join(news, " ")) });
         WriteFileUtf8(VoteRoot() + L"\\last_prompt.txt", msgs[0].content);
         {
             std::lock_guard<std::mutex> lock(g_mx);
