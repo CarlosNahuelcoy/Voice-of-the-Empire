@@ -161,3 +161,16 @@ textarea { resize: none; }
 #chance::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; background: linear-gradient(var(--gold), var(--gold2)); border: 1px solid #000; }
 .seg.vision { max-width: 620px; }
 .inputBar .ghost.on { color: #f3fff9; border-color: var(--teal); background: linear-gradient(#1f5d50, #133e36); }
+
+/* ---------------------------------------------------------------- what to clear */
+#askClear { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: #02080bcc; }
+#askClear[hidden] { display: none; }
+.askBox { width: 440px; max-width: calc(100% - 40px); display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #0b1c22; border: 1px solid var(--line); box-shadow: 0 10px 40px #000c; }
+.askBox .cardName { margin: 0 0 4px; }
+.askBox button:not(.small) { text-align: left; padding: 11px 14px; white-space: normal; }
+.askBox button b { display: block; font-size: 15px; }
+.askBox button span { display: block; margin-top: 3px; color: var(--dim); font-size: 13px; line-height: 1.4; }
+.askBox .danger { border-color: #6b332d; }
+.askBox .danger b { color: var(--bad); }
+.askBox .danger:hover { background: #2a1411; }
+.askBox #clearNo { align-self: flex-end; margin-top: 4px; }

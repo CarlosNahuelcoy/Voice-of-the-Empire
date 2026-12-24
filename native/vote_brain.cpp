@@ -623,6 +623,8 @@ static std::string g_convDate;
 static const char* kMemSep = "\n---\n";
 struct Memory { std::string goals, notes; int covers = 0; bool empty() const { return goals.empty() && notes.empty(); } };
 static Memory g_mem;
+static int g_cleared = 0;                  // grows each time the player clears: an answer asked for before is dropped
+static std::map<std::wstring, std::string> g_unsaved;   // the file was held by another program: it goes with the next message
 static int g_memEpoch = 0;                 // changes when another conversation is loaded or the player edits the memory
 
 static std::string MemoryText(const Memory& m) { return std::to_string(m.covers) + "|" + m.goals + kMemSep + m.notes; }
@@ -671,8 +673,7 @@ static void SaveMessages(const std::vector<std::pair<int, std::string>>& msgs) {
         std::wstring path = ConversationPath(g_campaign);
         CreateDirectoryW((VoteRoot() + L"\\conversations").c_str(), nullptr);
         bool fresh = GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES;
-        static std::map<std::wstring, std::string> unsaved;   // the file was held by another program: it goes with the next message
-        std::string& late = unsaved[path];
+        std::string& late = g_unsaved[path];
         if (fresh && late.empty()) out = "#" + g_country + "\n" + out;
         out = late + out; late.clear();
         if (FILE* f = OpenShared(path, L"ab", 300)) {
@@ -899,7 +900,7 @@ static ULONGLONG g_noVisionAt = 0;   // ...and when: it is tried again later, in
 
 // `screen`: 0 no picture, 1 the player pressed "My screen", 2 it goes with every message (settings).
 static void DoChat(std::string text, int screen = 0) {
-    int campaign = Campaign();
+    int campaign = Campaign(), cleared; { std::lock_guard<std::mutex> l(g_mx); cleared = g_cleared; }
     g_lastTalk = GetTickCount();
     RefreshReport(700);
     std::vector<ChatMessage> msgs;
@@ -925,6 +926,7 @@ static void DoChat(std::string text, int screen = 0) {
     Log("Consulta (%zu caracteres%s) a %s.", text.size(), picture.empty() ? "" : ", con la pantalla", Llm_Describe().c_str());
     if (screen == 1) text = kEye + text;
     LlmResult r = Llm_Chat(msgs);
+    { std::lock_guard<std::mutex> lock(g_mx); if (cleared != g_cleared) { Log("Respuesta descartada: borraste la conversación."); return; } }
     if (!r.ok) {
         Log("LLM error: %s", r.error.c_str());
         { std::lock_guard<std::mutex> lock(g_mx); g_display.push_back({ 2, r.error }); }
@@ -966,21 +968,32 @@ static void PanelSend(const std::string& text, int screen) {
     std::thread([text, screen]() { DoChat(text, screen); g_busy = false; }).detach();
 }
 
-static void ClearConversation() {
-    bool forked = false;
-    Memory keep;   // the talk goes, what the adviser knows about the ruler stays (it is cleared in its own tab)
+// The talk of this campaign goes; what the adviser knows about the ruler goes too only with `all`.
+static void ClearConversation(bool all) {
+    bool forked = false, gone = true;
+    Memory keep;
     {
         std::lock_guard<std::mutex> lock(g_mx);
         g_history.clear(); g_display.clear(); g_saved.clear();
-        g_mem.covers = 0; ++g_memEpoch; keep = g_mem;
+        if (all) g_mem = Memory();
+        g_mem.covers = 0; ++g_memEpoch; ++g_cleared; keep = g_mem;
         // Never the messages that belong to a later save.
         if (g_hasFuture) { NewCampaignId(); forked = true; }
-        else if (g_campaign) DeleteFileW(ConversationPath(g_campaign).c_str());
+        else if (g_campaign) {
+            std::wstring path = ConversationPath(g_campaign);
+            g_unsaved.erase(path);
+            if (!DeleteFileW(path.c_str()) && GetLastError() != ERROR_FILE_NOT_FOUND && GetLastError() != ERROR_PATH_NOT_FOUND) {
+                FILE* f = OpenShared(path, L"wb", 500);   // held by another program (a backup, OneDrive): empty it instead
+                if (f) fclose(f); else gone = false;
+            }
+        }
     }
     if (forked) StoreCampaignId();
     if (!keep.empty()) SaveMessages({ { 3, MemoryText(keep) } });
     RunEffect(std::string(kHuman) + "remove_country_flag = vote_reply_unread }", "clear");
-    Log("Historial borrado.");
+    if (all) { PushMemory(true); DeleteFileW((VoteRoot() + L"\\last_prompt.txt").c_str()); }
+    Log("%s%s", all ? "Conversación y memoria borradas." : "Conversación borrada.", gone ? "" : " El archivo estaba ocupado y no se pudo borrar.");
+    if (!gone) Display(2, Tr("Another program is using the conversation file, so it could not be deleted. Try again in a moment.", "Otro programa está usando el archivo de la conversación y no se pudo borrar. Vuelve a intentarlo en un momento."));
 }
 
 // ------------------------------------------------------------------ el consejero habla por su cuenta
@@ -1122,11 +1135,12 @@ static void MaybeSpeakUp() {
     std::thread([news, subject, angle] {
         int campaign = Campaign();
         RefreshReport(700);
-        std::vector<ChatMessage> msgs; std::string said;
+        std::vector<ChatMessage> msgs; std::string said; int cleared;
         msgs.push_back({ "system", BuildSystemPrompt() });
         WriteFileUtf8(VoteRoot() + L"\\last_prompt.txt", msgs[0].content);
         {
             std::lock_guard<std::mutex> lock(g_mx);
+            cleared = g_cleared;
             for (auto& m : RecentTalk()) msgs.push_back(m);
             std::vector<std::string> begun;
             for (auto m = msgs.rbegin(); m != msgs.rend() && begun.size() < 4; ++m) if (m->role == "assistant") {
@@ -1145,7 +1159,9 @@ static void MaybeSpeakUp() {
                                  " Two or three sentences at most, no greeting.)" });
         Log("Comentario espontáneo (%s): consultando a %s.", news.empty() ? subject->id : "novedad", Llm_Describe().c_str());
         LlmResult r = Llm_Chat(msgs);
-        if (r.ok && !Trim(r.text).empty() && Campaign() == campaign) {
+        bool wiped; { std::lock_guard<std::mutex> lock(g_mx); wiped = cleared != g_cleared; }
+        if (wiped) Log("Comentario espontáneo descartado: borraste la conversación.");
+        else if (r.ok && !Trim(r.text).empty() && Campaign() == campaign) {
             SaveMessages({ { 1, Trim(r.text) } });
             { std::lock_guard<std::mutex> lock(g_mx); g_history.push_back({ "assistant", Trim(r.text) }); }
             Display(1, Trim(r.text));
@@ -1642,7 +1658,7 @@ static void Handle(const std::string& line) {
     if (kind == "reopen") { if (!Ui_Visible()) OpenUi(0); return; }   // asked for while its program was not ready
     if (kind.compare(0, 4, "rep_") == 0) { ReportLine(kind, parts); if (kind == "rep_end") LookForNews(); return; }
     if (kind == "pulse") { MaybeSpeakUp(); return; }
-    if (kind == "clear") { ClearConversation(); return; }
+    if (kind == "clear") { ClearConversation(false); return; }
 }
 
 static void BrainThread() {

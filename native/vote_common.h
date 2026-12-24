@@ -35,7 +35,7 @@ struct AdviserView { std::string name, info, prompt; int persona = 0; };
 struct SettingsView { std::string provider, model, url, summary; bool proactive = true; int idle = 15, chance = 10; std::string off; bool seeAlways = false; };   // off: subjects it keeps quiet about; seeAlways: the screen goes with each message
 struct UiCallbacks {
     std::function<void(std::string, int)> onSend;   // text, and a picture of the game: 0 no, 1 shown by the player, 2 by itself
-    std::function<void()> onClear;
+    std::function<void(bool)> onClear;   // true: the memory of this campaign too
     std::function<void(AdviserForm)> onSaveAdviser;
     std::function<void(SettingsForm)> onSaveSettings;
     std::function<void(std::string, std::string)> onSaveMemory;   // goals, notes, as edited by the player

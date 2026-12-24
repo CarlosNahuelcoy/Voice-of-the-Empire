@@ -73,7 +73,7 @@ static void OnLine(const std::string& line) {
         std::unique_lock<std::mutex> lk(lookMx, std::defer_lock);
         if (cmd == "look" || cmd == "gender" || cmd == "species" || cmd == "speciesName" || cmd == "undo") lk.lock();
         if (cmd == "send" && g_cb.onSend) { std::string t = Trim(at(1)); if (!t.empty()) g_cb.onSend(t, atoi(at(2).c_str())); return; }
-        if (cmd == "clear" && g_cb.onClear) { g_cb.onClear(); return; }
+        if (cmd == "clear" && g_cb.onClear) { g_cb.onClear(at(1) == "1"); return; }
         if (cmd == "saveAdviser" && g_cb.onSaveAdviser) { g_cb.onSaveAdviser(AdviserForm{ at(1), atoi(at(2).c_str()), at(3) }); return; }
         if (cmd == "saveSettings" && g_cb.onSaveSettings) {
             SettingsForm s; s.provider = at(1); s.model = Trim(at(2)); s.key = Trim(at(3)); s.url = Trim(at(4));

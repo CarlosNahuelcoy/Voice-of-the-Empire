@@ -253,7 +253,7 @@ static std::string HttpError(int st, const std::string& provider, const std::str
     case 404: m = model.empty() ? Tr("The server answered 404: the URL seems wrong. Check it in Settings.", "El servidor respondió 404: la URL parece incorrecta. Revísala en Ajustes.")
                                 : who + Tr(" does not know the model '", " no conoce el modelo '") + model + Tr("'. Check its exact name in Settings, or leave it empty to use the default.", "'. Revisa su nombre exacto en Ajustes o déjalo vacío para usar el predeterminado."); break;
     case 408: case 504: m = who + Tr(" took too long to answer. Try again.", " tardó demasiado en responder. Vuelve a intentarlo."); break;
-    case 413: m = Tr("The conversation is too long for this model. Use Clear history and try again.", "La conversación es demasiado larga para este modelo. Usa Borrar historial y vuelve a intentarlo."); break;
+    case 413: m = Tr("The conversation is too long for this model. Press Clear in the conversation tab and try again.", "La conversación es demasiado larga para este modelo. Pulsa Borrar en la pestaña Conversación y vuelve a intentarlo."); break;
     case 429: m = who + Tr(" says there are too many requests or your quota is used up. Wait a minute, or check your plan.", " indica demasiadas peticiones o que se agotó tu cuota. Espera un minuto o revisa tu plan."); break;
     case 500: case 502: case 503: case 529: m = who + Tr(" is having problems right now (HTTP ", " tiene problemas en este momento (HTTP ") + std::to_string(st) + Tr("). Try again later.", "). Vuelve a intentarlo más tarde."); break;
     default: m = who + Tr(" answered with an error (HTTP ", " respondió con un error (HTTP ") + std::to_string(st) + ")" + (detail.empty() ? "." : ": " + detail);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Voice of the Empire</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div id="frame">
@@ -28,7 +28,7 @@
       <div id="chatName" class="cardName">—</div>
       <div class="cardRole" data-t="Imperial adviser"></div>
       <div id="chatInfo" class="cardInfo"></div>
-      <button id="clear" class="ghost small" data-t="Clear conversation"></button>
+      <button id="clear" class="ghost small" data-t="Clear…"></button>
     </aside>
     <div class="chat">
       <div id="log" class="log"></div>
@@ -149,7 +149,16 @@
       </div>
     </div>
   </section>
+
+  <div id="askClear" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="askBox">
+      <div id="askTitle" class="cardName" data-t="What do you want to clear?"></div>
+      <button id="clearTalk" class="ghost"><b data-t="Only the conversation"></b><span data-t="Your adviser still remembers your goals and what you have been through."></span></button>
+      <button id="clearAll" class="ghost danger"><b data-t="The conversation and the memory"></b><span data-t="Your adviser forgets everything about this campaign and starts from scratch. This cannot be undone."></span></button>
+      <button id="clearNo" class="ghost small" data-t="Cancel"></button>
+    </div>
+  </div>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

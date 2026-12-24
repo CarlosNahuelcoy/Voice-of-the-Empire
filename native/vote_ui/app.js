@@ -11,7 +11,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const ES = {
   'Voice of the Empire': 'Voz del Imperio', 'Conversation': 'Conversación', 'Adviser': 'Consejero', 'Settings': 'Ajustes',
   'No portrait chosen yet': 'Aún no has elegido retrato', 'Imperial adviser': 'Consejero imperial',
-  'Clear conversation': 'Borrar conversación', 'Send': 'Enviar',
+  'Clear…': 'Borrar…', 'Send': 'Enviar',
   'Write to your adviser… (Enter sends, Shift+Enter new line)': 'Escribe a tu consejero… (Enter envía, Mayús+Enter nueva línea)',
   'Gender': 'Género', 'Male': 'Masculino', 'Female': 'Femenino', 'Other': 'Otro', 'Species': 'Especie',
   "Ruler's species": 'Especie del gobernante', 'Another species': 'Otra especie',
@@ -49,7 +49,9 @@ const ES = {
   'Choose at least one subject, or it will say nothing on its own.': 'Elige al menos un tema, o no dirá nada por su cuenta.',
   'Save and test': 'Guardar y probar',
   'Saving…': 'Guardando…', 'Testing the connection…': 'Probando la conexión…', 'You': 'Tú',
-  'Clear the whole conversation? Your adviser keeps its memory (Adviser tab).': '¿Borrar toda la conversación? Tu consejero conserva su memoria (pestaña Consejero).',
+  'What do you want to clear?': '¿Qué quieres borrar?', 'Only the conversation': 'Solo la conversación', 'Cancel': 'Cancelar', 'The conversation and the memory': 'La conversación y la memoria',
+  'Your adviser still remembers your goals and what you have been through.': 'Tu consejero seguirá recordando tus objetivos y lo que habéis vivido.',
+  'Your adviser forgets everything about this campaign and starts from scratch. This cannot be undone.': 'Tu consejero olvida todo lo de esta partida y empieza de cero. No se puede deshacer.',
   'Memory': 'Memoria', 'Your goals and your role': 'Tus objetivos y tu papel', 'What it remembers': 'Lo que recuerda',
   'Your adviser writes this by itself while you talk, and it guides its advice. Each campaign has its own. You can correct it.': 'Tu consejero lo escribe solo mientras habláis, y guía sus consejos. Cada partida tiene la suya. Puedes corregirla.',
   'Example: be a great conquering military empire; never make peace with the Yldarana.': 'Ejemplo: ser un gran imperio militar conquistador; no hacer nunca la paz con los Yldarana.',
@@ -114,7 +116,7 @@ function showPage(p) {
 }
 $$('#tabs button').forEach((b) => b.addEventListener('click', () => showPage(+b.dataset.page)));
 $('#close').addEventListener('click', hideWindow);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); hideWindow(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); if ($('#askClear').hidden) hideWindow(); else askClear(false); } });
 $('#head').addEventListener('mousedown', (e) => {
   if (e.button === 0 && !e.target.closest('button') && host) host.postMessage('drag');
 });
@@ -177,7 +179,17 @@ $('#shotDrop').addEventListener('click', () => { setShot(''); if (host) host.pos
   $('#quick').append(b);
 });
 $('#send').addEventListener('click', () => { sendChat(); input.focus(); });
-$('#clear').addEventListener('click', () => { if (confirm(T('Clear the whole conversation? Your adviser keeps its memory (Adviser tab).'))) { log.innerHTML = ''; send('clear'); } });
+function askClear(open) { $('#askClear').hidden = !open; if (open) $('#clearNo').focus(); else input.focus(); }
+function clearTalk(all) {
+  askClear(false); log.innerHTML = '';
+  if (all) { memEdited = false; $('#memGoals').value = $('#memNotes').value = ''; }
+  send('clear', all ? 1 : 0);
+}
+$('#clear').addEventListener('click', () => askClear(true));
+$('#clearNo').addEventListener('click', () => askClear(false));
+$('#clearTalk').addEventListener('click', () => clearTalk(false));
+$('#clearAll').addEventListener('click', () => clearTalk(true));
+$('#askClear').addEventListener('click', (e) => { if (e.target === $('#askClear')) askClear(false); });
 
 // ---------------------------------------------------------------- adviser: look
 function imgFor(key, gender) {
