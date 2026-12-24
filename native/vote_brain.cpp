@@ -315,7 +315,7 @@ static std::string RenderReport(const std::string& question) {
     {
         std::vector<std::string> v;
         for (auto& x : R.market) if (!x[1].empty()) v.push_back(BothNames(x[0]) + " " + Num(x[1]) + "/" + Num(x[2]));
-        if (!v.empty()) r += "Market, energy per 100 units (buy/sell): " + Join(v) + ".\n";
+        if (!v.empty()) r += "Market, price in " + BothNames("trade") + " of 100 units (buy/sell): " + Join(v) + ".\n";
     }
     if (!g_tech.empty()) r += RenderResearch(R.techs, q);
     else if (!R.techs.empty()) r += "Researching: " + Names(R.techs) + ".\n";
@@ -499,6 +499,94 @@ static std::string BeingForPrompt();
 static std::string MannersForPrompt();
 static std::string MemoryForPrompt();   // with g_mx held
 
+// ------------------------------------------------------------------ the rules of the game
+// What an adviser must know to give advice that works in the current version (checked against the game's
+// own files, 4.6). AI models remember older versions, where the market used energy or buildings raised an
+// "administrative capacity". {key} becomes the name the ruler sees; only what fits this kind of empire is sent.
+static std::string Named(const std::string& t) {
+    std::string o;
+    for (size_t i = 0; i < t.size(); ++i) {
+        size_t e = t[i] == '{' ? t.find('}', i) : std::string::npos;
+        if (e == std::string::npos) { o += t[i]; continue; }
+        o += BothNames(t.substr(i + 1, e - i - 1)); i = e;
+    }
+    return o;
+}
+
+static std::string GameRules() {
+    const bool machine = Has(g_id.flags, "machine") || g_id.authority == "auth_machine_intelligence";
+    const bool hive = Has(g_id.flags, "hive") || g_id.authority == "auth_hive_mind", gestalt = machine || hive;
+    std::string p = "CURRENT RULES (they outrank what you remember of Stellaris, which has changed a lot; recommend buildings, edicts and perks by these names, and anything not named here only as 'if the game offers it'):\n";
+    // worlds
+    if (!gestalt)
+        p += "Worlds. Housing: {district_city} (about a thousand places) or {building_luxury_residence} (1500 places and also 1500 amenities). Amenities: {job_entertainer} jobs from {building_holo_theatres} (each gives about 2500, so one is usually enough); they give no housing. "
+             "Crime is born of unhappy pops: first amenities, housing and jobs, then {job_enforcer} jobs from {building_precinct_house}. Low stability (below 50 it cuts output, far below it brings revolt) comes from those same shortages: name the one the briefing shows. ";
+    else if (machine)
+        p += "Worlds. We are machines: our pops eat no food, use no consumer goods and have no happiness, so a zero there is right and needs nothing; never advise food, consumer goods, entertainers, Holo-Theatres or Luxury Residences. Our pops live on energy. Housing alone: {district_nexus} (about a thousand places). Housing and amenities at once (1500 of each): {building_drone_storage}. Amenities also from {job_maintenance_drone} jobs. "
+             "What others call crime is deviancy: cure it with amenities and {building_sentinel_posts}. Our pops are not born, they are assembled by replicators: {building_machine_assembly_plant} and the {zone_machine_replication} specialisation, plus free housing and energy to keep them; food, births or half-empty worlds play no part. Unity: {zone_unity} and {building_uplink_node}. ";
+    else
+        p += "Worlds. We are a hive: our drones need food but no consumer goods and have no happiness; never advise consumer goods, entertainers, Holo-Theatres or Luxury Residences. Housing alone: {district_hive} (about a thousand places). Housing and amenities at once (1500 of each): {building_hive_warren}. Amenities also from {job_maintenance_drone} jobs. Unity: {zone_unity} and {building_hive_node}. What others call crime is deviancy: cure it with amenities and {building_sentinel_posts}. More drones: free housing, food and {building_spawning_pool}. "
+             "Pops of other species do not become part of the hive by themselves: by default they are purged, displaced or kept as livestock, as their species rights say; keeping them as drones needs the genetic road that opens with the perk {ap_engineered_evolution}. ";
+    p += "Housing, amenities and jobs are counted pop by pop: a shortfall of a few dozen in a world of thousands is minor, say so. "
+         "Unemployed pops: give them jobs with new districts or buildings, or resettle them (costs energy) to a world with free jobs AND free housing. Free jobs are the opposite problem, a lack of pops: there, more workplaces produce nothing. "
+         "";
+    p += machine ? "\n" : "Pops grow fastest on worlds that are about half full and have room (housing and undeveloped districts); full worlds hardly grow; more colonies means more growth.\n";
+    // production
+    p += "Production. Energy: {district_generator}. Minerals: {district_mining}. ";
+    if (!machine) p += "Food: {district_farming}. ";
+    p += "Mining stations over deposits, built by construction ships, also give energy and minerals. Alloys: the {zone_foundry} specialisation of the city districts and {building_foundry_1}; they use up minerals, so never call minerals plentiful when they are falling. ";
+    if (!gestalt) p += "Consumer goods: {zone_factory} and {building_factory_1}, also from minerals. Unity: {zone_unity} and {building_bureaucratic_1}. ";
+    p += "Rare resources (motes, gases, crystals): once their technology is done, {building_chemical_plant}, {building_refinery} and {building_crystal_plant} make industrial workers produce them, or mine deposits, or buy them. "
+         "Districts and buildings cost minerals, never energy; energy pays upkeep, resettlement and terraforming. Production buildings only pay where there are workers for them. A world does best devoted to one thing, with the matching designation.\n";
+    // trade
+    p += "Trade is a resource and it is the CURRENCY OF THE MARKET: everything there, energy included, is bought and sold for {trade}, never for energy. When a resource is running out, the quick remedy is to sell from the largest reserve, better one that is growing (if it is falling, say so), never scarce alloys, and buy it with the trade, watching that trade does not run dry; prices rise the more we buy. "
+         "Trade also pays the supply of fleets that are not docked (dear in hostile space) and of worlds that use more than they make. More trade: ";
+    p += gestalt ? "maintenance drones and {building_maintenance_depot}" : "{job_trader} jobs from {building_commercial_zone} and the {zone_trade} specialisation";
+    p += ", {sm_trading_hub} modules on starbases, and selling on the market. If it is negative: dock idle fleets at a starbase of ours and raise it before it runs out, for then output and weapons suffer.\n";
+    // size, influence, unity
+    p += "Empire size: there is NO administrative capacity and no building raises one. Above 100 it only makes technologies, traditions and edicts dearer (about a fifth for every hundred): normal in a growing empire, no reason to stop. Colonies weigh most, then systems, districts and pops. It is eased by the traditions {tradition_expansion}, {tradition_domination}" + std::string(gestalt ? "" : ", {tradition_harmony}") + " and {tradition_statecraft} and by the perks {ap_imperial_prerogative} and {ap_interstellar_dominion}.\n"
+         "Influence: a slow income that grows by declaring rivals (in the window of an empire) and by power projection, that is, a navy close to its capacity. It pays for outposts, claims, diplomatic pacts and some great works, NOT for edicts, policies or leaders. It stops at 1000: when full, spend it on outposts and claims.\n"
+         "Edicts: they last until we cancel them and are paid in UNITY, at the start and every month; the edict fund covers a part. Each appears when its technology or tradition is ours. For output: {edict_capacity_subsidies} (energy), {edict_mining_subsidies}, " + std::string(machine ? "" : "{edict_farming_subsidies}, ") + "{edict_forge_subsidies} (alloys)" + (gestalt ? "" : ", {edict_industrial_subsidies} (consumer goods)") + "; each of these ALSO costs trade every month, so with falling trade say so.\n";
+    {
+        std::lock_guard<std::mutex> l(g_repMx);
+        auto has = [](const std::vector<std::string>& v, const std::string& k) { for (auto& x : v) if (x.find(k) != std::string::npos) return true; return false; };
+        struct Item { const char* key; const char* use; int kind; };   // kind: 0 anyone, 1 not gestalt, 2 gestalt, 3 machine
+        static const Item trees[] = {
+            { "expansion", "faster colonies, cheaper outposts, more districts, smaller empire size", 0 }, { "prosperity", "more output from stations and jobs, cheaper buildings", 0 },
+            { "discovery", "exploration, research stations, one more card per draw", 0 }, { "supremacy", "naval capacity, cheaper and faster fleets, more fire", 0 },
+            { "domination", "workers, slaves, crime, empire size", 0 }, { "unyielding", "starbases and defence", 0 }, { "diplomacy", "federations, pacts at half the influence, envoy", 0 },
+            { "mercantile", "trade", 1 }, { "harmony", "cheaper pops, stability", 1 }, { "synchronicity", "cheaper pops, stability", 2 }, { "logistics", "trade", 2 }, { "versatility", "assembly of pops, amenities", 3 },
+            { "politics", "weight in the galactic community, envoy", 0 }, { "subterfuge", "espionage", 0 }, { "statecraft", "council, edict fund", 0 }, { "adaptability", "housing, districts, resettlement", 0 }, { "aptitude", "leaders", 0 } };
+        std::vector<std::string> v;
+        for (auto& t : trees) if (!has(g_rep.trads, std::string("tr_") + t.key) && (t.kind == 0 || (t.kind == 1 && !gestalt) || (t.kind == 2 && gestalt) || (t.kind == 3 && machine))) v.push_back(std::string("{tradition_") + t.key + "} (" + t.use + ")");
+        p += "Traditions and ascension perks: unity buys traditions, one after another, in the trees we have opened (seven at most); no research opens them or speeds them up. Finishing a tree gives ONE ascension perk: perks are not bought, so with no finished tree there is none to choose. It is wiser, though not compulsory, to finish an open tree before opening another. Trees not opened yet: " + Join(v, "; ") + ".\n";
+        static const Item perks[] = {
+            { "ap_technological_ascendancy", "faster research, more rare technologies; good first choice", 0 }, { "ap_one_vision", "unity", 0 }, { "ap_interstellar_dominion", "cheaper outposts and claims; for early expansion or conquest", 0 },
+            { "ap_mastery_of_nature", "more districts", 0 }, { "ap_executive_vigor", "edict fund", 0 }, { "ap_transcendent_learning", "leaders", 0 }, { "ap_imperial_prerogative", "smaller empire size with many colonies", 0 }, { "ap_nihilistic_acquisition", "raiding fleets carry off pops of other empires; needs an authoritarian, xenophobe or gestalt empire", 0 },
+            { "ap_shared_destiny", "for those with subjects", 0 }, { "ap_grasp_the_void", "five more starbases; after one perk", 0 }, { "ap_galactic_force_projection", "a big jump in naval capacity and influence; after two perks", 0 }, { "ap_arcology_project", "city worlds; after one perk and its housing technology", 0 },
+            { "ap_master_builders", "megastructures; after two perks", 0 }, { "ap_colossus", "planet-killing ship; after three perks", 0 }, { "ap_galactic_contender", "against fallen empires; after three perks", 0 }, { "ap_defender_of_the_galaxy", "against the end-game crisis; after three perks", 0 },
+            { "ap_galactic_wonders", "Dyson Sphere, Ring World; needs {tech_mega_engineering} and one megastructure built", 0 } };
+        v.clear();
+        for (auto& t : perks) if (!has(g_rep.perks, t.key)) v.push_back(std::string("{") + t.key + "} (" + t.use + ")");
+        p += "Perks still to take: " + Join(v, "; ") + ". Recommend one or two that serve the ruler's goal, and only those whose condition we meet.\n";
+    }
+    // space
+    p += "Colonies: a science ship surveys the system, a construction ship builds an outpost there (alloys and influence), and then colonising is ordered from the window of the planet to be colonised or from the expansion planner (alloys). The world must suit our species: high habitability first. An outpost never turns into a colony. "
+         "Other empires are met by exploring with science ships; first contact is then investigated by an envoy.\n"
+         "Fleets: warships come from starbases with {sm_shipyard} modules and cost alloys. Being over naval capacity does NOT forbid building ships: it makes their upkeep dearer. More capacity: {sm_anchorage} modules on starbases, {job_soldier} jobs from {building_stronghold}, the {tradition_supremacy} traditions, technologies. "
+         "Ships already built are refitted to a new design with the upgrade order at a shipyard; they need not be replaced. A good design mixes shields and armour, and weapons against both; pick the best component unlocked of each. "
+         "Outposts are upgraded to starbases with alloys; how many we may have is limited (three plus one for every ten systems, and more by traditions). Modules: shipyard, anchorage, trade hub, or guns and hangars at a border choke point.\n"
+         "War: to attack we need a reason. Claims on their systems (bought with influence) let us keep them; subjugation makes them our vassal. The policy {policy_war_philosophy} decides it: with {no_wars} we can neither attack nor claim, only defend. Assault armies are recruited on our worlds, with minerals, from the armies tab, and go aboard their transports by themselves when sent to space; shipyards do not build them. Escort them, they are unarmed. "
+         "A war ends in the war window, not through envoys: propose a status quo (each side keeps only the systems it occupies AND has claimed; worlds of ours held without a claim on them come back to us, and we need no claims on what is ours), surrender (the enemy gets what it went to war for), or press them to surrender. The more war exhaustion they have and the more we hold, the likelier they accept; at full exhaustion a side can be forced into the status quo after some two years. Lost ships raise ours.\n"
+         "Allies: in KNOWN EMPIRES look for those who guarantee us, are protective, friendly or cordial, or are enemies of our enemy. Defensive pacts, federations and becoming a subject can only be signed while BOTH are at peace, so in the middle of a war they are no help: prepare them before. Whoever guarantees us or has a pact with us comes by itself when we are attacked. Already at war, what is left is defending behind starbases, the market, the status quo, and signing those pacts as soon as there is peace. When the ruler asks whom to turn to, answer with empires, not with our leaders. "
+         "Federations: founding one needs the tradition {tr_diplomacy_the_federation} (or the technology {tech_federation_code}), good relations and trust with the guest, and neither at war; it is offered from their window. Weight in the galactic community comes from our economy, technology and fleet, from the skill of the official sent as delegate, and from the {tradition_politics} traditions.\n";
+    if (!gestalt) p += "Slaves: they need the slavery policy allowed and another species, by conquest, raiding ({ap_nihilistic_acquisition}) or the slave market. Robots: {tech_robotic_workers}, then {building_robot_assembly_plant}.\n";
+    p += "Great works: a construction ship builds them, with alloys and unity. {dyson_swarm_3} (energy) and {orbital_arc_furnace_4} (minerals and alloys) come early; the others need {tech_mega_engineering} and their own technology, and often a perk: {think_tank_3} (research), {mega_shipyard_3} (ships), {strategic_coordination_center_3} (naval capacity), {spy_orb_4} (sees the whole galaxy).\n"
+         "End of the match: unless the ruler turned it off, it is decided at the victory year (2500 by default) by SCORE, which adds up economy, technology, pops, worlds, systems, fleet, subjects, federation, relics, megastructures and crisis ships destroyed; it cannot be won while a galactic crisis lasts.\n"
+         "End-game crisis: it may come from about the end-game year of this match (2400 by default) on. To be ready: naval capacity full of the largest ships, thousands of alloys in store, strong starbases at the entrances, repeatable technologies of weapons and defences, allies.\n";
+    return Named(p);
+}
+
 static std::string BuildSystemPrompt(const std::string& question = "") {
     std::string being = BeingForPrompt(), manners = MannersForPrompt();
     std::lock_guard<std::mutex> lock(g_mx);
@@ -558,19 +646,18 @@ static std::string BuildSystemPrompt(const std::string& question = "") {
          "People: commanders lead fleets and armies, officials mostly govern worlds and sectors, scientists run science ships, assist research and dig sites. Leaders do not build ships, produce resources or research a given subject: ships come from the shipyards of our starbases and cost alloys, "
          "alloys come from the foundries of our worlds and use up minerals, naval capacity grows with anchorages, fortresses and technologies. "
          "Only those in the list of Leaders are in our service: anyone else in your memory has died or left, do not give them tasks.\n"
-         "Planets: a lack of housing is solved with city districts (about a thousand places each; habitation districts on habitats) or housing buildings such as Luxury Residences; a lack of amenities, with entertainers (Holo-Theatres). One never solves the other. "
-         "Housing and amenities are counted pop by pop, so a shortfall of a few dozen in a world of thousands is minor and not urgent: say so. Traditions and ascension perks are bought with unity and have nothing to do with society research.\n"
-         "Envoys: they are the ones who build spy networks, improve or harm relations and represent us in federations and the galactic community. They are a small group apart from the Leaders (most empires have two): no leader can be made an envoy, and spies are not recruited. "
-         "The ruler sends them from the window of each empire we have contact with. If all are busy, one must be called back. More of them come from the Politics, Diplomacy and Subterfuge traditions, the Diplomatic Corps civic, the Shared Destiny ascension perk and the xenophile ethic.\n"
+         "Envoys: they are the ones who build spy networks, improve or harm relations and handle first contact. They are a small group apart from the Leaders (most empires have two): no leader can be made an envoy, and spies are not recruited. "
+         "The ruler sends them from the window of each empire we have contact with. You do not know how many are free: tell the ruler to look, and if all are busy one must be called back. More of them come from the Politics, Diplomacy and Subterfuge traditions, the Embassy Complex building of the capital, the Diplomatic Corps civic, the Shared Destiny ascension perk and the xenophile ethic. In a federation and in the galactic community we are represented by an official from the Leaders, not by an envoy.\n"
          "Words: unity is a resource (for traditions and ambitions), not the population nor a world, even if a world of ours has the same name; make clear which one you mean. Pops are counted one by one: a few hundred are a small group, and a world has thousands.\n"
          "Other empires: to learn the strength of another empire, assign an envoy to build a spy network in it, sign treaties with it, or improve its trust in us; science ships do not reveal it. Where the briefing says that a strength is UNKNOWN, neither you nor the ruler can know it for certain now: say so if it matters, do not repeat comparisons you made earlier as if they were facts, and judge only by what has been seen (battles, worlds lost), making clear that it is a guess.";
+    p += "\n" + GameRules();
     if (rep.find("\nWAR: ") != std::string::npos)
         p += "\nWar: fleets alone do not take back a world; first beat the enemy ships and the starbase of that system, then land assault armies from transports. "
              "If the game says there is no route, a system on the way has its borders closed to us (ask that empire to open them or go round), is unexplored, or is held by the enemy, whose FTL inhibitors stop our ships there until it is taken. "
              "Before you advise an attack, compare the strengths and check in the briefing that the place can be reached; against a stronger enemy prefer defending behind a good starbase, gathering all fleets, wearing them out, finding allies or seeking peace, and say so plainly.";
     p += "\n";
-    p += "\nReply in the language the ruler writes in; if that is unclear, or when you speak on your own initiative, use " + LanguageName(GameLanguage()) +
-         ". Be concrete and useful for playing: give actionable recommendations based on the data. Keep it short: at most 2 short paragraphs and about 600 characters, unless the ruler asks for a plan or detail (then up to about 1200). No markdown. "
+    p += "\nReply in the language of the ruler's LAST message, even if the names in the briefing are in another one (an English question gets an English answer); if that is unclear, or when you speak on your own initiative, use " + LanguageName(GameLanguage()) +
+         ". Be concrete and useful for playing: give actionable recommendations based on the data. Keep it short: at most 2 short paragraphs and about 600 characters, unless the ruler asks for a plan or detail (then up to about 1200). No markdown. Every game term goes in the language of the reply: no stray English words such as envoy, perk, pops, ruler, briefing or stock in an answer in another language" + std::string(GameLanguage() == "spanish" ? " (in Spanish: enviado, ventaja de ascensión, habitantes, usted, informe, reserva)" : "") + ". "
          "Finish every sentence. The situation and briefing above are the present moment. Figures change all the time, so numbers in earlier messages were "
          "right when they were said: never correct, retract or apologise for them, and do not compare them with the new ones unless asked; simply use the current ones, as in a new report. "
          "The briefing outranks anything you said before. Never claim a war, revolt, unrest or threat that the briefing does not show. "
@@ -602,6 +689,19 @@ static std::vector<std::pair<int, std::string>> g_display;
 static void Display(int kind, const std::string& text) {
     { std::lock_guard<std::mutex> lock(g_mx); g_display.push_back({ kind, text }); if (g_display.size() > 300) g_display.erase(g_display.begin()); }
     if (Ui_Visible()) Ui_AddChat(kind, text);
+}
+
+// The notes give each name with its English one in brackets; some models copy them into the answer.
+static std::string WithoutBrackets(const std::string& t) {
+    std::string o;
+    for (size_t i = 0; i < t.size(); ++i) {
+        size_t e = t[i] == '[' ? t.find(']', i) : std::string::npos;
+        if (e == std::string::npos || e - i > 70 || t.substr(i, e - i).find('\n') != std::string::npos) { o += t[i]; continue; }
+        while (!o.empty() && o.back() == ' ') o.pop_back();
+        i = e;
+        if (i + 1 < t.size() && isalnum((unsigned char)t[i + 1])) o += ' ';
+    }
+    return Trim(o);
 }
 
 // The answer is ready but the panel is closed: badge on the adviser button + discreet notification.
@@ -951,7 +1051,7 @@ static void DoChat(std::string text, int screen = 0) {
         Ui_ReplaceLastChat(2, r.error);
         return;
     }
-    std::string answer = Trim(r.text);
+    std::string answer = WithoutBrackets(r.text);
     if (Campaign() != campaign) { Log("Respuesta descartada: se cargó otra partida."); return; }
     {
         std::lock_guard<std::mutex> lock(g_mx);
@@ -1181,9 +1281,9 @@ static void MaybeSpeakUp() {
         bool wiped; { std::lock_guard<std::mutex> lock(g_mx); wiped = cleared != g_cleared; }
         if (wiped) Log("Comentario espontáneo descartado: borraste la conversación.");
         else if (r.ok && !Trim(r.text).empty() && Campaign() == campaign) {
-            SaveMessages({ { 1, Trim(r.text) } });
-            { std::lock_guard<std::mutex> lock(g_mx); g_history.push_back({ "assistant", Trim(r.text) }); }
-            Display(1, Trim(r.text));
+            SaveMessages({ { 1, WithoutBrackets(r.text) } });
+            { std::lock_guard<std::mutex> lock(g_mx); g_history.push_back({ "assistant", WithoutBrackets(r.text) }); }
+            Display(1, WithoutBrackets(r.text));
             if (!Ui_Visible()) NotifyUnread();
             Log("Comentario espontáneo listo (%zu caracteres).", r.text.size());
         } else {
