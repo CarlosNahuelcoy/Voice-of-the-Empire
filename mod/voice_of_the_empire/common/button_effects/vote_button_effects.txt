@@ -1,0 +1,52 @@
+# Adviser button in the bottom bar. It opens no game window: it sends the empire's state to the DLL
+# and asks it to show (or hide) its adviser window.
+# This = the selected object (planet, fleet, system...) or the player's country. From = the player's country.
+
+# Badge over the button: only visible while the adviser has said something you have not read.
+vote_open_adviser_badge_effect = {
+	potential = { from = { has_country_flag = vote_reply_unread } }
+	allow = { always = yes }
+	effect = {
+		hidden_effect = {
+			from = {
+				remove_country_flag = vote_reply_unread
+				vote_open_window = yes
+			}
+		}
+	}
+}
+
+vote_open_adviser_effect = {
+	potential = { always = yes }
+	allow = { always = yes }
+	effect = {
+		if = {
+			limit = { is_scope_type = planet }
+			log = "VOTE;selected;type=planet;name=[This.GetName]"
+		}
+		else_if = {
+			limit = { is_scope_type = fleet }
+			log = "VOTE;selected;type=fleet;name=[This.GetName]"
+		}
+		else_if = {
+			limit = { is_scope_type = ship }
+			log = "VOTE;selected;type=ship;name=[This.GetName]"
+		}
+		else_if = {
+			limit = { is_scope_type = galactic_object }
+			log = "VOTE;selected;type=system;name=[This.GetName]"
+		}
+		else_if = {
+			limit = { is_scope_type = megastructure }
+			log = "VOTE;selected;type=megastructure;name=[This.GetName]"
+		}
+		else = {
+			log = "VOTE;selected;type=none"
+		}
+		# Hidden: otherwise the game lists every step in the button's tooltip.
+		hidden_effect = {
+			from = { vote_open_window = yes }
+		}
+	}
+}
+

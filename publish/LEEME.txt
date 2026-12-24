@@ -1,0 +1,55 @@
+VOICE OF THE EMPIRE (Voz del Imperio) - un consejero con IA para Stellaris (4.6.x, Windows)
+==========================================================================================
+
+INSTALAR (a mano: no uses Vortex ni otro gestor de mods, porque los archivos van en dos carpetas distintas)
+1. Cierra Stellaris.
+2. Abre la carpeta "1 - Stellaris game folder" y copia todo lo que contiene (version.dll, vote_overlay.exe, la
+   carpeta vote_ui y el archivo de licencias) junto a stellaris.exe.
+   Para encontrar esa carpeta: Steam > clic derecho en Stellaris > Administrar > Ver archivos locales.
+3. Solo si NO usas la versión de Steam Workshop: abre "2 - Documents mod folder" y copia todo lo que contiene en
+   Documentos\Paradox Interactive\Stellaris\mod
+4. Abre el launcher, añade "Voice of the Empire" a tu lista de mods y juega.
+5. En la partida, pulsa el botón del consejero en la barra inferior.
+
+No uses a la vez la versión de Workshop y la de Documentos.
+Si ya hay un version.dll junto a stellaris.exe, es de otra herramienta: no lo sobrescribas.
+
+LA IA
+El consejero necesita un proveedor de IA; se elige en la pestaña Ajustes de su ventana. Viene puesto Player2: si su
+aplicación está abierta se conecta solo; si no, se abre una vez el navegador para iniciar sesión. También puedes usar
+OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC (Ollama o cualquier servidor compatible
+con OpenAI). Los precios, límites y condiciones son los de cada proveedor.
+
+PRIVACIDAD
+Cada vez que escribes al consejero, o que habla por su cuenta, el proveedor elegido recibe tu mensaje, la conversación
+reciente y un resumen de tu partida. Una imagen de la ventana del juego se envía solo cuando pulsas «Mi pantalla», o
+con cada mensaje si lo eliges en Ajustes. Mientras usas Player2, el mod también le indica una vez por minuto que sigue
+en marcha. Con un modelo local nada sale de tu PC. El mod no tiene servidor ni recoge
+nada. Los ajustes, las conversaciones y la clave se guardan en
+Documentos\Paradox Interactive\Stellaris\voice_of_the_empire. La clave se guarda como texto normal: no compartas
+config.ini.
+
+CONVIENE SABER
+- Para un jugador. No se ha probado en multijugador ni en modo Hombre de hierro.
+- Funciona con partidas ya empezadas. Las respuestas son de una IA y pueden contener errores.
+- Tras una actualización del juego, el consejero puede dejar de responder hasta que se actualice el mod; el juego no
+  se modifica.
+- La ventana necesita Microsoft Edge WebView2, incluido en Windows 11 y en casi todos los equipos con Windows 10:
+  https://go.microsoft.com/fwlink/p/?LinkId=2124703
+- Si la ventana no aparece, pon el juego en ventana sin bordes.
+- Si algo falla, mira bridge.log en la carpeta voice_of_the_empire indicada arriba.
+
+POR QUÉ PUEDE AVISAR MI ANTIVIRUS
+El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla
+con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe
+dibuja la ventana. No tocan tus partidas guardadas ni los archivos del juego. Ninguno está firmado, y algunos antivirus
+desconfían de cualquier DLL sin firmar que esté junto a un juego. El código y la huella SHA-256 de cada archivo están
+aquí, para que compruebes tu copia:
+https://github.com/CarlosNahuelcoy/Voice-of-the-Empire
+Para ver la huella de un archivo, en PowerShell:   Get-FileHash version.dll
+
+DESINSTALAR
+Borra version.dll, vote_overlay.exe, vote_ui y VoiceOfTheEmpire-LICENSES.txt de la carpeta del juego, y el mod.
+Las conversaciones se quedan en la carpeta voice_of_the_empire; bórrala también si no las quieres.
+
+Mod no oficial, ni creado ni respaldado por Paradox Interactive. Stellaris y sus imágenes pertenecen a Paradox Interactive.

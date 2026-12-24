@@ -1,0 +1,38 @@
+// Name, author and version shown by Windows in the properties of version.dll and vote_overlay.exe.
+#pragma code_page(65001)
+#include <winver.h>
+#ifdef OVERLAY
+#define FILE_NAME "vote_overlay.exe"
+#define FILE_TEXT "Voice of the Empire: adviser window (Stellaris mod)"
+#define FILE_KIND VFT_APP
+#else
+#define FILE_NAME "version.dll"
+#define FILE_TEXT "Voice of the Empire: connection with the game (Stellaris mod)"
+#define FILE_KIND VFT_DLL
+#endif
+1 VERSIONINFO
+FILEVERSION 0,9,0,0
+PRODUCTVERSION 0,9,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE FILE_KIND
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "CarlosNahuelcoy"
+            VALUE "FileDescription", FILE_TEXT
+            VALUE "FileVersion", "0.9.0"
+            VALUE "InternalName", FILE_NAME
+            VALUE "LegalCopyright", "Copyright (c) 2026 CarlosNahuelcoy"
+            VALUE "OriginalFilename", FILE_NAME
+            VALUE "ProductName", "Voice of the Empire"
+            VALUE "ProductVersion", "0.9.0"
+            VALUE "Comments", "https://github.com/CarlosNahuelcoy/Voice-of-the-Empire"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

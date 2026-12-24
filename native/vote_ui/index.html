@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice of the Empire</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<div id="frame">
+  <header id="head">
+    <div class="crest"><span></span></div>
+    <div class="titles">
+      <div class="kicker" data-t="Voice of the Empire"></div>
+      <div id="advName" class="name">—</div>
+    </div>
+    <nav id="tabs">
+      <button data-page="0" data-t="Conversation"></button>
+      <button data-page="1" data-t="Adviser"></button>
+      <button data-page="2" data-t="Settings"></button>
+    </nav>
+    <button id="close" title="Esc">✕</button>
+  </header>
+
+  <!-- ============================================================ conversation -->
+  <section class="page" id="p0">
+    <aside class="card">
+      <div class="portrait"><img id="chatPortrait" alt=""><div class="noimg" data-t="No portrait chosen yet"></div></div>
+      <div id="chatName" class="cardName">—</div>
+      <div class="cardRole" data-t="Imperial adviser"></div>
+      <div id="chatInfo" class="cardInfo"></div>
+      <button id="clear" class="ghost small" data-t="Clear conversation"></button>
+    </aside>
+    <div class="chat">
+      <div id="log" class="log"></div>
+      <div id="quick" class="quick"></div>
+      <div id="shotBox" class="shotBox" hidden><img id="shotImg" alt=""><span data-t="Your adviser will see this picture of the game with your next message."></span>
+        <button id="shotDrop" class="ghost small" data-t="Remove"></button></div>
+      <div class="inputBar">
+        <button id="shot" class="ghost" data-tip="Show your adviser what is on the game screen now (needs an AI model with vision)"><span class="eye">👁</span> <span data-t="My screen"></span></button>
+        <textarea id="input" rows="1" maxlength="1500" data-ph="Write to your adviser… (Enter sends, Shift+Enter new line)"></textarea>
+        <button id="send" class="primary" data-t="Send"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ adviser -->
+  <section class="page" id="p1">
+    <aside class="card wide">
+      <div class="portrait big"><img id="lookPortrait" alt=""><div class="noimg" data-t="No portrait chosen yet"></div></div>
+      <div class="label" data-t="Gender"></div>
+      <div class="seg" id="genders">
+        <button data-g="male" data-t="Male"></button>
+        <button data-g="female" data-t="Female"></button>
+        <button data-g="indeterminable" data-t="Other"></button>
+      </div>
+      <div class="label" data-t="Species"></div>
+      <input id="species" maxlength="60" data-tip="What your adviser says it is. Empty = according to the portrait.">
+      <div class="seg">
+        <button id="spRuler" data-t="Ruler's species"></button>
+        <button id="spOther" data-t="Another species"></button>
+      </div>
+      <button id="undo" class="ghost" data-t="↶ Undo appearance changes"></button>
+      <div class="hint" data-t="Appearance changes apply at once."></div>
+    </aside>
+    <div class="right">
+      <nav class="subtabs">
+        <button data-sub="look" class="on" data-t="Portrait"></button>
+        <button data-sub="persona" data-t="Name and personality"></button>
+        <button data-sub="memory" data-t="Memory"></button>
+      </nav>
+      <div class="sub" id="sub-look">
+        <div id="cats" class="chips scrollx"></div>
+        <div id="grid" class="grid"></div>
+      </div>
+      <div class="sub" id="sub-persona" hidden>
+        <div class="label" data-t="Name"></div>
+        <input id="name" maxlength="60">
+        <div class="label" data-t="Personality"></div>
+        <div id="personas" class="chips"></div>
+        <div class="label" data-t="Personality instructions"></div>
+        <textarea id="prompt" maxlength="2000" data-ph="Free text: how it talks, what it cares about, its story, what it should never do…"></textarea>
+        <div class="row">
+          <div id="advStatus" class="status"></div>
+          <button id="saveAdviser" class="primary" data-t="Save"></button>
+        </div>
+      </div>
+      <div class="sub" id="sub-memory" hidden>
+        <div class="hint" data-t="Your adviser writes this by itself while you talk, and it guides its advice. Each campaign has its own. You can correct it."></div>
+        <div class="label" data-t="Your goals and your role"></div>
+        <textarea id="memGoals" maxlength="1400" data-ph="Example: be a great conquering military empire; never make peace with the Yldarana."></textarea>
+        <div class="label" data-t="What it remembers"></div>
+        <textarea id="memNotes" maxlength="3200" data-ph="Decisions, plans, advice given and what came of it."></textarea>
+        <div class="row">
+          <div id="memStatus" class="status"></div>
+          <button id="saveMemory" class="primary" data-t="Save"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ settings -->
+  <section class="page" id="p2">
+    <div class="settings">
+      <nav class="subtabs" id="cfgTabs">
+        <button data-cfg="ai" class="on" data-t="Artificial intelligence"></button>
+        <button data-cfg="talk" data-t="Comments on its own"></button>
+      </nav>
+      <div id="cfg-ai">
+      <div class="label" data-t="AI provider"></div>
+      <div id="providers" class="providers"></div>
+      <div id="provHint" class="hint big"></div>
+      <div class="fields">
+        <label><span data-t="Model (empty = default)"></span><input id="model"></label>
+        <label id="keyField"><span data-t="API key (empty = keep the saved one)"></span>
+          <div class="keyRow"><input id="key" type="password" autocomplete="off"><button id="showKey" class="ghost small" data-t="Show"></button></div></label>
+        <label id="urlField"><span data-t="Server URL"></span><input id="url" placeholder="http://127.0.0.1:1234/v1"></label>
+      </div>
+      <div class="label" data-t="Your adviser sees the game screen"></div>
+      <div class="seg vision" id="vision"><button data-v="ask" data-t="Only when I press “My screen”"></button><button data-v="always" data-t="Always, with each message"></button></div>
+      <div class="hint" id="visionHint"></div>
+      </div>
+      <div id="cfg-talk" hidden>
+        <div class="label" data-t="Speaks without being asked"></div>
+        <div class="seg narrow" id="proactive"><button data-v="1" data-t="On"></button><button data-v="0" data-t="Off"></button></div>
+        <div id="talkMore">
+          <div class="label" data-t="Subjects"></div>
+          <div class="chips subjects" id="subjects">
+            <button data-s="war" data-t="War and threats"></button>
+            <button data-s="economy" data-t="Economy"></button>
+            <button data-s="diplomacy" data-t="Diplomacy"></button>
+            <button data-s="science" data-t="Science and expansion"></button>
+            <button data-s="home" data-t="Planets and leaders"></button>
+            <button data-s="misc" data-t="Small talk"></button>
+          </div>
+          <div class="hint" id="subjectHint"></div>
+          <div class="label" data-t="Minimum rest between comments (minutes)"></div>
+          <div class="seg" id="idle"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="30">30</button><button data-v="60">60</button></div>
+          <div class="label"><span data-t="Chance of speaking each game month"></span> <b id="chanceVal"></b></div>
+          <input id="chance" type="range" min="5" max="100" step="5">
+          <div class="hint" id="chanceHint"></div>
+        </div>
+      </div>
+      <div class="row cfgEnd">
+        <div id="cfgStatus" class="status box"></div>
+        <div class="buttons">
+          <button id="saveCfg" data-t="Save"></button>
+          <button id="testCfg" class="primary" data-t="Save and test"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="app.js?v=6"></script>
+</body>
+</html>

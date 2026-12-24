@@ -1,0 +1,18 @@
+# Monthly snapshot (human empires only), so that the DLL has fresh figures.
+on_monthly_pulse_country = {
+	events = {
+		vote.1
+	}
+}
+
+# Serious news: the next monthly pulse sends the full briefing without waiting for the three months.
+on_war_beginning = {
+	events = {
+		vote.6
+	}
+}
+on_planet_occupied = {
+	events = {
+		vote.7
+	}
+}

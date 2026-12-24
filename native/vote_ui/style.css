@@ -1,0 +1,163 @@
+/* Voice of the Empire - adviser window. Colours after Stellaris' own interface: deep blue-green
+   panels, teal lines, gold for headings and the ruler. */
+:root {
+  --bg: #061016; --panel: #0b1b22; --panel2: #0f242c; --line: #2a5f5c; --line2: #1b3c3e;
+  --teal: #5fd0c2; --teal2: #3aa596; --gold: #e6c063; --gold2: #a8873a; --text: #d6e3e5; --dim: #8fa4a8;
+  --bad: #e7776a; --good: #95e88a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif; user-select: none; }
+button, input, textarea { font: inherit; color: inherit; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 0; }
+::-webkit-scrollbar-track { background: #04090c; }
+
+#frame { position: absolute; inset: 0; display: flex; flex-direction: column;
+  border: 1px solid var(--line); box-shadow: inset 0 0 0 1px #000, inset 0 0 60px #000a;
+  background:
+    radial-gradient(ellipse at 70% -10%, #12333a 0%, transparent 55%),
+    repeating-linear-gradient(0deg, #ffffff03 0 1px, transparent 1px 3px),
+    linear-gradient(#08161c, #050d12); }
+#frame::before, #frame::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--teal); pointer-events: none; }
+#frame::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+#frame::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+
+/* ---------------------------------------------------------------- header */
+#head { height: 58px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 16px;
+  background: linear-gradient(#0e2a31, #08171d); border-bottom: 1px solid var(--line); cursor: default; }
+.crest { width: 30px; height: 30px; transform: rotate(45deg); border: 2px solid var(--gold); display: grid; place-items: center; flex: none; }
+.crest span { width: 12px; height: 12px; background: var(--gold); box-shadow: 0 0 10px var(--gold2); }
+.titles { min-width: 0; flex: 1; }
+.kicker { font: 600 10px "Bahnschrift", "Segoe UI"; letter-spacing: .2em; text-transform: uppercase; color: var(--teal2); }
+.name { font: 600 21px "Bahnschrift", "Segoe UI"; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .02em; }
+#tabs { display: flex; gap: 2px; height: 100%; align-items: flex-end; }
+#tabs button { height: 40px; padding: 0 18px; background: transparent; border: 1px solid transparent; border-bottom: 0;
+  color: var(--dim); font: 600 13px "Bahnschrift", "Segoe UI"; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+#tabs button:hover { color: var(--text); background: #ffffff08; }
+#tabs button.on { color: var(--text); background: var(--panel); border-color: var(--line); box-shadow: inset 0 2px 0 var(--teal); }
+#close { width: 36px; height: 36px; margin-left: 8px; background: #0a1a20; border: 1px solid var(--line); color: var(--dim); cursor: pointer; font-size: 15px; }
+#close:hover { color: #fff; background: #5a1e1e; border-color: #a04040; }
+
+/* ---------------------------------------------------------------- shared pieces */
+.page { flex: 1; min-height: 0; display: none; gap: 12px; padding: 12px; }
+.page.on { display: flex; }
+button { cursor: pointer; }
+.primary, .ghost, .seg button, .chips button, .buttons button, .subtabs button {
+  border: 1px solid var(--line); background: linear-gradient(#143840, #0d262d); padding: 7px 16px; }
+.primary { border-color: var(--teal2); color: #eafffb; background: linear-gradient(#1d5f5b, #124240); font-weight: 600; letter-spacing: .03em; }
+.primary:hover, .ghost:hover, .seg button:hover, .chips button:hover, .buttons button:hover { filter: brightness(1.25); }
+.primary:active, .ghost:active { filter: brightness(.9); }
+.ghost { background: transparent; color: var(--dim); }
+.small { padding: 4px 10px; font-size: 12px; }
+button:disabled { opacity: .5; cursor: default; filter: none !important; }
+.label { font: 600 11px "Bahnschrift", "Segoe UI"; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 10px 0 5px; }
+.hint { color: var(--dim); font-size: 12px; margin-top: 8px; }
+.hint.big { font-size: 13px; min-height: 2.9em; }
+input, textarea { width: 100%; background: #040b0f; border: 1px solid var(--line2); padding: 7px 9px; outline: none; user-select: text; }
+input:focus, textarea:focus { border-color: var(--teal2); box-shadow: 0 0 0 1px #3aa59655; }
+textarea { resize: none; }
+.seg { display: flex; gap: 4px; flex-wrap: wrap; }
+.seg button { flex: 1; padding: 6px 8px; color: var(--dim); white-space: nowrap; }
+.seg button.on, .chips button.on { color: #f3fff9; border-color: var(--teal); background: linear-gradient(#1f5d50, #133e36); box-shadow: inset 0 0 0 1px #5fd0c244; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chips button { padding: 5px 11px; color: var(--dim); white-space: nowrap; }
+.scrollx { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; flex: none; }
+.row { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+.status { flex: 1; color: var(--good); font-size: 13px; white-space: pre-wrap; user-select: text; }
+.status.box { color: var(--text); background: #040b0f; border: 1px solid var(--line2); padding: 8px 10px; min-height: 58px; max-height: 110px; overflow: auto; }
+.status.bad { color: var(--bad); }
+
+/* ---------------------------------------------------------------- adviser card */
+.card { width: 236px; flex: none; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); padding: 12px; }
+.card.wide { width: 270px; }
+.portrait { position: relative; height: 230px; border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 35%, #1e4a50 0%, #0b2026 55%, #061015 100%); overflow: hidden; }
+.portrait::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 30px #000c; pointer-events: none; }
+.portrait.big { height: 260px; }
+.portrait img { position: absolute; inset: 6px 4px 0; width: calc(100% - 8px); height: calc(100% - 6px); object-fit: contain; object-position: 50% 100%; display: none; }
+.portrait.has img { display: block; }
+.portrait .noimg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--dim); font-size: 12px; }
+.portrait.has .noimg { display: none; }
+.cardName { margin-top: 10px; font: 600 17px "Bahnschrift", "Segoe UI"; color: var(--gold); }
+.cardRole { color: var(--teal); font-size: 12px; letter-spacing: .05em; }
+.cardInfo { margin-top: 8px; color: var(--dim); font-size: 12.5px; white-space: pre-line; flex: 1; }
+#clear { align-self: flex-start; }
+#undo { margin-top: 12px; }
+
+/* ---------------------------------------------------------------- chat */
+.chat { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); }
+.log { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; user-select: text; }
+.msg { max-width: 84%; padding: 9px 13px; border: 1px solid var(--line2); background: #0d2229; white-space: pre-wrap; word-wrap: break-word; position: relative; }
+.msg .who { display: block; font: 600 11px "Bahnschrift", "Segoe UI"; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+.msg.adv { align-self: flex-start; border-left: 3px solid var(--teal2); }
+.msg.adv .who { color: var(--teal); }
+.msg.you { align-self: flex-end; background: #1d1a10; border-color: #4a3e1c; border-right: 3px solid var(--gold2); }
+.msg.you .who { color: var(--gold); }
+.note { align-self: center; max-width: 90%; color: var(--dim); font-style: italic; font-size: 13px; text-align: center; white-space: pre-wrap; }
+.note.err { color: var(--bad); font-style: normal; border: 1px solid #5a2a26; background: #1e0f0d; padding: 7px 12px; }
+.note.thinking::after { content: ""; display: inline-block; width: 1.4em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.inputBar { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line2); background: #08161b; align-items: flex-end; }
+.inputBar textarea { min-height: 38px; max-height: 120px; }
+.inputBar .primary { height: 38px; padding: 0 22px; }
+.inputBar .ghost { height: 38px; padding: 0 12px; white-space: nowrap; flex: none; }
+.inputBar .ghost:hover { color: var(--text); border-color: var(--teal2); }
+.eye { color: var(--teal); }
+.quick { display: flex; gap: 5px; overflow: hidden; padding: 8px 10px; background: #08161b; border-top: 1px solid var(--line2); }
+.quick button { border: 1px solid var(--line2); background: #0d2229; color: var(--dim); padding: 3px 8px; font-size: 12px; white-space: nowrap; flex: 1 1 auto; }
+.quick button:hover { color: var(--text); border-color: var(--teal2); }
+.quick ~ .inputBar { border-top: 0; padding-top: 0; }
+.shotBox { display: flex; gap: 10px; align-items: center; padding: 0 10px 8px; background: #08161b; color: var(--dim); font-size: 12.5px; }
+.shotBox[hidden] { display: none; }
+.shotBox img { height: 54px; border: 1px solid var(--teal2); }
+.shotBox span { flex: 1; }
+#species { margin-bottom: 5px; }
+
+/* ---------------------------------------------------------------- adviser page */
+.right { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); padding: 10px 12px; }
+.subtabs { display: flex; gap: 4px; margin-bottom: 10px; flex: none; }
+.subtabs button { color: var(--dim); font: 600 12px "Bahnschrift", "Segoe UI"; letter-spacing: .08em; text-transform: uppercase; }
+.subtabs button.on { color: var(--text); border-color: var(--teal); box-shadow: inset 0 -2px 0 var(--teal); }
+.sub { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sub[hidden] { display: none; }
+.grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; align-content: start; padding: 4px 2px; }
+.tile { position: relative; height: 128px; border: 1px solid var(--line2); cursor: pointer; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #183e44 0%, #0a1d22 60%, #061015 100%); }
+.tile img { position: absolute; inset: 4px 2px 0; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; object-position: 50% 100%; }
+.tile:hover { border-color: var(--teal2); filter: brightness(1.15); }
+.tile.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 14px #e6c06355; }
+.tile.missing { display: grid; place-items: center; color: var(--dim); font-size: 11px; text-align: center; padding: 6px; }
+#prompt { flex: 1; min-height: 120px; }
+#memGoals { flex: 2; min-height: 90px; }
+#memNotes { flex: 3; min-height: 110px; }
+#sub-memory .hint { margin-top: 0; }
+#sub-persona .chips button { flex: 1; }
+
+/* ---------------------------------------------------------------- settings */
+.settings { flex: 1; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); padding: 6px 16px 14px; overflow-y: auto; }
+.providers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.prov { text-align: left; padding: 8px 10px; border: 1px solid var(--line2); background: linear-gradient(#10282f, #0a1c22); color: var(--dim); }
+.prov b { display: block; color: var(--text); font: 600 14px "Bahnschrift", "Segoe UI"; letter-spacing: .03em; }
+.prov small { font-size: 11.5px; }
+.prov:hover { filter: brightness(1.2); }
+.prov.on { border-color: var(--teal); background: linear-gradient(#1c4f4a, #10322f); box-shadow: inset 0 0 0 1px #5fd0c244; }
+.prov.on b { color: var(--gold); }
+.fields { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 12px; margin-top: 4px; }
+.fields.two { grid-template-columns: 1fr 1.6fr; }
+.fields label span { display: block; font: 600 11px "Bahnschrift", "Segoe UI"; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 10px 0 5px; }
+.keyRow { display: flex; gap: 4px; }
+.buttons { display: flex; gap: 8px; flex: none; }
+#cfgTabs { margin: 6px 0 4px; }
+.settings [hidden] { display: none; }
+.cfgEnd { margin-top: auto; padding-top: 12px; }
+.seg.narrow { width: 220px; }
+.subjects button { flex: 1 1 30%; padding: 8px 11px; }
+.hint.bad { color: var(--bad); }
+#talkMore.dim { opacity: .4; pointer-events: none; }
+#chanceVal { color: var(--text); font-size: 14px; letter-spacing: 0; margin-left: 6px; }
+#chance { appearance: none; -webkit-appearance: none; height: 8px; padding: 0; margin: 6px 0 2px; cursor: pointer; border: 1px solid var(--line);
+  background: linear-gradient(var(--teal2), var(--teal2)) 0 0 / var(--p, 0%) 100% no-repeat, #040b0f; }
+#chance::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; background: linear-gradient(var(--gold), var(--gold2)); border: 1px solid #000; }
+.seg.vision { max-width: 620px; }
+.inputBar .ghost.on { color: #f3fff9; border-color: var(--teal); background: linear-gradient(#1f5d50, #133e36); }

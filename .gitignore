@@ -1,0 +1,8 @@
+dist/
+native/build/
+native/vote_ui/portraits/
+__pycache__/
+.claude/
+# working notes
+AUDITORIA_CONSEJERO.md
+ENCARGO_CODEX_campo_de_texto.md

@@ -1,0 +1,88 @@
+namespace = vote
+
+# Voice of the Empire - events.
+#
+# The adviser's window is drawn by the DLL (vote_overlay.exe); this mod opens no event windows for it.
+# Lines logged as "VOTE;..." are read by the DLL; they must not contain | or $ (see vote_effects.txt).
+
+# ------------------------------------------------------------------ 1: monthly snapshot (hidden)
+country_event = {
+	id = vote.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { is_ai = no }
+	immediate = {
+		vote_log_state = yes
+		# The full briefing, every three months, so that a conversation with time running stays current.
+		if = {
+			limit = { NOT = { has_country_flag = vote_report_recent } }
+			set_timed_country_flag = { flag = vote_report_recent days = 80 }
+			country_event = { id = vote.4 }
+		}
+		log = "VOTE;pulse"
+	}
+}
+
+# ------------------------------------------------------------------ 2 and 3: data for the DLL (hidden)
+country_event = {
+	id = vote.2
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "VOTE;state;date=[GetDate];country=[This.GetName];adj=[This.GetAdj];origin=[This.GetOriginName];gov=[This.GetGovernmentName];ruler=[This.Ruler.GetName];species=[This.Species.GetName];persona=[This.vote_persona];ironman=[This.vote_ironman];planets=[This.vote_planets];campaign=[This.vote_campaign]"
+		log = "VOTE;res;energy=[This.vote_s_energy]:[This.vote_i_energy];minerals=[This.vote_s_minerals]:[This.vote_i_minerals];food=[This.vote_s_food]:[This.vote_i_food];consumer_goods=[This.vote_s_consumer_goods]:[This.vote_i_consumer_goods];alloys=[This.vote_s_alloys]:[This.vote_i_alloys];unity=[This.vote_s_unity]:[This.vote_i_unity];influence=[This.vote_s_influence]:[This.vote_i_influence];physics=0:[This.vote_i_physics];society=0:[This.vote_i_society];engineering=0:[This.vote_i_engineering]"
+	}
+}
+
+country_event = {
+	id = vote.3
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		random_owned_leader = {
+			limit = { has_leader_flag = vote_adviser NOT = { has_leader_flag = vote_backup } }
+			log = "VOTE;adviser;name=[This.GetName];species=[This.Species.GetName];species_plural=[This.Species.GetNamePlural];species_class=[This.Species.GetClass];gender=[This.GetHeShe];age=[This.GetAge]"
+		}
+	}
+}
+
+# The adviser is about to be replaced by a hidden leader (vote_ensure_adviser): pass on its name.
+country_event = {
+	id = vote.5
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		random_owned_leader = {
+			limit = { has_leader_flag = vote_adviser }
+			log = "VOTE;adviser_moved;name=[This.GetName]"
+		}
+	}
+}
+
+# ------------------------------------------------------------------ 6 and 7: serious news (hidden)
+country_event = {
+	id = vote.6
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { is_ai = no }
+	immediate = { remove_country_flag = vote_report_recent }
+}
+
+planet_event = {
+	id = vote.7
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { exists = owner owner = { is_ai = no } }
+	immediate = { owner = { remove_country_flag = vote_report_recent } }
+}
+
+# ------------------------------------------------------------------ 9: the button was pressed, but the program is missing
+country_event = {
+	id = vote.9
+	title = vote_nodll_title
+	desc = vote_nodll_desc
+	picture = GFX_evt_unknown_ships
+	is_triggered_only = yes
+	trigger = { is_ai = no NOT = { has_country_flag = vote_dll } }
+	option = { name = vote_nodll_ok }
+}

@@ -1,0 +1,218 @@
+# Voice of the Empire - scripted effects. Scope: the player's country, unless stated otherwise.
+
+# The adviser is a hidden leader: not in the leader list, outside the leader cap, and without the
+# "unassigned leader" and "unspent trait points" alerts (level 1, no traits to pick).
+# Parameter: $GENDER$. Species: event_target:vote_new_species.
+vote_create_adviser = {
+	create_leader = {
+		class = official
+		species = event_target:vote_new_species
+		name = random
+		gender = $GENDER$
+		skill = 1
+		immortal = yes
+		event_leader = yes
+		hide_leader = yes
+		can_assign_to_council = no
+		can_manually_change_location = no
+		randomize_traits = no
+		custom_description = vote_adviser_description
+		effect = {
+			set_leader_flag = vote_adviser
+			set_leader_flag = vote_hidden_adviser
+		}
+	}
+}
+
+vote_ensure_adviser = {
+	if = {
+		limit = { NOT = { any_owned_leader = { has_leader_flag = vote_adviser NOT = { has_leader_flag = vote_backup } } } }
+		if = {
+			limit = { exists = ruler }
+			ruler = { species = { save_event_target_as = vote_new_species } }
+		}
+		else = {
+			founder_species = { save_event_target_as = vote_new_species }
+		}
+		random_list = {
+			50 = { vote_create_adviser = { GENDER = female } }
+			50 = { vote_create_adviser = { GENDER = male } }
+		}
+		log = "VOTE;adviser_created"
+	}
+	# Up to 0.9 the adviser was an ordinary leader: replace it with a hidden one of the same species
+	# and gender. vote.5 tells the DLL its name, which it gives to the new one with the portrait.
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = vote_adviser_moved }
+			NOT = { any_owned_leader = { has_leader_flag = vote_hidden_adviser } }
+		}
+		set_country_flag = vote_adviser_moved
+		country_event = { id = vote.5 }
+		random_owned_leader = {
+			limit = { has_leader_flag = vote_adviser }
+			species = { save_event_target_as = vote_new_species }
+		}
+		if = {
+			limit = { any_owned_leader = { has_leader_flag = vote_adviser gender = female } }
+			vote_create_adviser = { GENDER = female }
+		}
+		else_if = {
+			limit = { any_owned_leader = { has_leader_flag = vote_adviser gender = male } }
+			vote_create_adviser = { GENDER = male }
+		}
+		else = {
+			vote_create_adviser = { GENDER = indeterminable }
+		}
+		# Only once the new one exists.
+		if = {
+			limit = { any_owned_leader = { has_leader_flag = vote_hidden_adviser } }
+			every_owned_leader = {
+				limit = { has_leader_flag = vote_adviser NOT = { has_leader_flag = vote_hidden_adviser } }
+				kill_leader = { show_notification = no }
+			}
+		}
+	}
+}
+
+# Guarda el consejero como event_target:vote_adviser (para retratos y textos del evento).
+vote_find_adviser = {
+	random_owned_leader = {
+		limit = { has_leader_flag = vote_adviser NOT = { has_leader_flag = vote_backup } }
+		save_event_target_as = vote_adviser
+		save_global_event_target_as = vote_adviser
+	}
+	# Earlier versions could leave extra copies of the adviser: keep only one.
+	if = {
+		limit = { exists = event_target:vote_adviser }
+		every_owned_leader = {
+			limit = {
+				has_leader_flag = vote_adviser
+				NOT = { has_leader_flag = vote_backup }
+				NOT = { is_same_value = event_target:vote_adviser }
+			}
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+# Removes the hidden helper leaders that versions up to 0.8 created (text slots and editor copies).
+vote_remove_old_helpers = {
+	every_owned_leader = {
+		limit = {
+			OR = {
+				has_leader_flag = vote_reply_1
+				has_leader_flag = vote_reply_2
+				has_leader_flag = vote_reply_3
+				has_leader_flag = vote_reply_4
+				has_leader_flag = vote_prompt_view
+				has_leader_flag = vote_settings_view
+				has_leader_flag = vote_backup
+			}
+		}
+		kill_leader = { show_notification = no }
+	}
+}
+
+# Cambia la especie (y el retrato) del consejero. Parámetro: $species$ = event_target con la especie.
+vote_set_adviser_species = {
+	vote_find_adviser = yes
+	event_target:vote_adviser = {
+		change_species = event_target:$species$
+		change_leader_portrait = event_target:$species$
+	}
+	vote_log_adviser = yes
+}
+
+# ---------------------------------------------------------------- data for the DLL
+# Every line begins with "VOTE;" in logs/game.log, which stays on this computer; the DLL reads only those lines.
+# No vertical bar, dollar sign or square brackets in the texts of this file: inside scripted effects the game takes
+# them as parameters and conditional blocks and swallows part of the text. That is why the lines with
+# localisation commands are in events (vote.2, vote.3).
+
+vote_log_adviser = {
+	country_event = { id = vote.3 }
+}
+
+vote_export_state = {
+	if = {
+		limit = { NOT = { is_variable_set = vote_persona } }
+		set_variable = { which = vote_persona value = 0 }
+	}
+	# Which saved conversation belongs to this campaign: the DLL picks the number.
+	if = {
+		limit = { NOT = { is_variable_set = vote_campaign } }
+		set_variable = { which = vote_campaign value = 0 }
+	}
+	export_resource_stockpile_to_variable = { resource = energy variable = vote_s_energy }
+	export_resource_stockpile_to_variable = { resource = minerals variable = vote_s_minerals }
+	export_resource_stockpile_to_variable = { resource = food variable = vote_s_food }
+	export_resource_stockpile_to_variable = { resource = consumer_goods variable = vote_s_consumer_goods }
+	export_resource_stockpile_to_variable = { resource = alloys variable = vote_s_alloys }
+	export_resource_stockpile_to_variable = { resource = unity variable = vote_s_unity }
+	export_resource_stockpile_to_variable = { resource = influence variable = vote_s_influence }
+	export_resource_income_to_variable = { resource = energy variable = vote_i_energy }
+	export_resource_income_to_variable = { resource = minerals variable = vote_i_minerals }
+	export_resource_income_to_variable = { resource = food variable = vote_i_food }
+	export_resource_income_to_variable = { resource = consumer_goods variable = vote_i_consumer_goods }
+	export_resource_income_to_variable = { resource = alloys variable = vote_i_alloys }
+	export_resource_income_to_variable = { resource = unity variable = vote_i_unity }
+	export_resource_income_to_variable = { resource = influence variable = vote_i_influence }
+	export_resource_income_to_variable = { resource = physics_research variable = vote_i_physics }
+	export_resource_income_to_variable = { resource = society_research variable = vote_i_society }
+	export_resource_income_to_variable = { resource = engineering_research variable = vote_i_engineering }
+	export_trigger_value_to_variable = { trigger = num_owned_planets variable = vote_planets }
+	if = {
+		limit = { is_ironman = yes }
+		set_variable = { which = vote_ironman value = 1 }
+	}
+	else = {
+		set_variable = { which = vote_ironman value = 0 }
+	}
+}
+
+vote_log_state = {
+	vote_export_state = yes
+	country_event = { id = vote.2 }
+}
+
+# Discreet notification: the adviser has something to say (see the proactive remarks in the DLL).
+vote_notify_adviser = {
+	vote_find_adviser = yes
+	create_message = {
+		type = VOTE_ADVISER_MESSAGE
+		localization = vote_message_desc
+		days = 30
+		target = this
+		variable = { type = name localization = ADVISER scope = event_target:vote_adviser }
+	}
+}
+
+# Removes the hidden copies of the adviser that version 0.5 made when opening the editor.
+vote_editor_commit = {
+	every_owned_leader = {
+		limit = { has_leader_flag = vote_backup }
+		kill_leader = { show_notification = no }
+	}
+}
+
+
+# Adviser button: sends the DLL what it needs and asks it to show (or put away) the adviser window,
+# which the DLL draws itself. No game window is opened.
+vote_open_window = {
+	remove_country_flag = vote_ui_open
+	vote_remove_old_helpers = yes
+	vote_ensure_adviser = yes
+	vote_find_adviser = yes
+	vote_log_state = yes
+	vote_log_identity = yes
+	vote_log_adviser = yes
+	country_event = { id = vote.4 }
+	log = "VOTE;open"
+	# The DLL sets vote_dll at once. If it is not there, nothing else would answer the click.
+	if = {
+		limit = { NOT = { has_country_flag = vote_dll } NOT = { has_country_flag = vote_dll_told } }
+		set_timed_country_flag = { flag = vote_dll_told days = 30 }
+		country_event = { id = vote.9 days = 2 }
+	}
+}

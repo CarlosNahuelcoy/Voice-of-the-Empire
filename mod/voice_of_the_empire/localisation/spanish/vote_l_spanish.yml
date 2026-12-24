@@ -1,0 +1,10 @@
+﻿l_spanish:
+ vote_open_tooltip:0 "§HVoz del Imperio§!\nHabla con tu consejero imperial."
+ vote_adviser_description:0 "Consejero personal del gobernante. Sigue cada informe del imperio y responde a cualquier consulta. No ocupa cargos ni puede ser asignado."
+ vote_badge_tooltip:0 "§HTu consejero quiere decirte algo.§!\nHaz clic para leerlo."
+ vote_message_title:0 "Tu consejero quiere hablar contigo"
+ vote_message_desc:0 "§Y$ADVISER$§! quiere decirte algo. Pulsa el botón del consejero en la barra inferior para leerlo."
+ vote_message_setting:0 "Voice of the Empire: comentarios del consejero"
+ vote_nodll_title:0 "Tu consejero no puede oírte"
+ vote_nodll_desc:0 "Voice of the Empire necesita un pequeño programa que ni Steam Workshop ni los gestores de mods pueden instalar. Descárgalo del enlace de la página del mod, copia sus archivos junto a stellaris.exe y reinicia el juego."
+ vote_nodll_ok:0 "Entendido"

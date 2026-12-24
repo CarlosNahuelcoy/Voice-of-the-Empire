@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_vote_adviser_icon"
+		texturefile = "gfx/interface/icons/vote_adviser_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_vote_adviser_badge"
+		texturefile = "gfx/interface/icons/vote_adviser_badge.dds"
+	}
+}
