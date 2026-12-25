@@ -31,7 +31,7 @@ if exist "%STEAM%\steamapps\libraryfolders.vdf" for /f usebackq^ tokens^=2^,4^ d
 if defined GAME goto found
 :ask
 call :say "I cannot find Stellaris on this PC." "No encuentro Stellaris en este PC."
-call :say "Drag stellaris.exe into this window and press Enter. Press Enter alone to leave." "Arrastra stellaris.exe hasta esta ventana y pulsa Intro. Pulsa solo Intro para salir."
+call :say "Drag stellaris.exe into this window and press Enter. Press Enter alone to leave." "Arrastra stellaris.exe hasta esta ventana y presiona Enter. Presiona solo Enter para salir."
 set "TRY="
 set /p "TRY=  > "
 if not defined TRY goto failed
@@ -68,7 +68,7 @@ del /f /q "%GAME%\version.dll" 2>nul
 if exist "%GAME%\version.dll" set "LEFT=1"
 goto window
 :foreign
-call :say "The version.dll next to stellaris.exe belongs to another tool, so it stays." "El version.dll que hay junto a stellaris.exe es de otra herramienta, así que se queda."
+call :say "The version.dll next to stellaris.exe belongs to another tool, so it stays." "El version.dll que está junto a stellaris.exe es de otra herramienta, así que se queda."
 :window
 del /f /q "%GAME%\vote_overlay.exe" "%GAME%\VoiceOfTheEmpire-LICENSES.txt" 2>nul
 if exist "%GAME%\vote_ui\app.js" rd /s /q "%GAME%\vote_ui" 2>nul
@@ -91,7 +91,7 @@ call :say "Your conversations and settings, with any key you saved, are still he
 echo   "%MODS:~0,-4%\voice_of_the_empire"
 goto finished
 :notremoved
-call :say "Not everything could be removed. Right click on this file and choose Run as administrator." "No se ha podido quitar todo. Haz clic derecho en este archivo y elige Ejecutar como administrador."
+call :say "Not everything could be removed. Right click on this file and choose Run as administrator." "No se pudo quitar todo. Haz clic derecho en este archivo y elige Ejecutar como administrador."
 goto failed
 
 :running
@@ -99,7 +99,7 @@ call :say "Stellaris is still open. Close the game and open this file again." "S
 goto failed
 :failed
 echo.
-call :say "Nothing else was done." "No se ha hecho nada más."
+call :say "Nothing else was done." "No se hizo nada más."
 set "CODE=1"
 goto end
 :finished

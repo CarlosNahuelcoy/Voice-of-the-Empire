@@ -11,8 +11,8 @@
 #define FILE_KIND VFT_DLL
 #endif
 1 VERSIONINFO
-FILEVERSION 0,9,4,0
-PRODUCTVERSION 0,9,4,0
+FILEVERSION 0,9,5,0
+PRODUCTVERSION 0,9,5,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE FILE_KIND
 BEGIN
@@ -22,12 +22,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "CarlosNahuelcoy"
             VALUE "FileDescription", FILE_TEXT
-            VALUE "FileVersion", "0.9.4"
+            VALUE "FileVersion", "0.9.5"
             VALUE "InternalName", FILE_NAME
             VALUE "LegalCopyright", "Copyright (c) 2026 CarlosNahuelcoy"
             VALUE "OriginalFilename", FILE_NAME
             VALUE "ProductName", "Voice of the Empire"
-            VALUE "ProductVersion", "0.9.4"
+            VALUE "ProductVersion", "0.9.5"
             VALUE "Comments", "https://github.com/CarlosNahuelcoy/Voice-of-the-Empire"
         END
     END

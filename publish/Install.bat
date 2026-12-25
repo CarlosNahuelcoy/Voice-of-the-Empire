@@ -36,7 +36,7 @@ if exist "%STEAM%\steamapps\libraryfolders.vdf" for /f usebackq^ tokens^=2^,4^ d
 if defined GAME goto found
 :ask
 call :say "I cannot find Stellaris on this PC." "No encuentro Stellaris en este PC."
-call :say "Drag stellaris.exe into this window and press Enter. Press Enter alone to leave." "Arrastra stellaris.exe hasta esta ventana y pulsa Intro. Pulsa solo Intro para salir."
+call :say "Drag stellaris.exe into this window and press Enter. Press Enter alone to leave." "Arrastra stellaris.exe hasta esta ventana y presiona Enter. Presiona solo Enter para salir."
 set "TRY="
 set /p "TRY=  > "
 if not defined TRY goto failed
@@ -65,7 +65,7 @@ set "OURS="
 findstr /m /c:"Voice of the Empire" version.dll >nul 2>nul && set "OURS=1"
 popd
 if defined OURS goto copy
-call :say "There is already a version.dll from another tool next to stellaris.exe. It was left as it is." "Ya hay un version.dll de otra herramienta junto a stellaris.exe. Lo he dejado como estaba."
+call :say "There is already a version.dll from another tool next to stellaris.exe. It was left as it is." "Ya hay un version.dll de otra herramienta junto a stellaris.exe. Lo dejé como estaba."
 goto failed
 
 :copy
@@ -100,21 +100,21 @@ fc /b "%SRCMOD%\voice_of_the_empire.mod" "%MODS%\voice_of_the_empire.mod" >nul 2
 fc /b "%SRCMOD%\voice_of_the_empire\events\vote_events.txt" "%MODS%\voice_of_the_empire\events\vote_events.txt" >nul 2>nul || goto notcopied
 goto done
 :subscribed
-call :say "You already have the mod from the Steam Workshop, so it was not copied again." "Ya tienes el mod por Steam Workshop, así que no lo he copiado otra vez."
+call :say "You already have the mod from the Steam Workshop, so it was not copied again." "Ya tienes el mod por Steam Workshop, así que no lo copié otra vez."
 :done
 echo.
 call :say "DONE. Start the launcher, turn on Voice of the Empire and play." "LISTO. Abre el launcher, activa Voice of the Empire y juega."
-call :say "In your campaign, press the adviser button in the bottom bar." "En la partida, pulsa el botón del consejero en la barra inferior."
+call :say "In your campaign, press the adviser button in the bottom bar." "En la partida, presiona el botón del consejero en la barra inferior."
 goto finished
 
 :missing
 call :say "Some files are missing. Extract the whole zip into a folder first, then open this file from there." "Faltan archivos. Extrae primero todo el zip en una carpeta y abre este archivo desde ella."
-call :say "If you already did, your antivirus may have removed one of them." "Si ya lo has hecho, puede que tu antivirus haya quitado alguno."
+call :say "If you already did, your antivirus may have removed one of them." "Si ya lo hiciste, puede que tu antivirus haya quitado alguno."
 goto failed
 :notcopied
-call :say "Not everything could be copied." "No se ha podido copiar todo."
+call :say "Not everything could be copied." "No se pudo copiar todo."
 call :say "Right click on this file and choose Run as administrator." "Haz clic derecho en este archivo y elige Ejecutar como administrador."
-call :say "If it fails again, check whether your antivirus removed version.dll or vote_overlay.exe." "Si vuelve a fallar, mira si tu antivirus ha quitado version.dll o vote_overlay.exe."
+call :say "If it fails again, check whether your antivirus removed version.dll or vote_overlay.exe." "Si vuelve a fallar, mira si tu antivirus quitó version.dll o vote_overlay.exe."
 goto failed
 
 :running
@@ -122,7 +122,7 @@ call :say "Stellaris is still open. Close the game and open this file again." "S
 goto failed
 :failed
 echo.
-call :say "Nothing else was done." "No se ha hecho nada más."
+call :say "Nothing else was done." "No se hizo nada más."
 set "CODE=1"
 goto end
 :finished

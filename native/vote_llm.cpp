@@ -215,7 +215,7 @@ static std::string NetworkError(const HttpResult& r, const std::string& provider
     case 12029: case 12030: case 12031:
         if (Lower(provider) == "ollama") return Tr("Ollama is not running on this PC. Start Ollama (and download a model with: ollama pull llama3.2), then try again.", "Ollama no está funcionando en este PC. Abre Ollama (y descarga un modelo con: ollama pull llama3.2) y vuelve a intentarlo.");
         if (IsLocalHost(r.host)) return Tr("Nothing is answering at ", "Nada responde en ") + host + Tr(". Is your local AI server running?", ". ¿Está funcionando tu servidor de IA local?");
-        return Tr("Could not connect to ", "No se pudo conectar con ") + host + Tr(". Check your internet connection, firewall or proxy.", ". Revisa tu conexión a internet, el cortafuegos o el proxy.");
+        return Tr("Could not connect to ", "No se pudo conectar con ") + host + Tr(". Check your internet connection, firewall or proxy.", ". Revisa tu conexión a internet, el firewall o el proxy.");
     case 12002:
         return who + Tr(" took too long to answer. Try again, or choose a faster model in Settings.", " tardó demasiado en responder. Vuelve a intentarlo o elige un modelo más rápido en Ajustes.");
     case 12175: case 12157: case 12044: case 12045: case 12037: case 12038:
@@ -243,7 +243,7 @@ static std::string HttpError(int st, const std::string& provider, const std::str
     std::string who = Pretty(provider), m;
     bool p2 = Lower(provider) == "player2";
     switch (st) {
-    case 400: m = who + Tr(" rejected the request", " rechazó la petición") + (detail.empty() ? "." : ": " + detail); break;
+    case 400: m = who + Tr(" rejected the request", " rechazó la solicitud") + (detail.empty() ? "." : ": " + detail); break;
     case 401: m = p2 ? Tr("Your Player2 session is no longer valid. Send your message again to sign in once more.", "Tu sesión de Player2 ya no es válida. Vuelve a enviar el mensaje para iniciar sesión de nuevo.")
                      : who + Tr(" did not accept the API key. Check it in Settings (paste it again, without spaces).", " no aceptó la clave API. Revísala en Ajustes (pégala otra vez, sin espacios)."); break;
     case 402: m = p2 ? Tr("You have no Player2 credit left. Check your account at player2.game.", "No te queda crédito en Player2. Revisa tu cuenta en player2.game.")
@@ -253,8 +253,8 @@ static std::string HttpError(int st, const std::string& provider, const std::str
     case 404: m = model.empty() ? Tr("The server answered 404: the URL seems wrong. Check it in Settings.", "El servidor respondió 404: la URL parece incorrecta. Revísala en Ajustes.")
                                 : who + Tr(" does not know the model '", " no conoce el modelo '") + model + Tr("'. Check its exact name in Settings, or leave it empty to use the default.", "'. Revisa su nombre exacto en Ajustes o déjalo vacío para usar el predeterminado."); break;
     case 408: case 504: m = who + Tr(" took too long to answer. Try again.", " tardó demasiado en responder. Vuelve a intentarlo."); break;
-    case 413: m = Tr("The conversation is too long for this model. Press Clear in the conversation tab and try again.", "La conversación es demasiado larga para este modelo. Pulsa Borrar en la pestaña Conversación y vuelve a intentarlo."); break;
-    case 429: m = who + Tr(" says there are too many requests or your quota is used up. Wait a minute, or check your plan.", " indica demasiadas peticiones o que se agotó tu cuota. Espera un minuto o revisa tu plan."); break;
+    case 413: m = Tr("The conversation is too long for this model. Press Clear in the conversation tab and try again.", "La conversación es demasiado larga para este modelo. Presiona Borrar en la pestaña Conversación y vuelve a intentarlo."); break;
+    case 429: m = who + Tr(" says there are too many requests or your quota is used up. Wait a minute, or check your plan.", " indica demasiadas solicitudes o que se agotó tu cuota. Espera un minuto o revisa tu plan."); break;
     case 500: case 502: case 503: case 529: m = who + Tr(" is having problems right now (HTTP ", " tiene problemas en este momento (HTTP ") + std::to_string(st) + Tr("). Try again later.", "). Vuelve a intentarlo más tarde."); break;
     default: m = who + Tr(" answered with an error (HTTP ", " respondió con un error (HTTP ") + std::to_string(st) + ")" + (detail.empty() ? "." : ": " + detail);
     }
@@ -306,7 +306,7 @@ static std::string Player2Key(std::string& note, const std::function<void(const 
     int expires = 600; if (auto x = v.get("expiresIn")) expires = (int)x->n > 30 ? (int)x->n : 600;
     if (device.empty()) { note = Tr("Player2 did not provide a code.", "Player2 no entregó un código."); return ""; }
     ShellExecuteW(nullptr, L"open", Widen(url).c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-    tell(Tr("To connect to Player2 I opened your browser. Sign in and approve Voice of the Empire. Code: ", "Para conectar con Player2 he abierto tu navegador. Inicia sesión y aprueba Voice of the Empire. Código: ") + user);
+    tell(Tr("To connect to Player2 I opened your browser. Sign in and approve Voice of the Empire. Code: ", "Para conectar con Player2 abrí tu navegador. Inicia sesión y aprueba Voice of the Empire. Código: ") + user);
     std::string body = "{\"client_id\":\"" + JsonEscape(cid) + "\",\"device_code\":\"" + JsonEscape(device) +
                        "\",\"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\"}";
     for (int waited = 0; waited < expires; waited += interval) {
@@ -317,7 +317,7 @@ static std::string Player2Key(std::string& note, const std::function<void(const 
         if (t.body.find("access_denied") != std::string::npos) { note = Tr("Access denied by Player2.", "Acceso denegado en Player2."); return ""; }
         if (t.body.find("expired_token") != std::string::npos) break;
     }
-    note = Tr("The Player2 sign-in code expired before it was approved. Send your message again to get a new one.", "El código de inicio de sesión de Player2 caducó antes de aprobarlo. Vuelve a enviar el mensaje para obtener uno nuevo.");
+    note = Tr("The Player2 sign-in code expired before it was approved. Send your message again to get a new one.", "El código de inicio de sesión de Player2 venció antes de aprobarlo. Vuelve a enviar el mensaje para obtener uno nuevo.");
     return "";
 }
 
@@ -446,7 +446,7 @@ static LlmResult Chat(const std::vector<ChatMessage>& messages, bool prose) {
     if (p.echo) {
         std::string last = messages.empty() ? "" : messages.back().content;
         res.ok = true;
-        res.text = Tr("(Echo mode: no AI provider is set up. Choose one in Settings.) You said: ", "(Modo eco: no hay ningún proveedor de IA. Elige uno en Ajustes.) Has dicho: ") + last;
+        res.text = Tr("(Echo mode: no AI provider is set up. Choose one in Settings.) You said: ", "(Modo eco: no hay ningún proveedor de IA. Elige uno en Ajustes.) Dijiste: ") + last;
         return res;
     }
     std::vector<std::string> headers = { "Content-Type: application/json", "Accept: application/json" };
@@ -498,7 +498,7 @@ retry:
     if (!best.empty() && (r.status < 200 || r.status >= 300)) { res.ok = true; res.text = CutToSentence(best); return res; }
     if (r.status == 0) { res.error = NetworkError(r, p.name); return res; }
     if ((r.status == 400 || r.status == 422) && withLimit) {   // some models refuse max_tokens, or a value this high
-        Log("%s rechazó la petición con límite de respuesta (HTTP %d); se repite sin él.", p.name.c_str(), r.status);
+        Log("%s rechazó la solicitud con límite de respuesta (HTTP %d); se repite sin él.", p.name.c_str(), r.status);
         withLimit = false; goto retry;
     }
     if (r.status == 401 && p.player2) IniSet(L"player2", L"key", "");   // next message signs in again
@@ -510,7 +510,7 @@ retry:
         return res;
     }
     if (v.t != JVal::Obj) {
-        res.error = Pretty(p.name) + Tr(" sent an answer that is not valid JSON. Is the URL an OpenAI-compatible endpoint (ending in /v1)?", " envió una respuesta que no es JSON válido. ¿La URL es un servidor compatible con OpenAI (acabada en /v1)?");
+        res.error = Pretty(p.name) + Tr(" sent an answer that is not valid JSON. Is the URL an OpenAI-compatible endpoint (ending in /v1)?", " envió una respuesta que no es JSON válido. ¿La URL es un servidor compatible con OpenAI (terminada en /v1)?");
         return res;
     }
     if (v.get("error")) { res.error = HttpError(0, p.name, p.model, ProviderMessage(v, r.body)); return res; }
@@ -520,7 +520,7 @@ retry:
     const JVal* content = m ? m->get("content") : nullptr;
     const JVal* finish = first ? first->get("finish_reason") : nullptr;
     if (finish && finish->t == JVal::Str && (finish->s == "content_filter" || finish->s == "safety")) {
-        res.error = Pretty(p.name) + Tr(" blocked the answer with its content filter. Try rephrasing your question.", " bloqueó la respuesta con su filtro de contenido. Prueba a formular la pregunta de otra forma.");
+        res.error = Pretty(p.name) + Tr(" blocked the answer with its content filter. Try rephrasing your question.", " bloqueó la respuesta con su filtro de contenido. Prueba formular la pregunta de otra forma.");
         return res;
     }
     std::string text = content && content->t == JVal::Str ? Trim(StripThinking(content->s)) : "";

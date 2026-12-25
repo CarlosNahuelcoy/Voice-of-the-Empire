@@ -6,8 +6,8 @@ INSTALAR
 2. Extrae todo el zip en cualquier carpeta.
 3. Haz doble clic en Install. Encuentra el juego, copia los archivos y te avisa al terminar. Windows puede pedirte
    confirmación porque el archivo viene de Internet. Es un script de texto: puedes abrirlo con el Bloc de notas y leerlo.
-4. Abre el launcher, añade "Voice of the Empire" a tu lista de mods y juega.
-5. En la partida, pulsa el botón del consejero en la barra inferior.
+4. Abre el launcher, agrega "Voice of the Empire" a tu lista de mods y juega.
+5. En la partida, presiona el botón del consejero en la barra inferior.
 Para actualizar, haz lo mismo con el zip nuevo. Después puedes borrar la carpeta extraída.
 
 INSTALAR A MANO (si lo prefieres; no uses Vortex, porque los archivos van en dos carpetas distintas)
@@ -22,14 +22,14 @@ No uses a la vez la versión de Workshop y la de Documentos.
 Si ya hay un version.dll de otra herramienta junto a stellaris.exe, no lo sobrescribas (Install nunca lo hace).
 
 LA IA
-El consejero necesita un proveedor de IA; se elige en la pestaña Ajustes de su ventana. Viene puesto Player2: si su
+El consejero necesita un proveedor de IA; se elige en la pestaña Ajustes de su ventana. Player2 viene configurado: si su
 aplicación está abierta se conecta solo; si no, se abre una vez el navegador para iniciar sesión. También puedes usar
 OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC (Ollama o cualquier servidor compatible
 con OpenAI). Los precios, límites y condiciones son los de cada proveedor.
 
 PRIVACIDAD
 Cada vez que escribes al consejero, o que habla por su cuenta, el proveedor elegido recibe tu mensaje, la conversación
-reciente y un resumen de tu partida. Una imagen de la ventana del juego se envía solo cuando pulsas «Mi pantalla», o
+reciente y un resumen de tu partida. Una imagen de la ventana del juego se envía solo cuando presionas «Mi pantalla», o
 con cada mensaje si lo eliges en Ajustes. Mientras usas Player2, el mod también le indica una vez por minuto que sigue
 en marcha. Con un modelo local nada sale de tu PC. El mod no tiene servidor ni recoge
 nada. Los ajustes, las conversaciones y la clave se guardan en

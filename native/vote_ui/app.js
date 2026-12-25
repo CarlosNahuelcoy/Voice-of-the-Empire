@@ -16,10 +16,13 @@ const ES = {
   'Gender': 'Género', 'Male': 'Masculino', 'Female': 'Femenino', 'Other': 'Otro', 'Species': 'Especie',
   "Ruler's species": 'Especie del gobernante', 'Another species': 'Otra especie',
   '↶ Undo appearance changes': '↶ Deshacer cambios de aspecto',
-  'Appearance changes apply at once.': 'Los cambios de aspecto se aplican al momento.',
+  'Appearance changes apply at once.': 'Los cambios de aspecto se aplican de inmediato.',
   'What your adviser says it is. Empty = according to the portrait.': 'Lo que tu consejero dice ser. Vacío = según el retrato.',
+  'Save a photo of the game with this window (F12)': 'Guardar una foto del juego con esta ventana (F12)',
+  'Photo saved in Pictures › Voice of the Empire': 'Foto guardada en Imágenes › Voice of the Empire', 'Open folder': 'Abrir carpeta',
+  'The photo could not be saved.': 'No se pudo guardar la foto.',
   'My screen': 'Mi pantalla', 'Remove': 'Quitar', 'Taking the picture…': 'Capturando…',
-  'Show your adviser what is on the game screen now (needs an AI model with vision)': 'Enséñale a tu consejero lo que hay ahora en la pantalla del juego (necesita un modelo de IA con visión)',
+  'Show your adviser what is on the game screen now (needs an AI model with vision)': 'Muéstrale a tu consejero lo que hay ahora en la pantalla del juego (necesita un modelo de IA con visión)',
   'Your adviser will see this picture of the game with your next message.': 'Tu consejero verá esta imagen del juego con tu próximo mensaje.',
   'The picture of the game could not be taken.': 'No se pudo capturar la imagen del juego.',
   'What do you see on my screen, and what do you advise?': '¿Qué ves en mi pantalla y qué me aconsejas?',
@@ -33,8 +36,8 @@ const ES = {
   'Server URL': 'URL del servidor', 'Comments on its own': 'Habla por su cuenta', 'On': 'Sí', 'Off': 'No',
   
   'Your adviser sees the game screen': 'Tu consejero ve la pantalla del juego',
-  'Only when I press “My screen”': 'Solo cuando pulse «Mi pantalla»', 'Always, with each message': 'Siempre, con cada mensaje',
-  'It sees the screen only with the message for which you press the button in the chat.': 'Solo ve la pantalla en el mensaje para el que pulses el botón del chat.',
+  'Only when I press “My screen”': 'Solo cuando presione «Mi pantalla»', 'Always, with each message': 'Siempre, con cada mensaje',
+  'It sees the screen only with the message for which you press the button in the chat.': 'Solo ve la pantalla en el mensaje para el que presiones el botón del chat.',
   'Each message you send takes a picture of the game and sends it to the AI provider. Answers may take longer and use up more of your quota. It needs an AI model with vision.': 'Con cada mensaje que envíes se captura el juego y la imagen va al proveedor de IA. Las respuestas pueden tardar más y gastar más cuota. Necesita un modelo de IA con visión.',
   'Your adviser sees the game screen with each message (you can change it in Settings)': 'Tu consejero ve la pantalla del juego con cada mensaje (puedes cambiarlo en Ajustes)',
   'The picture of the game could not be taken, so this message goes without it.': 'No se pudo capturar la imagen del juego, así que este mensaje va sin ella.',
@@ -44,17 +47,17 @@ const ES = {
   'Minimum rest between comments (minutes)': 'Descanso mínimo entre comentarios (minutos)',
   'Chance of speaking each game month': 'Probabilidad de hablar cada mes de juego',
   'Always: it speaks as soon as the rest is over, at regular intervals.': 'Siempre: habla en cuanto termina el descanso, a intervalos regulares.',
-  'Once the rest is over, it rolls the dice each game month. On average, it takes {n} more months to speak.': 'Cuando termina el descanso, tira los dados cada mes de juego. De media, tarda {n} meses más en hablar.',
-  'Serious news on these subjects (a new war, an occupied planet, resources running out) is told at once, without dice.': 'Las noticias graves de estos temas (una guerra nueva, un planeta ocupado, recursos que se agotan) te las cuenta al momento, sin dados.',
+  'Once the rest is over, it rolls the dice each game month. On average, it takes {n} more months to speak.': 'Cuando termina el descanso, tira los dados cada mes de juego. En promedio, tarda {n} meses más en hablar.',
+  'Serious news on these subjects (a new war, an occupied planet, resources running out) is told at once, without dice.': 'Las noticias graves de estos temas (una guerra nueva, un planeta ocupado, recursos que se agotan) te las cuenta de inmediato, sin dados.',
   'Choose at least one subject, or it will say nothing on its own.': 'Elige al menos un tema, o no dirá nada por su cuenta.',
   'Save and test': 'Guardar y probar',
   'Saving…': 'Guardando…', 'Testing the connection…': 'Probando la conexión…', 'You': 'Tú',
   'What do you want to clear?': '¿Qué quieres borrar?', 'Only the conversation': 'Solo la conversación',
   'Sound of the notice when it has something to tell you': 'Sonido del aviso cuando tiene algo que decirte', 'Cancel': 'Cancelar', 'The conversation and the memory': 'La conversación y la memoria',
-  'Your adviser still remembers your goals and what you have been through.': 'Tu consejero seguirá recordando tus objetivos y lo que habéis vivido.',
+  'Your adviser still remembers your goals and what you have been through.': 'Tu consejero seguirá recordando tus objetivos y lo que han vivido juntos.',
   'Your adviser forgets everything about this campaign and starts from scratch. This cannot be undone.': 'Tu consejero olvida todo lo de esta partida y empieza de cero. No se puede deshacer.',
   'Memory': 'Memoria', 'Your goals and your role': 'Tus objetivos y tu papel', 'What it remembers': 'Lo que recuerda',
-  'Your adviser writes this by itself while you talk, and it guides its advice. Each campaign has its own. You can correct it.': 'Tu consejero lo escribe solo mientras habláis, y guía sus consejos. Cada partida tiene la suya. Puedes corregirla.',
+  'Your adviser writes this by itself while you talk, and it guides its advice. Each campaign has its own. You can correct it.': 'Tu consejero lo escribe solo mientras conversan, y guía sus consejos. Cada partida tiene la suya. Puedes corregirla.',
   'Example: be a great conquering military empire; never make peace with the Yldarana.': 'Ejemplo: ser un gran imperio militar conquistador; no hacer nunca la paz con los Yldarana.',
   'Decisions, plans, advice given and what came of it.': 'Decisiones, planes, consejos dados y en qué quedaron.',
   'Picture not available': 'Imagen no disponible',
@@ -173,6 +176,20 @@ function sendWaiting(ok) {
   if (!ok) addEntry(2, T('The picture of the game could not be taken, so this message goes without it.'));
 }
 $('#shot').addEventListener('click', () => { $('#shot').disabled = true; if (host) host.postMessage('shot'); else onMessage({ t: 'shot', img: 'portraits/human.webp' }); input.focus(); });
+// F12: the window program takes the photo, with this window in it; the notice goes away before and appears after.
+let photoTimer = 0;
+function photoNotice(s) {
+  clearTimeout(photoTimer);
+  const b = $('#photo'); b.hidden = s === 'start';
+  if (s === 'start') return;
+  $('#photoText').textContent = T(s === 'ok' ? 'Photo saved in Pictures › Voice of the Empire' : 'The photo could not be saved.');
+  $('#photoOpen').hidden = s !== 'ok';
+  photoTimer = setTimeout(() => { b.hidden = true; }, 4000);
+}
+const takePhoto = () => { if (host) host.postMessage('photo'); };
+$('#camera').addEventListener('click', takePhoto);
+document.addEventListener('keydown', (e) => { if (e.key === 'F12' && !e.repeat) { e.preventDefault(); takePhoto(); } });
+$('#photoOpen').addEventListener('click', () => { $('#photo').hidden = true; if (host) host.postMessage('photos'); });
 $('#shotDrop').addEventListener('click', () => { setShot(''); if (host) host.postMessage('noshot'); input.focus(); });
 ['What should I do now?', 'What is our biggest problem?', 'Who should worry us?', 'How can we grow?'].forEach((q) => {
   const b = document.createElement('button'); b.dataset.t = q;
@@ -386,6 +403,7 @@ function onMessage(m) {
       $('#shot').disabled = false; setShot(m.img || '');
       if (!m.img) addEntry(2, T('The picture of the game could not be taken.'));
       break;
+    case 'photo': photoNotice(m.s); break;
     case 'gallery': S.cats = m.cats || []; buildCats(); break;
     case 'look':
       S.portrait = m.portrait || ''; S.gender = m.gender || ''; S.species = m.species || '';

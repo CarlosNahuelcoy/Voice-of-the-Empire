@@ -18,6 +18,11 @@ Lost in the technology cards? They'll show you the road to the one you want, ste
 
 They'll be there for your first colony and for your worst defeat. And if one day the whole galaxy bows to you, they'll have seen every step of the way.
 
+| | |
+|---|---|
+| [![Talking to the adviser](publish/screenshots/1-conversation.jpg)](publish/screenshots/1-conversation.jpg) | [![Asking for advice](publish/screenshots/2-advice.jpg)](publish/screenshots/2-advice.jpg) |
+| [![Choosing a portrait](publish/screenshots/3-choose-your-adviser.jpg)](publish/screenshots/3-choose-your-adviser.jpg) | [![Choosing the AI](publish/screenshots/4-settings.jpg)](publish/screenshots/4-settings.jpg) |
+
 ## Things you can ask
 
 - “How are we doing?”
@@ -59,7 +64,7 @@ That's why all the code is public: anyone can read it and see what it does. Each
 
 ## What leaves your computer
 
-Your messages, the recent conversation and a summary of your campaign go to the AI provider you chose. A picture of the game goes only if you press "My screen" or turn that on for every message. While you use Player2, the mod also tells it once a minute that it is still running. With a model on your own PC, everything stays there. I don't collect anything.
+Your messages, the recent conversation and a summary of your campaign go to the AI provider you chose. A picture of the game goes only if you press "My screen" or turn that on for every message. F12 with the chat open, or its camera button, saves a photo of the game with the chat in Pictures\Voice of the Empire, and it stays on your PC. While you use Player2, the mod also tells it once a minute that it is still running. With a model on your own PC, everything stays there. I don't collect anything.
 
 ## Before you ask
 

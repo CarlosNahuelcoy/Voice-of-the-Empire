@@ -1,4 +1,4 @@
-En Stellaris los imperios duran siglos. Los gobernantes mueren, las fronteras se mueven, y el amigo que firmó tu primer tratado puede ser quien venga a por tu capital doscientos años después.
+En Stellaris los imperios duran siglos. Los gobernantes mueren, las fronteras se mueven, y el amigo que firmó tu primer tratado puede ser quien venga por tu capital doscientos años después.
 
 Todo gran líder necesita a alguien a su lado durante todo ese tiempo.
 
@@ -12,9 +12,9 @@ Estará contigo en tu primera colonia y en tu peor derrota. Y si un día la gala
 
 [h1]Cosas que puedes preguntarle[/h1]
 [list]
-[*]«¿Qué tal vamos?»
+[*]«¿Cómo vamos?»
 [*]«Quiero acorazados. ¿Qué tengo que investigar antes?»
-[*]«Hemos perdido Thegglan III. ¿Podemos recuperarla?»
+[*]«Perdimos Thegglan III. ¿Podemos recuperarla?»
 [*]«Soy nuevo. ¿Para qué sirve la unidad?»
 [*]«A partir de ahora somos un imperio pacífico y comerciante. Recuérdalo.»
 [/list]
@@ -24,7 +24,7 @@ Tú eliges. Hay más de 300 retratos: un reptiliano que tiene todo el tiempo del
 
 También lo moldean tus éticas, tu origen, tus cívicos y tu gobierno. El consejero de un militarista fanático no habla como el de un pacifista.
 
-Recuerda tus metas y lo que habéis hablado, por separado en cada partida. De vez en cuando vendrá él a buscarte, con un pequeño aviso en su botón. Tú decides cada cuánto y sobre qué temas, o lo apagas.
+Recuerda tus metas y lo que han hablado, por separado en cada partida. De vez en cuando vendrá él a buscarte, con un pequeño aviso en su botón. Tú decides cada cuánto y sobre qué temas, o lo apagas.
 
 Solo sabe lo que tú podrías saber. Si no tienes información de un imperio, te lo dirá.
 
@@ -34,12 +34,12 @@ Este mod necesita un pequeño programa que Steam no puede instalar por ti. Son d
 [*]Suscríbete al mod.
 [*]Descarga el zip «companion» desde GitHub: https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest
 [*]Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y copia los archivos por ti.
-[*]Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.
+[*]Activa el mod en el launcher y presiona el botón del consejero en la barra inferior.
 [/olist]
 Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto, así que puedes leerlo antes. El zip trae también un «Uninstall» y los pasos para hacerlo a mano.
 
 [h1]La IA[/h1]
-Viene puesto Player2: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.
+Player2 viene configurado: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.
 
 [h1]¿Protestarán Windows o mi antivirus?[/h1]
 Puede que sí. Windows desconfía de cualquier DLL que venga de Internet, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
@@ -49,12 +49,12 @@ Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólar
 Por eso todo el código es público: cualquiera puede leerlo y ver lo que hace. Cada versión publica la huella SHA-256 de sus archivos, para que compruebes que tu copia es la original. Y si prefieres no descargar la DLL, puedes compilarla por tu cuenta con el código, paso a paso aquí: https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md#compilar-el-programa
 https://github.com/CarlosNahuelcoy/Voice-of-the-Empire
 
-[h1]Qué sale de tu ordenador[/h1]
-Tus mensajes, la conversación reciente y un resumen de la partida van al proveedor de IA que elijas. La imagen del juego se envía solo si pulsas «Mi pantalla» o lo activas para todos los mensajes. Mientras usas Player2, el mod también le indica una vez por minuto que sigue en marcha. Con un modelo en tu PC, todo se queda ahí. Yo no recojo nada.
+[h1]Qué sale de tu computadora[/h1]
+Tus mensajes, la conversación reciente y un resumen de la partida van al proveedor de IA que elijas. La imagen del juego se envía solo si presionas «Mi pantalla» o lo activas para todos los mensajes. Mientras usas Player2, el mod también le indica una vez por minuto que sigue en marcha. Con un modelo en tu PC, todo se queda ahí. Yo no recojo nada.
 
 [h1]Antes de que preguntes[/h1]
 [list]
-[*]Hecho para Stellaris 4.6 en Windows. Puedes añadirlo a una partida ya empezada.
+[*]Hecho para Stellaris 4.6 en Windows. Puedes agregarlo a una partida ya empezada.
 [*]Se lleva bien con los mods que cambian la barra inferior, como UI Overhaul Dynamic.
 [*]No he probado el multijugador ni el modo Hombre de hierro.
 [*]La ventana está en español e inglés. Tu consejero responde en el idioma en que le escribas, si tu modelo de IA lo habla.

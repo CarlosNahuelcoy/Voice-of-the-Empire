@@ -149,7 +149,7 @@ static std::string Join(const std::vector<std::string>& v, const char* sep = ", 
 
 static std::string LanguageName(const std::string& lang) {
     static const std::map<std::string, std::string> names = {
-        {"english", "English"}, {"spanish", "Spanish"}, {"french", "French"}, {"german", "German"},
+        {"english", "English"}, {"spanish", "Latin American Spanish"}, {"french", "French"}, {"german", "German"},
         {"braz_por", "Brazilian Portuguese"}, {"polish", "Polish"}, {"russian", "Russian"},
         {"simp_chinese", "Simplified Chinese"}, {"japanese", "Japanese"}, {"korean", "Korean"} };
     auto it = names.find(lang);
@@ -716,13 +716,17 @@ static std::string GameRules() {
 static std::string WrittenIn(const std::string& text) {
     static const std::vector<std::pair<const char*, std::set<std::string>>> langs = {
         { "English", { "the", "is", "are", "what", "how", "why", "should", "do", "does", "my", "can", "which", "when", "i", "we", "our", "of", "and", "to", "it", "you", "your", "with" } },
-        { "Spanish", { "el", "la", "los", "las", "que", "qué", "cómo", "como", "por", "mi", "mis", "es", "un", "una", "debo", "puedo", "cuál", "cuándo", "tengo", "para", "del", "y", "en", "nuestro", "nuestra", "hay", "con", "hago", "hacer", "está", "están", "son", "se", "me", "no", "más", "cuánto", "dónde" } },
+        { "Spanish", { "el", "la", "los", "las", "que", "qué", "cómo", "como", "por", "mi", "mis", "es", "un", "una", "debo", "puedo", "cuál", "cuándo", "tengo", "para", "del", "y", "en", "nuestro", "nuestra", "hay", "con", "hago", "hacer", "está", "están", "son", "se", "me", "no", "más", "cuánto", "dónde", "debería", "deberíamos", "podemos", "cuáles", "quién", "ahora", "este", "esta", "al", "su", "sus", "muy" } },
         { "French", { "le", "les", "est", "et", "je", "nous", "comment", "pourquoi", "quel", "quelle", "des", "du", "dois", "puis", "mes", "mon", "une", "dans", "pour" } },
         { "German", { "der", "die", "das", "ist", "und", "ich", "wir", "wie", "warum", "soll", "kann", "mein", "meine", "ein", "eine", "nicht", "mit", "welche", "was" } },
         { "Portuguese", { "o", "os", "as", "é", "não", "eu", "meu", "minha", "devo", "posso", "uma", "um", "por", "do", "da", "em", "você", "qual", "como", "com", "mais", "fazer", "está", "são", "se", "me", "nosso" } },
         { "Italian", { "il", "gli", "è", "sono", "perché", "come", "mio", "mia", "devo", "posso", "di", "che", "una", "nostro", "quale", "cosa" } } };
+    // Only Spanish opens a question or an exclamation; the signs also have to be taken off, or "¿qué" is no known word.
+    std::string plain = text; bool opened = false;
+    for (const char* sign : { "¿", "¡" }) for (size_t at; (at = plain.find(sign)) != std::string::npos; opened = true) plain.replace(at, strlen(sign), " ");
+    if (opened) return "Spanish";
     std::vector<std::string> words; std::string w;
-    for (unsigned char c : Lower(text) + " ") { if (c >= 0x80 || isalpha(c)) w += (char)c; else { if (!w.empty()) words.push_back(w); w.clear(); } }
+    for (unsigned char c : Lower(plain) + " ") { if (c >= 0x80 || isalpha(c)) w += (char)c; else { if (!w.empty()) words.push_back(w); w.clear(); } }
     int best = 0, second = 0; const char* name = "";
     for (auto& l : langs) {
         int n = 0; for (auto& x : words) if (l.second.count(x)) ++n;
@@ -851,7 +855,7 @@ static std::string BuildSystemPrompt(const std::string& question = "", const std
     if (facts.empty() && !about.empty() && !topics::General(question)) facts = ShortAnswers(about, 3);
     if (!facts.empty()) p += "IN SHORT, what this question turns on. These lines are certain: whatever in them fits the question, the answer must say, and nothing in it may contradict them. Where they number the steps, give every step, in that order. Do not add a cause, a step or a condition that is not there:\n" + facts + "\n";
     p += "BEFORE ANSWERING, go through CURRENT RULES and the briefing again in silence for this question: recommend only steps that they allow for THIS empire NOW, in the right order and with their conditions; leave out any step, name, figure or cause that neither backs, or say you are not sure. Give only the answer, without telling how you reached it.";
-    if (!lang.empty()) p += "\nThe ruler's last message is written in " + lang + ": the whole answer must be in " + lang + ".";
+    if (!lang.empty()) p += "\nThe ruler's last message is written in " + lang + (lang == "Spanish" ? " (the Spanish of Latin America: ustedes, never vosotros)" : "") + ": the whole answer must be in " + lang + ".";
     return p;
 }
 
@@ -1702,7 +1706,7 @@ static std::string SettingsSummary() {
     }
     if (p == "player2")
         t += IniGet(L"player2", L"key", "").empty() ? Tr(", not signed in yet", ", sin sesión todavía") : Tr(", signed in", ", sesión iniciada");
-    t += ". " + Tr("Game screen: ", "Pantalla del juego: ") + (Lower(IniGet(L"llm", L"vision", "ask")) == "always" ? Tr("with each message", "con cada mensaje") : Tr("only when you show it", "solo cuando se la enseñes"));
+    t += ". " + Tr("Game screen: ", "Pantalla del juego: ") + (Lower(IniGet(L"llm", L"vision", "ask")) == "always" ? Tr("with each message", "con cada mensaje") : Tr("only when you show it", "solo cuando se la muestres"));
     t += ". " + Tr("Comments on its own: ", "Comentarios por su cuenta: ") +
 SpeakSummary() + ".";
     return t;

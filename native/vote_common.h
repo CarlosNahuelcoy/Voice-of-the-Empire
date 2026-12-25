@@ -8,7 +8,7 @@
 #include <map>
 #include <functional>
 
-#define VOTE_BRIDGE_VERSION "0.9.4"
+#define VOTE_BRIDGE_VERSION "0.9.5"
 
 // ---- vote_bridge.cpp
 void Log(const char* fmt, ...);

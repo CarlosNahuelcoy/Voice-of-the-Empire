@@ -18,8 +18,11 @@
       <button data-page="1" data-t="Adviser"></button>
       <button data-page="2" data-t="Settings"></button>
     </nav>
+    <button id="camera" data-tip="Save a photo of the game with this window (F12)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button id="close" title="Esc">✕</button>
   </header>
+
+  <div id="photo" class="photo" hidden><span id="photoText"></span><button id="photoOpen" class="ghost small" data-t="Open folder"></button></div>
 
   <!-- ============================================================ conversation -->
   <section class="page" id="p0">
