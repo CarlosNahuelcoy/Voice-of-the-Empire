@@ -6,78 +6,69 @@
 
 [Leer en español](README.es.md)
 
-Empires in Stellaris last for centuries. Rulers die, borders move, and the friend who signed your first treaty may be the one who comes for your capital two hundred years later.
+I always play Stellaris as a space conqueror, and every conqueror needs a loyal adviser. You probably won't listen to them, but they'll be there anyway, through all your victories, your revenges and your war games.
 
-Every great ruler needs someone at their side through all of that.
-
-Voice of the Empire gives you an adviser. They know your worlds, your fleets and your enemies. You talk to them in your own words, and they answer in character.
-
-Dreaming of conquest? They'll size up your neighbours, tell you when to strike, and tell you when it would be suicide.
-Prefer treaties to battleships? They'll help you choose whom to befriend and what to offer.
-Lost in the technology cards? They'll show you the road to the one you want, step by step.
-
-They'll be there for your first colony and for your worst defeat. And if one day the whole galaxy bows to you, they'll have seen every step of the way.
+So I made one. The mod adds a button to the bottom bar that opens a chat with your adviser. Write whatever you want and they answer in character, knowing how your empire is doing: planets, fleets, economy, technologies, wars and neighbours.
 
 | | |
 |---|---|
 | [![Talking to the adviser](publish/screenshots/1-conversation.jpg)](publish/screenshots/1-conversation.jpg) | [![Asking for advice](publish/screenshots/2-advice.jpg)](publish/screenshots/2-advice.jpg) |
 | [![Choosing a portrait](publish/screenshots/3-choose-your-adviser.jpg)](publish/screenshots/3-choose-your-adviser.jpg) | [![Choosing the AI](publish/screenshots/4-settings.jpg)](publish/screenshots/4-settings.jpg) |
 
-## Things you can ask
+## What you can use them for
 
-- “How are we doing?”
-- “I want battleships. What do I have to research first?”
-- “Thegglan III has fallen. Can we take it back?”
-- “I'm new. What is unity for?”
-- “From now on we are a peaceful trading empire. Remember it.”
+- Asking about your campaign or about how the game works.
+- Finding out which technologies you need before the one you want.
+- Checking whether you can beat a neighbour before you declare war (and then declaring it anyway).
+- Telling them your plans. They remember them, along with what you've talked about, separately for each campaign.
+- Showing them your screen, if your AI model can see images.
 
-## Who will it be?
+From time to time they also speak up on their own, with a small notice on the button. You choose how often and about what, or turn it off.
 
-You choose. There are more than 300 portraits: a reptilian who has all the time in the world, an old lithoid of few words, a machine that thinks in margins of error. Give them a name, or write their personality yourself. A grumpy pirate who calls you captain works very well.
+They only know what you could know. If you have no intel on an empire, they'll tell you.
 
-Your ethics, origin, civics and government shape them too. A fanatic militarist's adviser doesn't talk like a pacifist's.
+## Your adviser
 
-They remember your goals and what you've talked about, separately for each campaign. Now and then they'll come to you on their own, with a small notice on the adviser button. You decide how often and about what, or switch it off.
-
-They only know what you could know. If you have no intel on an empire, they'll say so.
+There are more than 300 portraits to choose from. You can give them a name and write their personality yourself. Your ethics, civics, origin and government also change the way they talk.
 
 ## How to install
 
-1. Download the "full" zip (manual download: Vortex has no official support for Stellaris).
-2. Close the game, extract the zip and double click "Install". It finds Stellaris and copies everything for you.
-3. Turn the mod on in the launcher and press the adviser button in the bottom bar.
-Already subscribed on the Workshop? Then the smaller "companion" zip is enough.
+Everything is in the zip: the mod, the program for the chat and an installer.
 
-Windows may ask you to confirm "Install" because it comes from the internet. It is a plain text script, so you can read it first. The zip also has an "Uninstall" and the steps to do it by hand.
+1. Download the zip that ends in "full" from the [latest release](https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest). Don't use Vortex, because the files go in two different folders.
+2. Close the game and extract the whole zip into any folder.
+3. Double click "Install". It finds Stellaris and copies everything.
+4. Turn the mod on in the launcher, start a campaign and press the adviser button in the bottom bar.
+
+To update, do the same with the new zip. If you're subscribed on the Workshop, the smaller "companion" zip is enough.
+
+Windows may ask you to confirm "Install" because it comes from the internet. It's a text script, so you can open it with Notepad and read it first. The zip also has an "Uninstall" and the steps to do it by hand.
 
 ## The AI
 
-Player2 is the default: you sign in and play, no keys needed. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC through Ollama or LM Studio. Each provider sets its own prices and limits.
+The adviser needs an AI service. Player2 is the default: you sign in and play. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC with Ollama or LM Studio. Each service has its own prices and limits.
 
-## Will Windows or my antivirus complain?
+## If your antivirus complains
 
-They might. Windows is wary of any DLL that comes from the internet, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
+The mod uses a DLL (version.dll) and a program (vote_overlay.exe), and they aren't signed because a certificate costs hundreds of dollars a year. Some antivirus programs distrust that.
 
-Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game.
+version.dll is loaded by the game. It reads what the mod writes in the game's log, talks to the AI and runs the mod's scripts through the game's console. vote_overlay.exe draws the chat window. They don't touch your saves or the game's files.
 
-That's why all the code is public: anyone can read it and see what it does. Each release lists the SHA-256 of its files, so you can check that your copy is the original. And if you'd rather not download the DLL at all, you can build it yourself from the source, step by step here: [Build it yourself](#build-it-yourself)
+All the code is here. Each release lists the SHA-256 of its files, and you can also make them yourself: [Build it yourself](#build-it-yourself)
 
-## What leaves your computer
+## What is sent to the AI
 
-Your messages, the recent conversation and a summary of your campaign go to the AI provider you chose. A picture of the game goes only if you press "My screen" or turn that on for every message. F12 with the chat open, or its camera button, saves a photo of the game with the chat in Pictures\Voice of the Empire, and it stays on your PC. While you use Player2, the mod also tells it once a minute that it is still running. With a model on your own PC, everything stays there. I don't collect anything.
+Your messages, the recent conversation and a summary of your campaign go to the service you chose. Your screen is sent only if you press "My screen" or turn it on for every message. F12 with the chat open, or its camera button, saves a photo of the game with the chat in Pictures\Voice of the Empire, and it stays on your PC. With Player2, the mod also tells it once a minute that it is still running. With a model on your PC, nothing leaves it. I don't collect anything.
 
-## Before you ask
+## Good to know
 
-- Made for Stellaris 4.6 on Windows. You can add it to a campaign you have already started.
-- It gets along with mods that change the bottom bar, such as UI Overhaul Dynamic.
+- For Stellaris 4.6 on Windows. It works with campaigns you have already started.
+- It works with UI Overhaul Dynamic.
 - I haven't tested multiplayer or Ironman.
-- The window is in English and Spanish. Your adviser answers in the language you write in, as long as your AI model speaks it.
-- It's an AI. Sometimes it will be wrong, like any adviser.
-- I made this mod with the help of AI.
+- The window is in English and Spanish. The adviser answers in the language you write in, if your AI model speaks it.
+- The adviser gets things wrong sometimes.
 
-If something breaks, tell me and attach the bridge.log file from Documents\Paradox Interactive\Stellaris\voice_of_the_empire. It has no keys in it.
-
-Unofficial mod. Stellaris and its artwork belong to Paradox Interactive.
+If something fails, open an issue and attach the bridge.log file. It's in Documents\Paradox Interactive\Stellaris\voice_of_the_empire and has no keys in it.
 
 ## Build it yourself
 

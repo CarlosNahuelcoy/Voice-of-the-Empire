@@ -1,137 +1,113 @@
-Empires in Stellaris last for centuries. Rulers die, borders move, and the friend who signed your first treaty may be the one who comes for your capital two hundred years later.
+I always play Stellaris as a space conqueror, and every conqueror needs a loyal adviser. You probably won't listen to them, but they'll be there anyway, through all your victories, your revenges and your war games.
 
-Every great ruler needs someone at their side through all of that.
+So I made one. The mod adds a button to the bottom bar that opens a chat with your adviser. Write whatever you want and they answer in character, knowing how your empire is doing: planets, fleets, economy, technologies, wars and neighbours.
 
-Voice of the Empire gives you an adviser. They know your worlds, your fleets and your enemies. You talk to them in your own words, and they answer in character.
-
-Dreaming of conquest? They'll size up your neighbours, tell you when to strike, and tell you when it would be suicide.
-Prefer treaties to battleships? They'll help you choose whom to befriend and what to offer.
-Lost in the technology cards? They'll show you the road to the one you want, step by step.
-
-They'll be there for your first colony and for your worst defeat. And if one day the whole galaxy bows to you, they'll have seen every step of the way.
-
-[size=4][b]Things you can ask[/b][/size]
+[size=4][b]What you can use them for[/b][/size]
 [list]
-[*]“How are we doing?”
-[*]“I want battleships. What do I have to research first?”
-[*]“Thegglan III has fallen. Can we take it back?”
-[*]“I'm new. What is unity for?”
-[*]“From now on we are a peaceful trading empire. Remember it.”
+[*]Asking about your campaign or about how the game works.
+[*]Finding out which technologies you need before the one you want.
+[*]Checking whether you can beat a neighbour before you declare war (and then declaring it anyway).
+[*]Telling them your plans. They remember them, along with what you've talked about, separately for each campaign.
+[*]Showing them your screen, if your AI model can see images.
 [/list]
+From time to time they also speak up on their own, with a small notice on the button. You choose how often and about what, or turn it off.
 
-[size=4][b]Who will it be?[/b][/size]
-You choose. There are more than 300 portraits: a reptilian who has all the time in the world, an old lithoid of few words, a machine that thinks in margins of error. Give them a name, or write their personality yourself. A grumpy pirate who calls you captain works very well.
+They only know what you could know. If you have no intel on an empire, they'll tell you.
 
-Your ethics, origin, civics and government shape them too. A fanatic militarist's adviser doesn't talk like a pacifist's.
-
-They remember your goals and what you've talked about, separately for each campaign. Now and then they'll come to you on their own, with a small notice on the adviser button. You decide how often and about what, or switch it off.
-
-They only know what you could know. If you have no intel on an empire, they'll say so.
+[size=4][b]Your adviser[/b][/size]
+There are more than 300 portraits to choose from. You can give them a name and write their personality yourself. Your ethics, civics, origin and government also change the way they talk.
 
 [size=4][b]How to install[/b][/size]
+Everything is in the zip: the mod, the program for the chat and an installer.
 [list=1]
-[*]Download the "full" zip (manual download: Vortex has no official support for Stellaris).
-[*]Close the game, extract the zip and double click "Install". It finds Stellaris and copies everything for you.
-[*]Turn the mod on in the launcher and press the adviser button in the bottom bar.
+[*]Download the zip with "Manual download". Don't use Vortex, because the files go in two different folders.
+[*]Close the game and extract the whole zip into any folder.
+[*]Double click "Install". It finds Stellaris and copies everything.
+[*]Turn the mod on in the launcher, start a campaign and press the adviser button in the bottom bar.
 [/list]
-Already subscribed on the Workshop? Then the smaller "companion" zip is enough.
-Windows may ask you to confirm "Install" because it comes from the internet. It is a plain text script, so you can read it first. The zip also has an "Uninstall" and the steps to do it by hand.
+To update, do the same with the new zip. If you already have the mod from the Workshop, the installer notices and doesn't copy it twice.
+
+Windows may ask you to confirm "Install" because it comes from the internet. It's a text script, so you can open it with Notepad and read it first. The zip also has an "Uninstall" and the steps to do it by hand.
 
 [size=4][b]The AI[/b][/size]
-Player2 is the default: you sign in and play, no keys needed. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC through Ollama or LM Studio. Each provider sets its own prices and limits.
+The adviser needs an AI service. Player2 is the default: you sign in and play. You can also use OpenRouter, OpenAI, Gemini or Groq with your own key, or a model on your PC with Ollama or LM Studio. Each service has its own prices and limits.
 
-[size=4][b]Will Windows or my antivirus complain?[/b][/size]
-They might. Windows is wary of any DLL that comes from the internet, so here is what the files do. The game loads version.dll when it starts. That file reads the lines the mod writes in the game's log, talks to the AI you chose and runs the mod's own scripts through the game's console command. vote_overlay.exe draws the adviser's window. Your saves and the game's files are left alone.
+[size=4][b]If your antivirus complains[/b][/size]
+The mod uses a DLL (version.dll) and a program (vote_overlay.exe), and they aren't signed because a certificate costs hundreds of dollars a year. Some antivirus programs distrust that.
 
-Neither file is signed, because a certificate costs hundreds of dollars a year, and some antivirus programs distrust any unsigned DLL sitting next to a game.
+version.dll is loaded by the game. It reads what the mod writes in the game's log, talks to the AI and runs the mod's scripts through the game's console. vote_overlay.exe draws the chat window. They don't touch your saves or the game's files.
 
-That's why all the code is public: anyone can read it and see what it does. Each release lists the SHA-256 of its files, so you can check that your copy is the original. And if you'd rather not download the DLL at all, you can build it yourself from the source, step by step here: [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire#build-it-yourself]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire#build-it-yourself[/url]
-[url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire[/url]
+The code is public, and there you'll find the SHA-256 of each file and the steps to build them yourself: [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire[/url]
 
-[size=4][b]What leaves your computer[/b][/size]
-Your messages, the recent conversation and a summary of your campaign go to the AI provider you chose. A picture of the game goes only if you press "My screen" or turn that on for every message. While you use Player2, the mod also tells it once a minute that it is still running. With a model on your own PC, everything stays there. I don't collect anything.
+[size=4][b]What is sent to the AI[/b][/size]
+Your messages, the recent conversation and a summary of your campaign go to the service you chose. Your screen is sent only if you press "My screen" or turn it on for every message. With Player2, the mod also tells it once a minute that it is still running. With a model on your PC, nothing leaves it. I don't collect anything.
 
-[size=4][b]Before you ask[/b][/size]
+[size=4][b]Good to know[/b][/size]
 [list]
-[*]Made for Stellaris 4.6 on Windows. You can add it to a campaign you have already started.
-[*]It gets along with mods that change the bottom bar, such as UI Overhaul Dynamic.
+[*]For Stellaris 4.6 on Windows. It works with campaigns you have already started.
+[*]It works with UI Overhaul Dynamic.
 [*]I haven't tested multiplayer or Ironman.
-[*]The window is in English and Spanish. Your adviser answers in the language you write in, as long as your AI model speaks it.
-[*]It's an AI. Sometimes it will be wrong, like any adviser.
-[*]I made this mod with the help of AI.
+[*]The window is in English and Spanish. The adviser answers in the language you write in, if your AI model speaks it.
+[*]The adviser gets things wrong sometimes.
 [/list]
 
-If something breaks, tell me and attach the bridge.log file from Documents\Paradox Interactive\Stellaris\voice_of_the_empire. It has no keys in it.
-
-Unofficial mod. Stellaris and its artwork belong to Paradox Interactive.
+If something fails, leave a comment and tell me what the bridge.log file says. It's in Documents\Paradox Interactive\Stellaris\voice_of_the_empire and has no keys in it.
 
 [line]
 
 [center][size=5][b]Español[/b][/size][/center]
 
-En Stellaris los imperios duran siglos. Los gobernantes mueren, las fronteras se mueven, y el amigo que firmó tu primer tratado puede ser quien venga a por tu capital doscientos años después.
+Siempre juego Stellaris como un conquistador espacial, y todo conquistador necesita un fiel consejero. Probablemente no le hagas caso, pero ahí va a estar igual, acompañándote en todas tus victorias, tus venganzas y tus juegos de guerra.
 
-Todo gran líder necesita a alguien a su lado durante todo ese tiempo.
+Así que hice uno. El mod agrega un botón en la barra inferior que abre un chat con tu consejero. Escríbele lo que quieras y te responde como su personaje, sabiendo cómo va tu imperio: planetas, flotas, economía, tecnologías, guerras y vecinos.
 
-Voice of the Empire te da un consejero. Conoce tus mundos, tus flotas y a tus enemigos. Le hablas con tus propias palabras y te responde como el personaje que es.
-
-¿Sueñas con conquistar? Medirá a tus vecinos, te dirá cuándo golpear y te avisará cuando sea un suicidio.
-¿Prefieres los tratados a los acorazados? Te ayudará a elegir de quién hacerte amigo y qué ofrecerle.
-¿Te pierdes con las cartas de tecnología? Te enseñará el camino hasta la que quieres, paso a paso.
-
-Estará contigo en tu primera colonia y en tu peor derrota. Y si un día la galaxia entera se inclina ante ti, habrá sido testigo de cada paso.
-
-[size=4][b]Cosas que puedes preguntarle[/b][/size]
+[size=4][b]Para qué te sirve[/b][/size]
 [list]
-[*]«¿Qué tal vamos?»
-[*]«Quiero acorazados. ¿Qué tengo que investigar antes?»
-[*]«Hemos perdido Thegglan III. ¿Podemos recuperarla?»
-[*]«Soy nuevo. ¿Para qué sirve la unidad?»
-[*]«A partir de ahora somos un imperio pacífico y comerciante. Recuérdalo.»
+[*]Preguntarle por tu partida o por cómo funciona el juego.
+[*]Saber qué tecnologías necesitas antes de la que quieres.
+[*]Ver si puedes ganarle a un vecino antes de declararle la guerra (y después declarársela igual).
+[*]Contarle tus planes. Los recuerda, junto con lo que han hablado, por separado en cada partida.
+[*]Mostrarle tu pantalla, si tu modelo de IA puede ver imágenes.
 [/list]
+De vez en cuando también habla por su cuenta, con un pequeño aviso en el botón. Tú eliges cada cuánto y sobre qué, o lo apagas.
 
-[size=4][b]¿Quién será?[/b][/size]
-Tú eliges. Hay más de 300 retratos: un reptiliano que tiene todo el tiempo del mundo, un viejo litoide de pocas palabras, una máquina que piensa en márgenes de error. Ponle nombre, o escribe tú su personalidad. Un pirata gruñón que te llame capitán funciona muy bien.
+Solo sabe lo que tú podrías saber. Si no tienes información de un imperio, te lo dice.
 
-También lo moldean tus éticas, tu origen, tus cívicos y tu gobierno. El consejero de un militarista fanático no habla como el de un pacifista.
-
-Recuerda tus metas y lo que habéis hablado, por separado en cada partida. De vez en cuando vendrá él a buscarte, con un pequeño aviso en su botón. Tú decides cada cuánto y sobre qué temas, o lo apagas.
-
-Solo sabe lo que tú podrías saber. Si no tienes información de un imperio, te lo dirá.
+[size=4][b]Tu consejero[/b][/size]
+Hay más de 300 retratos para elegir. Puedes ponerle nombre y escribir tú su personalidad. Tus éticas, cívicos, origen y gobierno también cambian su forma de hablar.
 
 [size=4][b]Cómo se instala[/b][/size]
+Todo viene en el zip: el mod, el programa del chat y un instalador.
 [list=1]
-[*]Descarga el zip «full» (descarga manual: Vortex no admite Stellaris de forma oficial).
-[*]Cierra el juego, extrae el zip y haz doble clic en «Install». Encuentra Stellaris y lo copia todo por ti.
-[*]Activa el mod en el launcher y pulsa el botón del consejero en la barra inferior.
+[*]Descarga el zip con «Manual download». No uses Vortex, porque los archivos van en dos carpetas distintas.
+[*]Cierra el juego y extrae todo el zip en cualquier carpeta.
+[*]Haz doble clic en «Install». Encuentra Stellaris y copia todo.
+[*]Activa el mod en el launcher, entra a una partida y presiona el botón del consejero en la barra inferior.
 [/list]
-¿Ya estás suscrito en Workshop? Entonces te basta con el zip «companion», más pequeño.
-Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto, así que puedes leerlo antes. El zip trae también un «Uninstall» y los pasos para hacerlo a mano.
+Para actualizar, haz lo mismo con el zip nuevo. Si ya tienes el mod por Workshop, el instalador se da cuenta y no lo copia dos veces.
+
+Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto: puedes abrirlo con el Bloc de notas y leerlo antes. El zip también trae un «Uninstall» y los pasos para hacerlo a mano.
 
 [size=4][b]La IA[/b][/size]
-Viene puesto Player2: inicias sesión y juegas, sin claves. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada proveedor tiene sus precios y sus límites.
+El consejero necesita un servicio de IA. Viene configurado con Player2: inicias sesión y juegas. También puedes usar OpenRouter, OpenAI, Gemini o Groq con tu propia clave, o un modelo en tu PC con Ollama o LM Studio. Cada servicio tiene sus precios y sus límites.
 
-[size=4][b]¿Protestarán Windows o mi antivirus?[/b][/size]
-Puede que sí. Windows desconfía de cualquier DLL que venga de Internet, así que te cuento qué hace cada archivo. El juego carga version.dll al arrancar. Ese archivo lee las líneas que el mod escribe en el registro del juego, habla con la IA que elegiste y ejecuta los scripts del propio mod mediante el comando de consola del juego. vote_overlay.exe dibuja la ventana del consejero. No tocan tus partidas guardadas ni los archivos del juego.
+[size=4][b]Si tu antivirus se queja[/b][/size]
+El mod usa una DLL (version.dll) y un programa (vote_overlay.exe), y no están firmados porque un certificado cuesta cientos de dólares al año. Algunos antivirus desconfían de eso.
 
-Ninguno de los dos está firmado, porque un certificado cuesta cientos de dólares al año, y algunos antivirus desconfían de cualquier DLL sin firmar que esté junto a un juego.
+version.dll la carga el juego. Lee lo que el mod escribe en el registro del juego, habla con la IA y ejecuta los scripts del mod mediante la consola del juego. vote_overlay.exe dibuja la ventana del chat. No tocan tus partidas guardadas ni los archivos del juego.
 
-Por eso todo el código es público: cualquiera puede leerlo y ver lo que hace. Cada versión publica la huella SHA-256 de sus archivos, para que compruebes que tu copia es la original. Y si prefieres no descargar la DLL, puedes compilarla por tu cuenta con el código, paso a paso aquí: [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md#compilar-el-programa]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md#compilar-el-programa[/url]
-[url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire[/url]
+El código es público, y ahí están la huella SHA-256 de cada archivo y los pasos para compilarlos tú mismo: [url=https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md]https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/blob/main/README.es.md[/url]
 
-[size=4][b]Qué sale de tu ordenador[/b][/size]
-Tus mensajes, la conversación reciente y un resumen de la partida van al proveedor de IA que elijas. La imagen del juego se envía solo si pulsas «Mi pantalla» o lo activas para todos los mensajes. Mientras usas Player2, el mod también le indica una vez por minuto que sigue en marcha. Con un modelo en tu PC, todo se queda ahí. Yo no recojo nada.
+[size=4][b]Qué se envía a la IA[/b][/size]
+Tus mensajes, la conversación reciente y un resumen de tu partida van al servicio que elijas. Tu pantalla se envía solo si presionas «Mi pantalla» o si lo activas para todos los mensajes. Con Player2, el mod también le avisa una vez por minuto que sigue en marcha. Con un modelo en tu PC, no sale nada de ahí. Yo no recopilo nada.
 
-[size=4][b]Antes de que preguntes[/b][/size]
+[size=4][b]Conviene saber[/b][/size]
 [list]
-[*]Hecho para Stellaris 4.6 en Windows. Puedes añadirlo a una partida ya empezada.
-[*]Se lleva bien con los mods que cambian la barra inferior, como UI Overhaul Dynamic.
-[*]No he probado el multijugador ni el modo Hombre de hierro.
-[*]La ventana está en español e inglés. Tu consejero responde en el idioma en que le escribas, si tu modelo de IA lo habla.
-[*]Es una IA. A veces se equivocará, como cualquier consejero.
-[*]Hice este mod con ayuda de IA.
+[*]Para Stellaris 4.6 en Windows. Funciona con partidas ya empezadas.
+[*]Funciona con UI Overhaul Dynamic.
+[*]No he probado el multijugador ni el modo Ironman.
+[*]La ventana está en español e inglés. El consejero responde en el idioma en que le escribas, si tu modelo de IA lo habla.
+[*]El consejero a veces se equivoca.
 [/list]
 
-Si algo falla, cuéntamelo y adjunta el archivo bridge.log de Documentos\Paradox Interactive\Stellaris\voice_of_the_empire. No contiene claves.
-
-Mod no oficial. Stellaris y sus imágenes pertenecen a Paradox Interactive.
+Si algo falla, deja un comentario y cuéntame qué dice el archivo bridge.log. Está en Documentos\Paradox Interactive\Stellaris\voice_of_the_empire y no contiene claves.
