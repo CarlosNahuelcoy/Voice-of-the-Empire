@@ -20,6 +20,7 @@ program = {'version.dll': read(J(R, 'native/build/version.dll')), 'vote_overlay.
 mod = tree(MOD, NAME + '/')
 clean = '\n'.join(l for l in descriptor.replace('\r', '').split('\n') if l.strip() and not l.startswith('remote_file_id'))
 launcher = (clean + f'\npath="mod/{NAME}"\n').encode()   # the .mod file next to the folder, with a path good for everybody
+if 'remote_file_id' in descriptor: sys.exit('NO: descriptor.mod has the Workshop number; Install.bat would never update the mod of those who use the zip')
 docs = {n: read(J(R, 'publish', n)).replace(b'\r', b'').replace(b'\n', b'\r\n') for n in ('README.txt', 'LEEME.txt')}
 docs = {n: b'\xef\xbb\xbf' + t for n, t in docs.items()}
 for n in ('Install.bat', 'Uninstall.bat'):   # no BOM here: cmd would read it as part of the first command
