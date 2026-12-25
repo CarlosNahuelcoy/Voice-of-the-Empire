@@ -58,5 +58,3 @@ UNINSTALL
 Close the game and double click Uninstall. By hand: delete version.dll, vote_overlay.exe, vote_ui
 and VoiceOfTheEmpire-LICENSES.txt from the game folder, and the mod.
 Your conversations stay in the voice_of_the_empire folder; delete it too if you do not want them.
-
-Unofficial mod, not made or endorsed by Paradox Interactive. Stellaris and its artwork belong to Paradox Interactive.

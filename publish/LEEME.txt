@@ -60,5 +60,3 @@ DESINSTALAR
 Cierra el juego y haz doble clic en Uninstall. A mano: borra version.dll, vote_overlay.exe, vote_ui
 y VoiceOfTheEmpire-LICENSES.txt de la carpeta del juego, y el mod.
 Las conversaciones se quedan en la carpeta voice_of_the_empire; bórrala también si no las quieres.
-
-Mod no oficial, ni creado ni respaldado por Paradox Interactive. Stellaris y sus imágenes pertenecen a Paradox Interactive.
