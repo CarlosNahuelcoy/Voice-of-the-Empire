@@ -4,6 +4,8 @@
 
 ### [⬇ Descargar](https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest)
 
+También en [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862984641) y [Nexus Mods](https://www.nexusmods.com/stellaris/mods/227).
+
 [Read in English](README.md)
 
 Siempre juego Stellaris como un conquistador espacial, y todo conquistador necesita un fiel consejero. Probablemente no le hagas caso, pero ahí va a estar igual, acompañándote en todas tus victorias, tus venganzas y tus juegos de guerra.
@@ -40,7 +42,7 @@ Todo viene en el zip: el mod, el programa del chat y un instalador.
 3. Haz doble clic en «Install». Encuentra Stellaris y copia todo.
 4. Activa el mod en el launcher, entra a una partida y presiona el botón del consejero en la barra inferior.
 
-Para actualizar, haz lo mismo con el zip nuevo. Si estás suscrito en Workshop, te basta con el zip «companion», más pequeño.
+Para actualizar, haz lo mismo con el zip nuevo. Si estás suscrito en [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862984641), te basta con el zip «companion», más pequeño.
 
 Windows puede pedirte confirmación al abrir «Install», porque viene de Internet. Es un script de texto: puedes abrirlo con el Bloc de notas y leerlo antes. El zip también trae un «Uninstall» y los pasos para hacerlo a mano.
 

@@ -4,6 +4,8 @@
 
 ### [⬇ Download](https://github.com/CarlosNahuelcoy/Voice-of-the-Empire/releases/latest)
 
+Also on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862984641) and [Nexus Mods](https://www.nexusmods.com/stellaris/mods/227).
+
 [Leer en español](README.es.md)
 
 I always play Stellaris as a space conqueror, and every conqueror needs a loyal adviser. You probably won't listen to them, but they'll be there anyway, through all your victories, your revenges and your war games.
@@ -40,7 +42,7 @@ Everything is in the zip: the mod, the program for the chat and an installer.
 3. Double click "Install". It finds Stellaris and copies everything.
 4. Turn the mod on in the launcher, start a campaign and press the adviser button in the bottom bar.
 
-To update, do the same with the new zip. If you're subscribed on the Workshop, the smaller "companion" zip is enough.
+To update, do the same with the new zip. If you're subscribed on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862984641), the smaller "companion" zip is enough.
 
 Windows may ask you to confirm "Install" because it comes from the internet. It's a text script, so you can open it with Notepad and read it first. The zip also has an "Uninstall" and the steps to do it by hand.
 
